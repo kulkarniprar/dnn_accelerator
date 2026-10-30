@@ -1,0 +1,42 @@
+{
+  "model": "int8_reference",
+  "precision_by_layer": {
+    "conv1": {
+      "weight_bits": 8,
+      "activation_bits": 8
+    },
+    "conv2": {
+      "weight_bits": 8,
+      "activation_bits": 8
+    },
+    "conv3": {
+      "weight_bits": 8,
+      "activation_bits": 8
+    },
+    "conv4": {
+      "weight_bits": 8,
+      "activation_bits": 8
+    },
+    "fc": {
+      "weight_bits": 8,
+      "activation_bits": 8
+    }
+  },
+  "source_state_artifact": "artifacts\\quantization\\w8a8.pt",
+  "source_state_sha256": "05d1e777d9426c73f57a73caf5f7ce324d0ddafe9f632c26784093d98cec234c",
+  "fp32_checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "resolved_quantization_config_sha256": "19bd3cd7519811f13e5ae63aabd89984ecffdfaa3cf54d0423233137206204cb",
+  "quantizer_settings": {
+    "library": "brevitas",
+    "weight_quantizer": "Int8WeightPerChannelFloat-derived, signed, zero_point_zero, per_output_channel",
+    "activation_quantizer": "Int8ActPerTensorFloat-derived, signed, zero_point_zero, per_tensor_runtime_percentile",
+    "rounding": "Brevitas injector rounding implementation (round-to-nearest)",
+    "clipping": "symmetric integer bounds [-2^(b-1), 2^(b-1)-1]"
+  },
+  "calibration_reused": true,
+  "calibration_samples": 1000,
+  "calibration_seed": 42,
+  "evaluation_batch_size": 128,
+  "validation_limit": 5000,
+  "preprocessing": "Stage 1 deterministic ToTensor + CIFAR-10 Normalize"
+}

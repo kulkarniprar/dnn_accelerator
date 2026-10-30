@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-10-29T08:56:30.063057+00:00",
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "numpy": "2.4.4",
+  "brevitas": "0.13.4",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "pyyaml": "6.0.3",
+  "device": "cpu",
+  "checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "split_manifest_sha256": "515f812f8e259e071f1f94a3ee7e86f59420d9c94c567b0f6aa1e9a1d7a7e204",
+  "split_seed": 42,
+  "calibration_seed": 42,
+  "calibration_samples": 1000,
+  "validation_size": 5000,
+  "validation_batch_size": 128,
+  "precision_policy": "only changed layer uses INT4 weights and activation; all others INT8",
+  "classification_thresholds_pp": {
+    "int4_tolerant_max_drop": 0.25,
+    "moderately_sensitive_max_drop": 1.5
+  }
+}

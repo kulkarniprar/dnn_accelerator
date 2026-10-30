@@ -1,0 +1,44 @@
+schema_version: 1
+scope: phases_A_to_D_only
+models:
+  int8_reference:
+    state_artifact: artifacts/quantization/w8a8.pt
+    precision_by_layer:
+      conv1: {weight_bits: 8, activation_bits: 8}
+      conv2: {weight_bits: 8, activation_bits: 8}
+      conv3: {weight_bits: 8, activation_bits: 8}
+      conv4: {weight_bits: 8, activation_bits: 8}
+      fc: {weight_bits: 8, activation_bits: 8}
+  mixed_conv4_int4:
+    state_artifact: artifacts/mixed_precision/candidate_configurations/int4_conv4_quantized_state.pt
+    precision_by_layer:
+      conv1: {weight_bits: 8, activation_bits: 8}
+      conv2: {weight_bits: 8, activation_bits: 8}
+      conv3: {weight_bits: 8, activation_bits: 8}
+      conv4: {weight_bits: 4, activation_bits: 4}
+      fc: {weight_bits: 8, activation_bits: 8}
+calibration:
+  reuse_existing_quantized_state: true
+  source_samples: 1000
+  seed: 42
+  recalibrate: false
+evaluation:
+  split: val
+  batch_size: 128
+  deterministic_preprocessing: true
+  full_validation_size: 5000
+  load_test_split: false
+export:
+  api: brevitas.export.export_qonnx
+  dynamo: false
+  static_batch_size: 1
+  input_shape: [1, 3, 32, 32]
+  output_shape: [1, 10]
+  onnx_version_requirement: "==1.19.0 (IR v12 for installed ONNX Runtime compatibility)"
+  onnxoptimizer_version_requirement: ">=0.3.13,<1"
+  onnxruntime_version_requirement: ">=1.24,<2"
+  qonnx_version_requirement: "==1.0.0"
+scope_restrictions:
+  perform_finn_conversion: false
+  perform_synthesis: false
+  perform_deployment: false

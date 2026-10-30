@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\experiments\run_finn_export_validation.py", line 515, in main
+    qonnx_result, ref, exported = export_and_compare(name, model, assignment, loader, out, device,
+                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                      limit, args.force, args.resume)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\experiments\run_finn_export_validation.py", line 383, in export_and_compare
+    export_qonnx(model, dummy, export_path=str(model_path), dynamo=False,
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 input_names=["input"], output_names=["logits"], dynamic_axes=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\AppData\Roaming\Python\Python313\site-packages\brevitas\export\__init__.py", line 47, in export_qonnx
+    return _export_qonnx_torchscript(*args, **kwargs)
+  File "C:\Users\prart\AppData\Roaming\Python\Python313\site-packages\brevitas\export\__init__.py", line 33, in _export_qonnx_torchscript
+    return QONNXManager.export(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\AppData\Roaming\Python\Python313\site-packages\brevitas\export\onnx\manager.py", line 219, in export
+    return cls.export_onnx(
+           ~~~~~~~~~~~~~~~^
+        module, args, export_path, input_shape, input_t, disable_warnings, **onnx_export_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\AppData\Roaming\Python\Python313\site-packages\brevitas\export\onnx\qonnx\manager.py", line 98, in export_onnx
+    return super(QONNXManager, cls).export_onnx(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        module, args, export_path, input_shape, input_t, disable_warnings, **onnx_export_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\AppData\Roaming\Python\Python313\site-packages\brevitas\export\onnx\manager.py", line 128, in export_onnx
+    raise ModuleNotFoundError("Installation of onnx and onnxoptimizer is required.")
+ModuleNotFoundError: Installation of onnx and onnxoptimizer is required.

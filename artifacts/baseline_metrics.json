@@ -1,0 +1,18 @@
+{
+  "validation": {
+    "accuracy": 0.7716,
+    "loss": 0.6779540938377381,
+    "macro_precision": 0.7724376386819817,
+    "macro_recall": 0.7716,
+    "macro_f1": 0.7707598454227687,
+    "note": "Validation metrics \u2014 used only for checkpoint selection (not tuning)"
+  },
+  "test": {
+    "accuracy": 0.7646,
+    "loss": 0.6986820877075195,
+    "macro_precision": 0.7627980865388398,
+    "macro_recall": 0.7646,
+    "macro_f1": 0.762447152727684,
+    "note": "Official test set metrics \u2014 evaluated once after checkpoint selection"
+  }
+}

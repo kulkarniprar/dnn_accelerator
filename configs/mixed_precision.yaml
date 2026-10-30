@@ -1,0 +1,45 @@
+schema_version: 1
+reference_config: artifacts/quantization/quantization_config_resolved.yaml
+checkpoint: artifacts/checkpoints/best_model.pt
+uniform_int8_artifact: artifacts/quantization/w8a8.pt
+calibration:
+  samples: 1000
+  seed: 42
+  batch_size: 128
+evaluation:
+  batch_size: 128
+  validation_split: val
+accuracy_drop_threshold_pp: 1.0
+reference_tolerance_pp: 0.20
+combined_additivity_tolerance_pp: 0.5
+quantizer:
+  library: brevitas
+  weight_quantizer: Int8WeightPerChannelFloat-derived, signed, zero_point_zero, per_output_channel
+  activation_quantizer: Int8ActPerTensorFloat-derived, signed, zero_point_zero, per_tensor_runtime_percentile
+  rounding: Brevitas injector rounding implementation (round-to-nearest)
+  clipping: symmetric integer bounds [-2^(b-1), 2^(b-1)-1]
+configurations:
+  int8_reference:
+    conv1: {weight_bits: 8, activation_bits: 8}
+    conv2: {weight_bits: 8, activation_bits: 8}
+    conv3: {weight_bits: 8, activation_bits: 8}
+    conv4: {weight_bits: 8, activation_bits: 8}
+    fc: {weight_bits: 8, activation_bits: 8}
+  int4_conv3:
+    conv1: {weight_bits: 8, activation_bits: 8}
+    conv2: {weight_bits: 8, activation_bits: 8}
+    conv3: {weight_bits: 4, activation_bits: 4}
+    conv4: {weight_bits: 8, activation_bits: 8}
+    fc: {weight_bits: 8, activation_bits: 8}
+  int4_conv4:
+    conv1: {weight_bits: 8, activation_bits: 8}
+    conv2: {weight_bits: 8, activation_bits: 8}
+    conv3: {weight_bits: 8, activation_bits: 8}
+    conv4: {weight_bits: 4, activation_bits: 4}
+    fc: {weight_bits: 8, activation_bits: 8}
+  int4_conv3_conv4:
+    conv1: {weight_bits: 8, activation_bits: 8}
+    conv2: {weight_bits: 8, activation_bits: 8}
+    conv3: {weight_bits: 4, activation_bits: 4}
+    conv4: {weight_bits: 4, activation_bits: 4}
+    fc: {weight_bits: 8, activation_bits: 8}

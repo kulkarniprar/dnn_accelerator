@@ -1,0 +1,114 @@
+# ============================================================
+# Baseline FP32 CNN Training Configuration
+# Stage 1: Floating-Point Baseline for FINN Mixed-Precision
+# ============================================================
+
+# ----- Dataset -----
+dataset:
+  name: cifar10
+  root: ./data/cifar10            # CIFAR-10 local path (copy from cifar-10_dataset/)
+  download: false                   # data already present locally
+  split_seed: 42
+  train_size: 45000
+  val_size: 5000
+  test_size: 10000                # Official CIFAR-10 test split
+  stratified: true
+  split_manifest: ./artifacts/split_manifest.json
+
+# ----- Normalization (CIFAR-10 training-set channel statistics) -----
+normalization:
+  mean: [0.4914, 0.4822, 0.4465]
+  std:  [0.2470, 0.2435, 0.2616]
+
+# ----- Data augmentation (training only) -----
+augmentation:
+  random_horizontal_flip: true
+  random_crop:
+    enabled: true
+    size: 32
+    padding: 4
+  # Validation and test use no augmentation
+
+# ----- Model architecture -----
+model:
+  name: SimpleCNN
+  in_channels: 3
+  img_size: 32
+  num_classes: 10
+  # Layer channel widths
+  conv1_out: 32
+  conv2_out: 64
+  conv3_out: 128
+  conv4_out: 128
+  # fc input dim = conv4_out (after global average pooling)
+
+# ----- Training -----
+training:
+  epochs: 50
+  batch_size: 128
+  seed: 42
+  device: auto                    # "auto" | "cpu" | "cuda"
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: false          # FP32 baseline — keep disabled
+
+  # Optimizer: AdamW
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+  # Scheduler: Cosine Annealing
+  scheduler: cosine_annealing
+  # T_max is set to training.epochs at runtime unless overridden
+  # eta_min is the minimum LR at the end of the cycle
+  eta_min: 0.0
+
+  # Gradient clipping (disabled by default)
+  grad_clip:
+    enabled: false
+    max_norm: 1.0
+
+  # Early stopping (validation loss)
+  early_stopping:
+    enabled: true
+    patience: 10
+    min_delta: 0.0001             # minimum improvement to reset counter
+
+# ----- Checkpoint & output paths -----
+paths:
+  artifacts_dir:  ./artifacts
+  results_dir:    ./results
+  checkpoint_dir: ./artifacts/checkpoints
+  best_model:     ./artifacts/checkpoints/best_model.pt
+  last_model:     ./artifacts/checkpoints/last_model.pt
+  training_history: ./artifacts/training_history.csv
+  baseline_metrics: ./artifacts/baseline_metrics.json
+  per_class_metrics: ./artifacts/per_class_metrics.csv
+  confusion_matrix_csv: ./artifacts/confusion_matrix.csv
+  confusion_matrix_png: ./artifacts/confusion_matrix.png
+  training_curves_png:  ./artifacts/training_curves.png
+  weight_statistics_csv:   ./artifacts/weight_statistics.csv
+  activation_statistics_csv: ./artifacts/activation_statistics.csv
+  layer_macs_csv:          ./artifacts/layer_macs.csv
+  reference_outputs_dir:   ./artifacts/reference_outputs
+  experiment_metadata:     ./artifacts/experiment_metadata.json
+  inference_benchmark:     ./artifacts/inference_benchmark.json
+  baseline_report:         ./artifacts/baseline_report.md
+
+# ----- Profiling -----
+profiling:
+  # Number of training images used for activation calibration
+  calibration_samples: 1000
+  calibration_batch_size: 128
+  # Number of validation images for floating-point reference capture
+  reference_samples: 256
+  reference_batch_size: 64
+  # Histogram bins for weight and activation distributions
+  histogram_bins: 64
+
+# ----- Inference benchmark -----
+benchmark:
+  warmup_iterations: 20
+  benchmark_iterations: 100
+  batch_size: 64
+  device: auto                    # matches training.device by default

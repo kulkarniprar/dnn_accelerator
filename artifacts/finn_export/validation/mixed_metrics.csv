@@ -1,0 +1,2 @@
+model,status,validation_examples,validation_loss,validation_accuracy,macro_f1,qonnx_validation_accuracy,numerical_equivalence,logit_mae,logit_max_absolute_error,prediction_disagreement_rate,export_error
+mixed_conv4_int4,FAILED_NUMERICAL_VALIDATION,5000,0.7012111716270447,0.7616,0.760457939977085,0.7616,fail,0.00030591602578759194,0.2079310417175293,0.0,

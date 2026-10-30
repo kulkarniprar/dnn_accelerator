@@ -1,0 +1,6 @@
+{
+  "fp32_checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "stage2a_int8_state_sha256": "05d1e777d9426c73f57a73caf5f7ce324d0ddafe9f632c26784093d98cec234c",
+  "stage2c_mixed_state_sha256": "3dc39d2401cdf0e66c77a79d55f67b61f8ef39d9702757f3536f33430a842375",
+  "resolved_config_sha256": "19bd3cd7519811f13e5ae63aabd89984ecffdfaa3cf54d0423233137206204cb"
+}

@@ -1,0 +1,15 @@
+{
+  "device": "cpu",
+  "batch_size": 64,
+  "warmup_iterations": 20,
+  "benchmark_iterations": 100,
+  "batch_latency_mean_ms": 18.491,
+  "batch_latency_std_ms": 0.239,
+  "batch_latency_p50_ms": 18.442,
+  "batch_latency_p95_ms": 18.927,
+  "batch_latency_p99_ms": 19.113,
+  "single_image_latency_ms": 0.2889,
+  "throughput_images_per_s": 3461.1,
+  "timing_method": "time.perf_counter",
+  "note": "Software timing only. Not FPGA latency, FINN latency, or any hardware performance metric."
+}

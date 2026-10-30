@@ -1,0 +1,84 @@
+augmentation:
+  random_crop:
+    enabled: true
+    padding: 4
+    size: 32
+  random_horizontal_flip: true
+benchmark:
+  batch_size: 64
+  benchmark_iterations: 100
+  device: auto
+  warmup_iterations: 20
+dataset:
+  download: false
+  name: cifar10
+  root: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\data\cifar10
+  split_manifest: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\split_manifest.json
+  split_seed: 42
+  stratified: true
+  test_size: 10000
+  train_size: 45000
+  val_size: 5000
+model:
+  conv1_out: 32
+  conv2_out: 64
+  conv3_out: 128
+  conv4_out: 128
+  img_size: 32
+  in_channels: 3
+  name: SimpleCNN
+  num_classes: 10
+normalization:
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.247
+  - 0.2435
+  - 0.2616
+paths:
+  activation_statistics_csv: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\activation_statistics.csv
+  artifacts_dir: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts
+  baseline_metrics: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\baseline_metrics.json
+  baseline_report: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\baseline_report.md
+  best_model: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\checkpoints\best_model.pt
+  checkpoint_dir: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\checkpoints
+  confusion_matrix_csv: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\confusion_matrix.csv
+  confusion_matrix_png: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\confusion_matrix.png
+  experiment_metadata: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\experiment_metadata.json
+  inference_benchmark: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\inference_benchmark.json
+  last_model: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\checkpoints\last_model.pt
+  layer_macs_csv: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\layer_macs.csv
+  per_class_metrics: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\per_class_metrics.csv
+  reference_outputs_dir: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\reference_outputs
+  results_dir: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\results
+  training_curves_png: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\training_curves.png
+  training_history: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\training_history.csv
+  weight_statistics_csv: C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\artifacts\weight_statistics.csv
+profiling:
+  calibration_batch_size: 128
+  calibration_samples: 1000
+  histogram_bins: 64
+  reference_batch_size: 64
+  reference_samples: 256
+training:
+  batch_size: 128
+  device: auto
+  early_stopping:
+    enabled: true
+    min_delta: 0.0001
+    patience: 10
+  epochs: 50
+  eta_min: 0.0
+  grad_clip:
+    enabled: false
+    max_norm: 1.0
+  lr: 0.001
+  mixed_precision: false
+  num_workers: 4
+  optimizer: adamw
+  pin_memory: true
+  scheduler: cosine_annealing
+  seed: 42
+  weight_decay: 0.0001

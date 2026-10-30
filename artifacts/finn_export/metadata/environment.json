@@ -1,0 +1,77 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "torch": {
+      "available": true,
+      "version": "2.9.1",
+      "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\torch\\__init__.py"
+    },
+    "torchvision": {
+      "available": true,
+      "version": "0.24.1",
+      "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\torchvision\\__init__.py"
+    },
+    "brevitas": {
+      "available": true,
+      "version": "0.13.4",
+      "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\brevitas\\__init__.py"
+    },
+    "onnx": {
+      "available": true,
+      "version": "1.19.0",
+      "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\onnx\\__init__.py"
+    },
+    "onnxoptimizer": {
+      "available": true,
+      "version": "0.4.2",
+      "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\onnxoptimizer\\__init__.py"
+    },
+    "onnxruntime": {
+      "available": true,
+      "version": "1.24.2",
+      "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\onnxruntime\\__init__.py"
+    },
+    "qonnx": {
+      "available": true,
+      "version": "1.0.0",
+      "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\qonnx\\__init__.py"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.4.4",
+      "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\numpy\\__init__.py"
+    },
+    "pandas": {
+      "available": true,
+      "version": "3.0.2",
+      "module_origin": null
+    },
+    "matplotlib": {
+      "available": true,
+      "version": "3.10.8",
+      "module_origin": null
+    },
+    "pytest": {
+      "available": true,
+      "version": "7.4.4",
+      "module_origin": null
+    }
+  },
+  "executables": {
+    "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "vivado": null,
+    "wsl": "C:\\WINDOWS\\system32\\wsl.EXE"
+  },
+  "finn_import_available": false,
+  "docker_daemon_or_finn_container_checked": false,
+  "optional_package_overlay_paths": [
+    "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages"
+  ],
+  "project_declared_core_constraints": {
+    "torch": ">=2.1,<2.5",
+    "torchvision": ">=0.16,<0.20"
+  },
+  "active_torch_stack_within_project_declared_constraints": false,
+  "phase_e_attempted": false
+}

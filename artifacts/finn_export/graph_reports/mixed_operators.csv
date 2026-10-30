@@ -1,0 +1,8 @@
+model,op_type,count
+mixed_conv4_int4,Quant,10
+mixed_conv4_int4,Conv,4
+mixed_conv4_int4,Relu,4
+mixed_conv4_int4,MaxPool,2
+mixed_conv4_int4,GlobalAveragePool,1
+mixed_conv4_int4,Flatten,1
+mixed_conv4_int4,Gemm,1

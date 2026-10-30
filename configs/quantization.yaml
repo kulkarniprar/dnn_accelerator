@@ -1,0 +1,10 @@
+calibration:
+  samples: 1000
+  batch_size: 128
+  seed: 42
+evaluation:
+  batch_size: 128
+candidates:
+  - {weight_bits: 8, activation_bits: 8}
+  - {weight_bits: 4, activation_bits: 4}
+# The implementation accepts independent widths (including 2 bit) for extension.

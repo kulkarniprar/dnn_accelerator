@@ -1,0 +1,30 @@
+2026-10-30 19:41:42,315 INFO Finished; recommendation=None; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:44:13,033 INFO Starting int4_conv3
+2026-10-30 19:44:25,310 INFO Completed int4_conv3: accuracy=0.7604, delta=-0.92 pp
+2026-10-30 19:44:25,624 INFO Starting int4_conv4
+2026-10-30 19:44:38,128 INFO Completed int4_conv4: accuracy=0.7616, delta=-0.80 pp
+2026-10-30 19:44:38,438 INFO Starting int4_conv3_conv4
+2026-10-30 19:44:51,149 INFO Completed int4_conv3_conv4: accuracy=0.7494, delta=-2.02 pp
+2026-10-30 19:44:52,118 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:47:24,337 INFO Starting int4_conv3
+2026-10-30 19:47:36,970 INFO Completed int4_conv3: accuracy=0.7604, delta=-0.92 pp
+2026-10-30 19:47:37,306 INFO Starting int4_conv4
+2026-10-30 19:47:49,791 INFO Completed int4_conv4: accuracy=0.7616, delta=-0.80 pp
+2026-10-30 19:47:50,182 INFO Starting int4_conv3_conv4
+2026-10-30 19:48:02,860 INFO Completed int4_conv3_conv4: accuracy=0.7494, delta=-2.02 pp
+2026-10-30 19:48:03,797 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:49:59,150 INFO Reusing verified INT8 reference result
+2026-10-30 19:49:59,752 INFO Reusing verified completed result for int4_conv3
+2026-10-30 19:50:00,955 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:53:46,199 INFO Starting int4_conv3
+2026-10-30 19:53:58,577 INFO Completed int4_conv3: accuracy=0.7604, delta=-0.92 pp
+2026-10-30 19:53:58,915 INFO Starting int4_conv4
+2026-10-30 19:54:11,357 INFO Completed int4_conv4: accuracy=0.7616, delta=-0.80 pp
+2026-10-30 19:54:11,684 INFO Starting int4_conv3_conv4
+2026-10-30 19:54:24,309 INFO Completed int4_conv3_conv4: accuracy=0.7494, delta=-2.02 pp
+2026-10-30 19:54:25,226 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:55:45,210 INFO Reusing verified INT8 reference result
+2026-10-30 19:55:45,730 INFO Reusing verified completed result for int4_conv3
+2026-10-30 19:55:46,873 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged
+2026-10-30 19:57:41,859 INFO Reusing verified INT8 reference result
+2026-10-30 19:57:42,956 INFO Finished; recommendation=int4_conv4; protected inputs and previous-stage artifacts are unchanged

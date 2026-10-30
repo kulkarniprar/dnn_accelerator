@@ -1,0 +1,5 @@
+configuration,logit_mae,logit_mse,logit_max_absolute_error,mean_per_example_cosine_similarity,prediction_disagreement_count,prediction_disagreement_rate,examples,prediction_disagreement_percent,comparison_space
+int8_reference,0.0,0.0,0.0,1.0,0,0.0,5000,,
+int4_conv3,0.5044578267928957,0.4014513273759729,2.944697141647339,0.9946330972075462,367,0.0734,5000,7.340000000000001,dequantized Brevitas outputs in real-valued FP32 space
+int4_conv4,0.36302816511392594,0.2042141011305428,3.265979766845703,0.9966460367321968,278,0.0556,5000,5.56,dequantized Brevitas outputs in real-valued FP32 space
+int4_conv3_conv4,0.5324546449379622,0.46249410681455533,3.464573860168457,0.9929749964594841,448,0.0896,5000,8.959999999999999,dequantized Brevitas outputs in real-valued FP32 space

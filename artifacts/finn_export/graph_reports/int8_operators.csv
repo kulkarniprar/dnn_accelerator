@@ -1,0 +1,8 @@
+model,op_type,count
+int8_reference,Quant,10
+int8_reference,Conv,4
+int8_reference,Relu,4
+int8_reference,MaxPool,2
+int8_reference,GlobalAveragePool,1
+int8_reference,Flatten,1
+int8_reference,Gemm,1

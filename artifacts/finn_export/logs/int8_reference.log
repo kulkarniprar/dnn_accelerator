@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\experiments\run_finn_export_validation.py", line 535, in main
+    qonnx_result, ref, exported = export_and_compare(name, model, assignment, loader, out, device,
+                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                      limit, args.force, args.resume)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\cpp_projects\Accelerator\mixed_precision_fpga\experiments\run_finn_export_validation.py", line 432, in export_and_compare
+    result = execute_onnx(runtime_wrapper, {report["inputs"][0]["name"]: x_np})
+  File "C:\Users\prart\AppData\Local\Temp\accelerator_stage3_packages\qonnx\core\onnx_exec.py", line 181, in execute_onnx
+    execute_node(node, execution_context, graph, opset_version, return_full_exec_context)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prart\AppData\Local\Temp\accelerator_stage3_packages\qonnx\core\onnx_exec.py", line 83, in execute_node
+    output_list = sess.run(None, input_dict)
+  File "C:\Users\prart\AppData\Local\Temp\accelerator_stage3_packages\onnxruntime\capi\onnxruntime_inference_collection.py", line 395, in run
+    return self._sess.run(output_names, input_feed, run_options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+onnxruntime.capi.onnxruntime_pybind11_state.InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: /conv1/Conv_output_0 for the following indices
+ index: 0 Got: 128 Expected: 1
+ Please fix either the inputs/outputs or the model.

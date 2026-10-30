@@ -1,0 +1,42 @@
+name: int4_conv4
+precision_by_layer:
+  conv1:
+    weight_bits: 8
+    activation_bits: 8
+  conv2:
+    weight_bits: 8
+    activation_bits: 8
+  conv3:
+    weight_bits: 8
+    activation_bits: 8
+  conv4:
+    weight_bits: 4
+    activation_bits: 4
+  fc:
+    weight_bits: 8
+    activation_bits: 8
+quantizer_settings:
+  library: brevitas
+  weight_quantizer: Int8WeightPerChannelFloat-derived, signed, zero_point_zero, per_output_channel
+  activation_quantizer: Int8ActPerTensorFloat-derived, signed, zero_point_zero, per_tensor_runtime_percentile
+  rounding: Brevitas injector rounding implementation (round-to-nearest)
+  clipping: symmetric integer bounds [-2^(b-1), 2^(b-1)-1]
+checkpoint_identifier: artifacts/checkpoints/best_model.pt
+checkpoint_sha256: f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c
+stage2a_uniform_int8_sha256: 05d1e777d9426c73f57a73caf5f7ce324d0ddafe9f632c26784093d98cec234c
+stage2a_resolved_configuration_sha256: 19bd3cd7519811f13e5ae63aabd89984ecffdfaa3cf54d0423233137206204cb
+experiment_spec_sha256: 33e4dfbff3a632395c3fd1af2aadc6dab1495fba552ec16f09b5604fdf9831a2
+dataset_split_identifier: 515f812f8e259e071f1f94a3ee7e86f59420d9c94c567b0f6aa1e9a1d7a7e204
+calibration:
+  samples: 1000
+  seed: 42
+  batch_size: 128
+  subset_sha256: 9a2b1eda8ff89fa5d44e2ea6f9c76c6cebdc7f6a5daf7bcc0ea4398734ad0d67
+  source_split: training
+  preprocessing: ToTensor + CIFAR-10 Normalize; no augmentation
+evaluation:
+  batch_size: 128
+  validation_split: val
+  preprocessing: ToTensor + CIFAR-10 Normalize; deterministic order
+accuracy_drop_threshold_pp: 1.0
+combined_additivity_tolerance_pp: 0.5

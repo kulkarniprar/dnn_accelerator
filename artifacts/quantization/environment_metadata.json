@@ -1,0 +1,11 @@
+{
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "brevitas": "0.13.4",
+  "numpy": "2.4.4",
+  "checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "device": "cpu",
+  "calibration_samples": 1000,
+  "calibration_seed": 42
+}

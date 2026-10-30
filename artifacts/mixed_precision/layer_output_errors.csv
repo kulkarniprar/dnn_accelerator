@@ -1,0 +1,21 @@
+configuration,layer,semantic_point,mae,mse,max_absolute_error,comparison_space
+int8_reference,conv1,post-ReLU+pool1,0.0,0.0,0.0,
+int8_reference,conv2,post-ReLU+pool2,0.0,0.0,0.0,
+int8_reference,conv3,post-ReLU,0.0,0.0,0.0,
+int8_reference,conv4,post-ReLU,0.0,0.0,0.0,
+int8_reference,fc,classifier logits,0.0,0.0,0.0,
+int4_conv3,conv1,post-ReLU+pool1,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv3,conv2,post-ReLU+pool2,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv3,conv3,post-ReLU,0.3273753296722418,0.44422147004462603,5.636054039001465,dequantized real-valued FP32
+int4_conv3,conv4,post-ReLU,0.4637577814755612,0.79421702153182,9.348217010498047,dequantized real-valued FP32
+int4_conv3,fc,classifier logits,0.5044578267928957,0.4014513273759729,2.944697141647339,dequantized real-valued FP32
+int4_conv4,conv1,post-ReLU+pool1,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv4,conv2,post-ReLU+pool2,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv4,conv3,post-ReLU,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv4,conv4,post-ReLU,0.5106260245198966,0.9100366332816229,8.220645904541016,dequantized real-valued FP32
+int4_conv4,fc,classifier logits,0.36302816511392594,0.2042141011305428,3.265979766845703,dequantized real-valued FP32
+int4_conv3_conv4,conv1,post-ReLU+pool1,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv3_conv4,conv2,post-ReLU+pool2,0.0,0.0,0.0,dequantized real-valued FP32
+int4_conv3_conv4,conv3,post-ReLU,0.3273753296722418,0.44422147004462603,5.636054039001465,dequantized real-valued FP32
+int4_conv3_conv4,conv4,post-ReLU,0.6782010583344963,1.7485030899727698,11.904861450195312,dequantized real-valued FP32
+int4_conv3_conv4,fc,classifier logits,0.5324546449379622,0.46249410681455533,3.464573860168457,dequantized real-valued FP32
