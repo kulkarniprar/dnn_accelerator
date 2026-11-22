@@ -1,0 +1,40 @@
+InferShapes: OK
+InferDataTypes: OK
+ExtractBiasFromConv: OK
+GemmToMatMul: OK
+FoldTransposeIntoQuantInit: OK
+InferDataTypes#2: OK
+FoldQuantWeights: OK
+ConvertQuantActToMultiThreshold: FAILED
+Traceback (most recent call last):
+  File "/artifacts/stage4b/phase_e_convert.py", line 39, in step
+    m2 = m.transform(tf)
+  File "/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py", line 244, in transform
+    (transformed_model, model_was_changed) = transformation.apply(
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py", line 150, in apply
+    model = handler.replace_quant_node()
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py", line 165, in replace_quant_node
+    self._check_compatibility()
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py", line 369, in _check_compatibility
+    raise ValueError(
+ValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.
+
+cleanup_model: OK
+ConvertQONNXtoFINN: FAILED
+Traceback (most recent call last):
+  File "/artifacts/stage4b/phase_e_convert.py", line 39, in step
+    m2 = m.transform(tf)
+  File "/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py", line 244, in transform
+    (transformed_model, model_was_changed) = transformation.apply(
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/convert_qonnx_to_finn.py", line 85, in apply
+    model = model.transform(
+  File "/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py", line 244, in transform
+    (transformed_model, model_was_changed) = transformation.apply(
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py", line 150, in apply
+    model = handler.replace_quant_node()
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py", line 165, in replace_quant_node
+    self._check_compatibility()
+  File "/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py", line 369, in _check_compatibility
+    raise ValueError(
+ValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.
+

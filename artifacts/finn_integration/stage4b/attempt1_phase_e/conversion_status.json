@@ -1,0 +1,2129 @@
+{
+  "date": "2026-11-21",
+  "python": "3.10.12",
+  "random_seeds": "none used",
+  "models": {
+    "int8": {
+      "file": "simplecnn_int8.onnx",
+      "sha256": "663cbc0373c292f015748f1bdb2899e8b3573c6e3a893bc45d4691c6f7ed7a1e",
+      "original_hist": {
+        "Quant": 10,
+        "Conv": 4,
+        "Relu": 4,
+        "MaxPool": 2,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "stepwise": {
+        "ok": false,
+        "log": [
+          {
+            "step": "InferShapes",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "InferDataTypes",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "ExtractBiasFromConv",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "GemmToMatMul",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Transpose": 1,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "FoldTransposeIntoQuantInit",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "InferDataTypes#2",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "FoldQuantWeights",
+            "ok": true,
+            "hist": {
+              "Conv": 4,
+              "Mul": 5,
+              "Relu": 4,
+              "MaxPool": 2,
+              "Quant": 5,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "ConvertQuantActToMultiThreshold",
+            "ok": false,
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 39, in step\n    m2 = m.transform(tf)\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            },
+            "hist_before": {
+              "Conv": 4,
+              "Mul": 5,
+              "Relu": 4,
+              "MaxPool": 2,
+              "Quant": 5,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          }
+        ],
+        "activation_quant_probes": [
+          {
+            "node": "/quant_pool1/act_quant/export_handler/Quant",
+            "predecessor": "MaxPool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          },
+          {
+            "node": "/quant_pool2/act_quant/export_handler/Quant",
+            "predecessor": "MaxPool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          },
+          {
+            "node": "/quant_conv3/act_quant/export_handler/Quant",
+            "predecessor": "Relu",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "failed",
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 81, in stepwise\n    m.transform(ConvertQuantActToMultiThreshold(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            }
+          },
+          {
+            "node": "/quant_conv4/act_quant/export_handler/Quant",
+            "predecessor": "Relu",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "failed",
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 81, in stepwise\n    m.transform(ConvertQuantActToMultiThreshold(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            }
+          },
+          {
+            "node": "/quant_gap/act_quant/export_handler/Quant",
+            "predecessor": "GlobalAveragePool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          }
+        ]
+      },
+      "weights_after_fold": [
+        {
+          "name": "/conv1/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "input",
+              "FLOAT32",
+              [
+                1,
+                3,
+                32,
+                32
+              ]
+            ],
+            [
+              "/conv1/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                32,
+                3,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "0hzple",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "0hzple",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ],
+            [
+              "HnCevb",
+              "FLOAT32",
+              [
+                1,
+                32,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv1/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu1/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv1/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu1/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/pool1/MaxPool",
+          "op": "MaxPool",
+          "inputs": [
+            [
+              "/relu1/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/pool1/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_pool1/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/pool1/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ],
+            [
+              "/quant_pool1/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "amgzxf",
+              "FLOAT32",
+              []
+            ],
+            [
+              "PymcB8",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_pool1/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv2/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_pool1/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ],
+            [
+              "/conv2/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                64,
+                32,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "167Mgy",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "167Mgy",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ],
+            [
+              "i5E99u",
+              "FLOAT32",
+              [
+                1,
+                64,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv2/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu2/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv2/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu2/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/pool2/MaxPool",
+          "op": "MaxPool",
+          "inputs": [
+            [
+              "/relu2/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/pool2/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_pool2/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/pool2/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_pool2/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "MbXzdC",
+              "FLOAT32",
+              []
+            ],
+            [
+              "M3oZDn",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_pool2/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv3/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_pool2/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ],
+            [
+              "/conv3/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                128,
+                64,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "f7PyUv",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "f7PyUv",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "VRNl6g",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv3/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu3/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv3/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu3/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_conv3/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/relu3/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_conv3/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "uzjzBm",
+              "FLOAT32",
+              []
+            ],
+            [
+              "QrsOUt",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_conv3/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv4/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_conv3/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/conv4/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                128,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "MHDDLq",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "MHDDLq",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "ffqSwO",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv4/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu4/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv4/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu4/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_conv4/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/relu4/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_conv4/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "lEmSir",
+              "FLOAT32",
+              []
+            ],
+            [
+              "eGYjYr",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_conv4/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/gap/GlobalAveragePool",
+          "op": "GlobalAveragePool",
+          "inputs": [
+            [
+              "/quant_conv4/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/gap/GlobalAveragePool_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_gap/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/gap/GlobalAveragePool_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ],
+            [
+              "/quant_gap/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "jDhYtG",
+              "FLOAT32",
+              []
+            ],
+            [
+              "863DwX",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_gap/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/Flatten",
+          "op": "Flatten",
+          "inputs": [
+            [
+              "/quant_gap/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/Flatten_output_0",
+              "FLOAT32",
+              [
+                1,
+                128
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "MatMul",
+          "inputs": [
+            [
+              "/Flatten_output_0",
+              "FLOAT32",
+              [
+                1,
+                128
+              ]
+            ],
+            [
+              "ApuUSw",
+              "INT8",
+              [
+                128,
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "z3Eh2S",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "z3Eh2S",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ],
+            [
+              "NxE7SP",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "DqgCYB",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Add",
+          "inputs": [
+            [
+              "DqgCYB",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ],
+            [
+              "fc.bias",
+              "FLOAT32",
+              [
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "logits",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        }
+      ],
+      "monolithic": {
+        "ok": false,
+        "log": [
+          {
+            "step": "cleanup_model",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "ConvertQONNXtoFINN",
+            "ok": false,
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 39, in step\n    m2 = m.transform(tf)\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/convert_qonnx_to_finn.py\", line 85, in apply\n    model = model.transform(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            },
+            "hist_before": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          }
+        ]
+      }
+    },
+    "mixed": {
+      "file": "simplecnn_mixed_conv4_int4.onnx",
+      "sha256": "483414a32be7af669d6b59f2286b4f19dc11bc6b28127045becf5a47408b0dc2",
+      "original_hist": {
+        "Quant": 10,
+        "Conv": 4,
+        "Relu": 4,
+        "MaxPool": 2,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "stepwise": {
+        "ok": false,
+        "log": [
+          {
+            "step": "InferShapes",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "InferDataTypes",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "ExtractBiasFromConv",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "GemmToMatMul",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Transpose": 1,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "FoldTransposeIntoQuantInit",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "InferDataTypes#2",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "FoldQuantWeights",
+            "ok": true,
+            "hist": {
+              "Conv": 4,
+              "Mul": 5,
+              "Relu": 4,
+              "MaxPool": 2,
+              "Quant": 5,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          },
+          {
+            "step": "ConvertQuantActToMultiThreshold",
+            "ok": false,
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 39, in step\n    m2 = m.transform(tf)\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            },
+            "hist_before": {
+              "Conv": 4,
+              "Mul": 5,
+              "Relu": 4,
+              "MaxPool": 2,
+              "Quant": 5,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "MatMul": 1,
+              "Add": 1
+            }
+          }
+        ],
+        "activation_quant_probes": [
+          {
+            "node": "/quant_pool1/act_quant/export_handler/Quant",
+            "predecessor": "MaxPool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          },
+          {
+            "node": "/quant_pool2/act_quant/export_handler/Quant",
+            "predecessor": "MaxPool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          },
+          {
+            "node": "/quant_conv3/act_quant/export_handler/Quant",
+            "predecessor": "Relu",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "failed",
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 81, in stepwise\n    m.transform(ConvertQuantActToMultiThreshold(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            }
+          },
+          {
+            "node": "/quant_conv4/act_quant/export_handler/Quant",
+            "predecessor": "Relu",
+            "bitwidth": 4.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "failed",
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 81, in stepwise\n    m.transform(ConvertQuantActToMultiThreshold(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            }
+          },
+          {
+            "node": "/quant_gap/act_quant/export_handler/Quant",
+            "predecessor": "GlobalAveragePool",
+            "bitwidth": 8.0,
+            "signed": 1,
+            "narrow": 0,
+            "result": "converted"
+          }
+        ]
+      },
+      "weights_after_fold": [
+        {
+          "name": "/conv1/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "input",
+              "FLOAT32",
+              [
+                1,
+                3,
+                32,
+                32
+              ]
+            ],
+            [
+              "/conv1/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                32,
+                3,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "JaLSjX",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "JaLSjX",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ],
+            [
+              "WTcapi",
+              "FLOAT32",
+              [
+                1,
+                32,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv1/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu1/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv1/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu1/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/pool1/MaxPool",
+          "op": "MaxPool",
+          "inputs": [
+            [
+              "/relu1/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                32,
+                32
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/pool1/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_pool1/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/pool1/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ],
+            [
+              "/quant_pool1/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "rG7xIr",
+              "FLOAT32",
+              []
+            ],
+            [
+              "bmwAtY",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_pool1/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv2/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_pool1/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                32,
+                16,
+                16
+              ]
+            ],
+            [
+              "/conv2/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                64,
+                32,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "434PSq",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "434PSq",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ],
+            [
+              "cR8Q0D",
+              "FLOAT32",
+              [
+                1,
+                64,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv2/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu2/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv2/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu2/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/pool2/MaxPool",
+          "op": "MaxPool",
+          "inputs": [
+            [
+              "/relu2/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                16,
+                16
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/pool2/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_pool2/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/pool2/MaxPool_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_pool2/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "bNHRLP",
+              "FLOAT32",
+              []
+            ],
+            [
+              "P5nRcD",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_pool2/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv3/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_pool2/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                64,
+                8,
+                8
+              ]
+            ],
+            [
+              "/conv3/weight_quant/export_handler/Quant_output_0",
+              "INT8",
+              [
+                128,
+                64,
+                3,
+                3
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "lD12UE",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "lD12UE",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "Z2bXzU",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv3/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu3/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv3/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu3/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_conv3/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/relu3/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_conv3/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "k3yds6",
+              "FLOAT32",
+              []
+            ],
+            [
+              "IuemD3",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_conv3/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/conv4/Conv",
+          "op": "Conv",
+          "inputs": [
+            [
+              "/quant_conv3/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/conv4/weight_quant/export_handler/Quant_output_0",
+              "INT4",
+              [
+                128,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "M46Z7W",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "M46Z7W",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "GIRzrE",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/conv4/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/relu4/Relu",
+          "op": "Relu",
+          "inputs": [
+            [
+              "/conv4/Conv_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/relu4/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_conv4/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/relu4/Relu_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ],
+            [
+              "/quant_conv4/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "8LGkxy",
+              "FLOAT32",
+              []
+            ],
+            [
+              "57q0hD",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_conv4/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/gap/GlobalAveragePool",
+          "op": "GlobalAveragePool",
+          "inputs": [
+            [
+              "/quant_conv4/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                8,
+                8
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/gap/GlobalAveragePool_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/quant_gap/act_quant/export_handler/Quant",
+          "op": "Quant",
+          "inputs": [
+            [
+              "/gap/GlobalAveragePool_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ],
+            [
+              "/quant_gap/act_quant/export_handler/Constant_output_0",
+              "FLOAT32",
+              []
+            ],
+            [
+              "WgPUh7",
+              "FLOAT32",
+              []
+            ],
+            [
+              "ws1poU",
+              "FLOAT32",
+              []
+            ]
+          ],
+          "outputs": [
+            [
+              "/quant_gap/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "/Flatten",
+          "op": "Flatten",
+          "inputs": [
+            [
+              "/quant_gap/act_quant/export_handler/Quant_output_0",
+              "FLOAT32",
+              [
+                1,
+                128,
+                1,
+                1
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "/Flatten_output_0",
+              "FLOAT32",
+              [
+                1,
+                128
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "MatMul",
+          "inputs": [
+            [
+              "/Flatten_output_0",
+              "FLOAT32",
+              [
+                1,
+                128
+              ]
+            ],
+            [
+              "JtVdEn",
+              "INT8",
+              [
+                128,
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "xWMnJs",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Mul",
+          "inputs": [
+            [
+              "xWMnJs",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ],
+            [
+              "tadJUX",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "vLtZZE",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "",
+          "op": "Add",
+          "inputs": [
+            [
+              "vLtZZE",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ],
+            [
+              "fc.bias",
+              "FLOAT32",
+              [
+                10
+              ]
+            ]
+          ],
+          "outputs": [
+            [
+              "logits",
+              "FLOAT32",
+              [
+                1,
+                10
+              ]
+            ]
+          ]
+        }
+      ],
+      "monolithic": {
+        "ok": false,
+        "log": [
+          {
+            "step": "cleanup_model",
+            "ok": true,
+            "hist": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          },
+          {
+            "step": "ConvertQONNXtoFINN",
+            "ok": false,
+            "error": {
+              "type": "ValueError",
+              "message": "FINN only supports unsigned and non-narrow Quant nodes for Relu activations.",
+              "traceback": "Traceback (most recent call last):\n  File \"/artifacts/stage4b/phase_e_convert.py\", line 39, in step\n    m2 = m.transform(tf)\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/convert_qonnx_to_finn.py\", line 85, in apply\n    model = model.transform(\n  File \"/home/manohara/accelerator/finn/deps/qonnx/src/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/quant_act_to_multithreshold.py\", line 150, in apply\n    model = handler.replace_quant_node()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 165, in replace_quant_node\n    self._check_compatibility()\n  File \"/home/manohara/accelerator/finn/src/finn/transformation/qonnx/qonnx_activation_handlers.py\", line 369, in _check_compatibility\n    raise ValueError(\nValueError: FINN only supports unsigned and non-narrow Quant nodes for Relu activations.\n"
+            },
+            "hist_before": {
+              "Quant": 10,
+              "Conv": 4,
+              "Relu": 4,
+              "MaxPool": 2,
+              "GlobalAveragePool": 1,
+              "Flatten": 1,
+              "Gemm": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

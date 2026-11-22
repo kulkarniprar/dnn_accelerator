@@ -1,0 +1,90 @@
+{
+  "uniform_int8": {
+    "path": "/artifacts/finn_integration/stage4a/inputs/simplecnn_int8.onnx",
+    "size_bytes": 451995,
+    "sha256": "663cbc0373c292f015748f1bdb2899e8b3573c6e3a893bc45d4691c6f7ed7a1e",
+    "opset_imports": [
+      [
+        "",
+        20
+      ],
+      [
+        "qonnx.custom_op.general",
+        2
+      ]
+    ],
+    "onnx_checker_valid": true,
+    "onnx_checker_error": null,
+    "inputs": [
+      [
+        "input",
+        [
+          1,
+          3,
+          32,
+          32
+        ]
+      ]
+    ],
+    "outputs": [
+      [
+        "logits",
+        [
+          1,
+          10
+        ]
+      ]
+    ],
+    "initializer_count": 18,
+    "node_count": 23,
+    "original": {
+      "path": "/home/manohara/Downloads/simplecnn_int8.onnx",
+      "sha256": "PASTE_HASH"
+    },
+    "copy_matches_original": false
+  },
+  "mixed_precision": {
+    "path": "/artifacts/finn_integration/stage4a/inputs/simplecnn_mixed_conv4_int4.onnx",
+    "size_bytes": 452061,
+    "sha256": "483414a32be7af669d6b59f2286b4f19dc11bc6b28127045becf5a47408b0dc2",
+    "opset_imports": [
+      [
+        "",
+        20
+      ],
+      [
+        "qonnx.custom_op.general",
+        2
+      ]
+    ],
+    "onnx_checker_valid": true,
+    "onnx_checker_error": null,
+    "inputs": [
+      [
+        "input",
+        [
+          1,
+          3,
+          32,
+          32
+        ]
+      ]
+    ],
+    "outputs": [
+      [
+        "logits",
+        [
+          1,
+          10
+        ]
+      ]
+    ],
+    "initializer_count": 19,
+    "node_count": 23,
+    "original": {
+      "path": "/home/manohara/Downloads/simplecnn_mixed_conv4_int4.onnx",
+      "sha256": "PASTE_HASH"
+    },
+    "copy_matches_original": false
+  }
+}

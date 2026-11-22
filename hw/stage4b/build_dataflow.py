@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""
+Stage 4B.3 - FINN dataflow conversion (estimate-only build, no Vivado needed).
+
+Runs the FINN builder on a *_finn_ready.onnx model from patch_for_finn.py:
+
+  step_qonnx_to_finn            Quant -> MultiThreshold, weights folded to INT
+  step_tidy_up
+  step_streamline               scales/biases absorbed into thresholds,
+                                convs lowered to Im2Col + MatMul, NHWC layout
+  step_cnn_gap_to_hw   (custom) GlobalAveragePool -> GlobalAccPool + Mul(1/64),
+                                re-streamline so the Mul folds into quant_gap
+  step_convert_to_hw            MatMul+MT -> MVAU, Im2Col -> ConvInpGen,
+                                MaxPool -> StreamingMaxPool, MT -> Thresholding
+  step_check_hw_coverage (custom) fails loudly if a non-HW node sits between
+                                HW nodes (would split the dataflow partition)
+  step_create_dataflow_partition
+  step_specialize_layers        choose HLS/RTL variants for xczu7ev (ZCU104)
+  step_target_fps_parallelization  only if --target-fps is given
+  step_apply_folding_config     only if --folding-config is given
+  step_minimize_bit_width
+  step_generate_estimate_reports   analytical LUT/BRAM/DSP/cycles per layer
+
+None of these steps call Vivado or Vitis HLS.
+
+Usage (inside the FINN container started with hw/finn_shell.sh):
+  python build_dataflow.py \
+      --model $PROJ/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_ready.onnx \
+      --golden-dir $PROJ/artifacts/finn_integration/stage4b/patched \
+      --out $PROJ/artifacts/finn_integration/stage4b/build/int8_baseline
+  Optional: --target-fps 5000      (let FINN's SetFolding pick PE/SIMD)
+            --folding-config f.json (apply a given PE/SIMD config)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import traceback
+from collections import Counter
+from pathlib import Path
+
+import finn.builder.build_dataflow as build
+import finn.builder.build_dataflow_config as build_cfg
+import finn.transformation.fpgadataflow.convert_to_hw_layers as to_hw
+import finn.transformation.streamline.absorb as absorb
+from finn.transformation.streamline import Streamline
+from finn.transformation.streamline.reorder import MoveScalarLinearPastInvariants
+from qonnx.core.modelwrapper import ModelWrapper
+from qonnx.transformation.general import (GiveReadableTensorNames, GiveUniqueNodeNames,
+                                          RemoveUnusedTensors)
+from qonnx.transformation.infer_data_layouts import InferDataLayouts
+from qonnx.transformation.infer_datatypes import InferDataTypes
+from qonnx.transformation.infer_shapes import InferShapes
+
+HW_DOMAIN_PREFIX = "finn.custom_op.fpgadataflow"
+STEP_LOG: list = []
+
+
+def hist(model: ModelWrapper) -> dict:
+    return dict(Counter(n.op_type for n in model.graph.node))
+
+
+def is_hw(node) -> bool:
+    return node.domain.startswith(HW_DOMAIN_PREFIX)
+
+
+# ----------------------------------------------------------------------------- custom steps
+def step_cnn_gap_to_hw(model: ModelWrapper, cfg) -> ModelWrapper:
+    """GlobalAveragePool -> GlobalAccPool (HW) + scalar Mul(1/(H*W)); then fold that Mul
+    and the surrounding transposes into the following MultiThreshold (quant_gap)."""
+    model = model.transform(to_hw.InferGlobalAccPoolLayer())
+    model = model.transform(MoveScalarLinearPastInvariants())
+    model = model.transform(Streamline())
+    model = model.transform(absorb.AbsorbTransposeIntoMultiThreshold())
+    model = model.transform(absorb.AbsorbConsecutiveTransposes())
+    model = model.transform(InferShapes())
+    model = model.transform(InferDataTypes())
+    model = model.transform(InferDataLayouts())
+    model = model.transform(RemoveUnusedTensors())
+    model = model.transform(GiveUniqueNodeNames())
+    model = model.transform(GiveReadableTensorNames())
+    return model
+
+
+def step_check_hw_coverage(model: ModelWrapper, cfg) -> ModelWrapper:
+    """Every node between the first and last HW node must itself be HW, otherwise
+    CreateDataflowPartition produces more than one partition."""
+    nodes = list(model.graph.node)
+    flags = [is_hw(n) for n in nodes]
+    report = {"nodes": [{"name": n.name, "op_type": n.op_type, "hw": f} for n, f in zip(nodes, flags)]}
+    if any(flags):
+        first, last = flags.index(True), len(flags) - 1 - flags[::-1].index(True)
+        inner = [n for n, f in zip(nodes[first:last + 1], flags[first:last + 1]) if not f]
+        report["head_sw_nodes"] = [n.op_type for n in nodes[:first]]
+        report["tail_sw_nodes"] = [n.op_type for n in nodes[last + 1:]]
+        report["non_hw_inside_dataflow"] = [{"name": n.name, "op_type": n.op_type} for n in inner]
+    else:
+        report["non_hw_inside_dataflow"] = "NO HW NODES AT ALL"
+    out = Path(cfg.output_dir) / "hw_coverage.json"
+    out.write_text(json.dumps(report, indent=2))
+    bad = report["non_hw_inside_dataflow"]
+    if bad:
+        raise RuntimeError(f"non-HW nodes inside the dataflow region: {bad}  (see {out})")
+    return model
+
+
+def logged(step):
+    """Wrap a builder step (string or callable) so op histograms and errors are recorded."""
+    from finn.builder.build_dataflow_steps import build_dataflow_step_lookup
+    fn = step if callable(step) else build_dataflow_step_lookup[step]
+    name = step if isinstance(step, str) else step.__name__
+
+    def wrapper(model, cfg):
+        before = hist(model)
+        try:
+            model = fn(model, cfg)
+            STEP_LOG.append({"step": name, "ok": True, "hist_before": before, "hist_after": hist(model)})
+            return model
+        except Exception as e:  # noqa: BLE001 - record and re-raise
+            STEP_LOG.append({"step": name, "ok": False, "hist_before": before,
+                             "error": {"type": type(e).__name__, "message": str(e),
+                                       "traceback": traceback.format_exc()}})
+            raise
+    wrapper.__name__ = name
+    return wrapper
+
+
+# ----------------------------------------------------------------------------- main
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True, type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--golden-dir", type=Path, help="dir with <stem>_golden_input_0.npy / _output_0.npy")
+    ap.add_argument("--board", default="ZCU104")
+    ap.add_argument("--clk-ns", type=float, default=10.0)
+    ap.add_argument("--target-fps", type=int, default=None)
+    ap.add_argument("--folding-config", type=Path, default=None)
+    ap.add_argument("--force", action="store_true", help="delete --out if it exists")
+    a = ap.parse_args(argv)
+
+    if a.out.exists():
+        if not a.force:
+            raise SystemExit(f"{a.out} exists; use --force to overwrite")
+        shutil.rmtree(a.out)
+    a.out.mkdir(parents=True)
+
+    steps = ["step_qonnx_to_finn", "step_tidy_up", "step_streamline", step_cnn_gap_to_hw,
+             "step_convert_to_hw", step_check_hw_coverage, "step_create_dataflow_partition",
+             "step_specialize_layers"]
+    if a.target_fps:
+        steps.append("step_target_fps_parallelization")
+    if a.folding_config:
+        steps.append("step_apply_folding_config")
+    steps += ["step_minimize_bit_width", "step_generate_estimate_reports"]
+
+    verify = {}
+    stem = a.model.stem.replace("_finn_ready", "")
+    if a.golden_dir:
+        gi = a.golden_dir / f"{stem}_golden_input_0.npy"
+        go = a.golden_dir / f"{stem}_golden_output_0.npy"
+        if gi.exists() and go.exists():
+            verify = dict(
+                verify_steps=[build_cfg.VerificationStepType.QONNX_TO_FINN_PYTHON,
+                              build_cfg.VerificationStepType.TIDY_UP_PYTHON,
+                              build_cfg.VerificationStepType.STREAMLINED_PYTHON],
+                verify_input_npy=str(gi), verify_expected_output_npy=str(go),
+                verify_save_full_context=False)
+
+    cfg = build_cfg.DataflowBuildConfig(
+        output_dir=str(a.out),
+        board=a.board,
+        shell_flow_type=build_cfg.ShellFlowType.VIVADO_ZYNQ,
+        synth_clk_period_ns=a.clk_ns,
+        target_fps=a.target_fps,
+        folding_config_file=str(a.folding_config) if a.folding_config else None,
+        steps=[logged(s) for s in steps],
+        generate_outputs=[build_cfg.DataflowOutputType.ESTIMATE_REPORTS],
+        save_intermediate_models=True,
+        verbose=True,
+        enable_build_pdb_debug=False,   # default True drops into pdb on error and hangs the run
+        **verify,
+    )
+    status = "ok"
+    try:
+        rc = build.build_dataflow_cfg(str(a.model), cfg)
+        status = "ok" if rc == 0 else f"builder returned {rc}"
+    except Exception as e:  # noqa: BLE001
+        status = f"exception: {type(e).__name__}: {e}"
+    if any(not s["ok"] for s in STEP_LOG):
+        status = "failed at " + next(s["step"] for s in STEP_LOG if not s["ok"])
+    (a.out / "stage4b_step_log.json").write_text(json.dumps(
+        {"model": str(a.model), "status": status, "board": a.board, "clk_ns": a.clk_ns,
+         "target_fps": a.target_fps, "folding_config": str(a.folding_config) if a.folding_config else None,
+         "steps": STEP_LOG}, indent=2))
+    print(f"\n=== Stage 4B build: {status} ===")
+    for s in STEP_LOG:
+        print(f"  {'OK ' if s['ok'] else 'ERR'} {s['step']:<36} {s.get('hist_after', s.get('error', {}).get('message'))}")
+    print(f"  log: {a.out/'stage4b_step_log.json'}")
+    return 0 if status == "ok" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -27,3 +27,12 @@ Thumbs.db
 
 # Numerical diagnostics artifacts
 artifacts/numerical_diagnostics/
+
+# FINN flow outputs (regenerable, large). Reports are kept.
+# (the global 'build/' rule above would hide all Stage 4B build reports; re-include that dir)
+!artifacts/finn_integration/stage4b/build/
+artifacts/finn_integration/stage4b/build/**/intermediate_models/
+artifacts/finn_integration/stage4b/build/**/*.onnx
+artifacts/finn_integration/stage4b/patched/*.onnx
+artifacts/finn_integration/stage4b/patched/*.npy
+artifacts/finn_integration/**/attempt*/partial_*.onnx
