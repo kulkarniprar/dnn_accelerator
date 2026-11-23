@@ -11,3 +11,4 @@ mounted in the FINN container as /artifacts. Reports written then contain /artif
 
 From now on the project is mounted at its own absolute path (hw/finn_shell.sh).
 FINN stays at ~/accelerator/finn (commit 38c42bf95abbdad493db0b0f5053060074698908).
+| /home/manohara/accelerator/finn (FINN repo) | third_party/finn (git submodule, same commit 38c42bf) |
