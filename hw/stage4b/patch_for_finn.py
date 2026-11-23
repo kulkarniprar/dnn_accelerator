@@ -26,18 +26,21 @@ What the patch does (each step stated with its numerical effect)
       EXACT: Quant (round + clip) is monotone non-decreasing, so
       Quant(max(x)) == max(Quant(x)) element-wise.
 
-  T2  For every activation Quant fed by a Relu: signed b-bit -> unsigned (b-1)-bit,
-      same scale, zero-point 0, narrow=0, same rounding mode.
+  T2  For every activation Quant whose input is provably >= 0 (fed by a Relu, or by
+      an unsigned Quant through MaxPool / GlobalAveragePool / ...):
+      signed b-bit -> unsigned (b-1)-bit, same scale, zero-point 0, narrow=0.
       EXACT: the input is >= 0, so a signed b-bit quantiser can only produce
       codes 0 .. 2^(b-1)-1, which is precisely the unsigned (b-1)-bit range.
+      Covers quant_pool1/2, quant_conv3/4 and quant_gap (FINN's Thresholding
+      rejects negative thresholds on an unsigned input).
       Each patched node gets its OWN new bit-width initialiser (fixes P4).
          INT8 model : 8-bit signed  -> 7-bit unsigned (128 levels, 127 thresholds)
          mixed conv4: 4-bit signed  -> 3-bit unsigned (8 levels,   7 thresholds)
 
-  T3  Integer input. The graph input becomes the INT8 code q of the normalised
-      image, followed by Mul(s_in):
-          q = clip(round(x_norm / s_in), -128, 127)
-      s_in = max over channels of max(mean/std, (1-mean)/std) / 127, so the full
+  T3  Integer input. The graph input becomes the INT<n> code q of the normalised
+      image (n = --input-bits, default 8), followed by Mul(s_in):
+          q = clip(round(x_norm / s_in), -2^(n-1), 2^(n-1)-1)
+      s_in = max over channels of max(mean/std, (1-mean)/std) / (2^(n-1)-1), so the full
       normalised CIFAR-10 range is covered with no clipping. Zero padding of conv1
       stays exact because q = 0 <=> x = 0.
       APPROXIMATE: this is the only step that changes numbers. Its step size
@@ -143,9 +146,9 @@ def toposort(graph: onnx.GraphProto) -> None:
     graph.node.extend(ordered)
 
 
-def input_scale(mean, std) -> float:
+def input_scale(mean, std, bits: int = 8) -> float:
     lim = max(max(m / s, (1.0 - m) / s) for m, s in zip(mean, std))
-    return float(lim / 127.0)
+    return float(lim / (2 ** (bits - 1) - 1))
 
 
 def set_finn_datatype(model: onnx.ModelProto, tensor: str, dtype: str) -> None:
@@ -188,32 +191,54 @@ def t1_quant_before_maxpool(G: Graph, log: list) -> None:
     toposort(G.g)
 
 
+# ops whose output is >= 0 whenever their (data) input is >= 0
+NONNEG_PRESERVING = {"MaxPool", "AveragePool", "GlobalAveragePool", "GlobalMaxPool",
+                     "Flatten", "Reshape", "Transpose", "Identity", "Squeeze", "Unsqueeze"}
+
+
 def t2_unsigned_after_relu(G: Graph, log: list) -> None:
-    for q in [n for n in G.g.node if G.is_act_quant(n)]:
-        prod = G.producer(q.input[0])
-        if prod is None or prod.op_type != "Relu":
+    """Signed b-bit -> unsigned (b-1)-bit for every activation Quant whose input is
+    provably >= 0: fed by a Relu, by an unsigned Quant, or through ops that preserve
+    non-negativity (MaxPool, GlobalAveragePool, ...). Walks the graph in topological
+    order so a Quant made unsigned here makes its consumers' inputs non-negative too
+    (needed for quant_gap: Relu -> quant_conv4 -> GlobalAveragePool -> quant_gap)."""
+    nonneg = set()
+    for n in list(G.g.node):
+        if n.op_type == "Relu":
+            nonneg.add(n.output[0])
             continue
-        a = attrs(q)
-        zp = G.init(q.input[2])
-        bw = G.init(q.input[3])
+        if n.op_type in NONNEG_PRESERVING and n.input[0] in nonneg:
+            nonneg.add(n.output[0])
+            continue
+        if not G.is_act_quant(n):
+            continue
+        a = attrs(n)
         if a.get("signed", 1) == 0:
+            nonneg.add(n.output[0])
             continue
+        if n.input[0] not in nonneg:
+            continue
+        zp = G.init(n.input[2])
+        bw = G.init(n.input[3])
         if a.get("narrow", 0) != 0 or zp is None or np.any(zp != 0) or bw is None or bw.size != 1:
-            raise RuntimeError(f"{q.name}: unexpected quantiser form {a}, zp={zp}, bw={bw}")
+            raise RuntimeError(f"{n.name}: unexpected quantiser form {a}, zp={zp}, bw={bw}")
         b = int(bw.item())
-        new_bw_name = G.add_init(f"{q.name}/bitwidth_unsigned", float(b - 1))
-        old_bw_name = q.input[3]
-        q.input[3] = new_bw_name
-        set_int_attr(q, "signed", 0)
-        log.append({"transform": "T2_signed_to_unsigned_after_relu", "quant": q.name,
+        prod = G.producer(n.input[0])
+        new_bw_name = G.add_init(f"{n.name}/bitwidth_unsigned", float(b - 1))
+        old_bw_name = n.input[3]
+        n.input[3] = new_bw_name
+        set_int_attr(n, "signed", 0)
+        nonneg.add(n.output[0])
+        log.append({"transform": "T2_signed_to_unsigned_nonneg_input", "quant": n.name,
+                    "fed_by": prod.op_type if prod else "graph_input",
                     "before": {"signed": 1, "bitwidth": b, "bitwidth_initializer": old_bw_name},
                     "after": {"signed": 0, "bitwidth": b - 1, "bitwidth_initializer": new_bw_name},
-                    "scale": float(G.init(q.input[1]).item()),
+                    "scale": float(G.init(n.input[1]).item()),
                     "levels": 2 ** (b - 1), "exact": True})
 
 
-def t3_integer_input(G: Graph, log: list, mean, std) -> float:
-    s_in = input_scale(mean, std)
+def t3_integer_input(G: Graph, log: list, mean, std, bits: int = 8) -> float:
+    s_in = input_scale(mean, std, bits)
     inp = G.g.input[0].name
     deq = f"{inp}_dequant"
     for n in G.g.node:
@@ -222,10 +247,11 @@ def t3_integer_input(G: Graph, log: list, mean, std) -> float:
                 n.input[k] = deq
     sname = G.add_init("input_scale", np.float32(s_in))
     G.g.node.insert(0, helper.make_node("Mul", [inp, sname], [deq], name="/input_dequant/Mul"))
-    set_finn_datatype(G.m, inp, "INT8")
-    log.append({"transform": "T3_integer_input", "graph_input": inp, "finn_datatype": "INT8",
-                "scale": s_in, "mean": list(mean), "std": list(std),
-                "host_preprocessing": "q = clip(round(((x/255) - mean) / std / scale), -128, 127)",
+    set_finn_datatype(G.m, inp, f"INT{bits}")
+    lo, hi = -(2 ** (bits - 1)), 2 ** (bits - 1) - 1
+    log.append({"transform": "T3_integer_input", "graph_input": inp, "finn_datatype": f"INT{bits}",
+                "input_bits": bits, "scale": s_in, "mean": list(mean), "std": list(std),
+                "host_preprocessing": f"q = clip(round(((x/255) - mean) / std / scale), {lo}, {hi})",
                 "exact": False})
     return s_in
 
@@ -266,6 +292,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--mean", type=float, nargs=3, default=CIFAR_MEAN)
     ap.add_argument("--std", type=float, nargs=3, default=CIFAR_STD)
+    ap.add_argument("--input-bits", type=int, default=8,
+                    help="bit width of the integer graph input (T3); 8 = INT8")
     args = ap.parse_args(argv)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -289,7 +317,7 @@ def main(argv=None) -> int:
     m_ready = onnx.ModelProto()
     m_ready.CopyFrom(m_exact)
     G = Graph(m_ready)
-    s_in = t3_integer_input(G, report["edits"], args.mean, args.std)
+    s_in = t3_integer_input(G, report["edits"], args.mean, args.std, args.input_bits)
     toposort(G.g)
     m_ready = finalize(m_ready)
     p_ready = args.out_dir / f"{stem}_finn_ready.onnx"
@@ -300,20 +328,21 @@ def main(argv=None) -> int:
     after = precision_summary(m_ready)
     after_w = {r["node"]: r["bitwidth"] for r in after if r["kind"] == "weight"}
     assert before_w == after_w, f"weight bit widths changed: {before_w} vs {after_w}"
-    remaining_signed_relu = [r for r in after if r["kind"] == "activation" and r["fed_by"] == "Relu" and r["signed"]]
-    assert not remaining_signed_relu, remaining_signed_relu
+    remaining_signed = [r for r in after if r["kind"] == "activation" and r["signed"]
+                        and r["fed_by"] in ({"Relu"} | NONNEG_PRESERVING)]
+    assert not remaining_signed, f"signed quantiser on a non-negative input remains: {remaining_signed}"
     dangling_relu = [n.name for n in m_ready.graph.node if n.op_type == "Relu"
                      and not any(c.op_type == "Quant" for c in Graph(m_ready).consumers(n.output[0]))]
     assert not dangling_relu, f"Relu not followed by Quant: {dangling_relu}"
 
-    report.update({"precision_after": after, "input_scale": s_in,
+    report.update({"precision_after": after, "input_scale": s_in, "input_bits": args.input_bits,
                    "outputs": {"exact": {"path": str(p_exact), "sha256": sha256(p_exact)},
                                "ready": {"path": str(p_ready), "sha256": sha256(p_ready)}},
-                   "checks": {"weight_bitwidths_unchanged": True, "no_signed_quant_after_relu": True,
+                   "checks": {"weight_bitwidths_unchanged": True, "no_signed_quant_on_nonneg_input": True,
                               "every_relu_followed_by_quant": True, "onnx_checker": "valid"}})
     rp = args.out_dir / f"{stem}_patch_report.json"
     rp.write_text(json.dumps(report, indent=2))
-    print(f"[ok] {p_exact.name}\n[ok] {p_ready.name}\n[ok] {rp.name}  (input scale {s_in:.6f})")
+    print(f"[ok] {p_exact.name}\n[ok] {p_ready.name}\n[ok] {rp.name}  (input INT{args.input_bits}, scale {s_in:.6f})")
     for e in report["edits"]:
         print("    ", e["transform"], e.get("quant", e.get("graph_input")),
               e.get("before", ""), "->" if "after" in e else "", e.get("after", ""))

@@ -1,0 +1,6 @@
+layer,mvau,MW,MH,expected_MW,expected_MH,match,inputDataType,weightDataType,outputDataType,PE,SIMD,has_thresholds,cycles
+conv1,MVAU_hls_0,27,32,27,32,True,INT8,INT8,UINT7,1,1,True,884736
+conv2,MVAU_hls_1,288,64,288,64,True,UINT7,INT8,UINT7,1,1,True,4718592
+conv3,MVAU_hls_2,576,128,576,128,True,UINT7,INT8,UINT7,1,1,True,4718592
+conv4,MVAU_hls_3,128,128,128,128,True,UINT7,INT8,UINT7,1,1,True,1048576
+fc,MVAU_rtl_0,128,10,128,10,True,UINT7,INT8,INT20,1,1,False,1280

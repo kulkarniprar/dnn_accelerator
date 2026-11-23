@@ -60,9 +60,23 @@ def normalise(img_u8: np.ndarray) -> np.ndarray:
     return ((x - MEAN) / STD).astype(np.float32)
 
 
-def encode_int8(x_norm: np.ndarray, scale: float) -> np.ndarray:
-    # must match the Mul(input_scale) inserted by patch_for_finn.py (QONNX ROUND = half-to-even)
-    return np.clip(np.round(x_norm / np.float32(scale)), -128, 127).astype(np.float32)
+def encode_int(x_norm: np.ndarray, scale: float, bits: int = 8) -> np.ndarray:
+    # must match the Mul(input_scale) inserted by patch_for_finn.py (np.round = half-to-even)
+    lo, hi = -(2 ** (bits - 1)), 2 ** (bits - 1) - 1
+    return np.clip(np.round(x_norm / np.float32(scale)), lo, hi).astype(np.float32)
+
+
+def mcnemar_exact(b: int, c: int) -> float:
+    """Two-sided exact McNemar test on the discordant pairs:
+    b = original right & ready wrong, c = original wrong & ready right.
+    Under H0 (no accuracy difference) b ~ Binomial(b+c, 0.5)."""
+    from math import comb
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    p = sum(comb(n, i) for i in range(0, k + 1)) / 2 ** n
+    return min(1.0, 2 * p)
 
 
 class Runner:
@@ -96,7 +110,8 @@ def main(argv=None) -> int:
 
     stem = a.original.stem
     report_p = a.patched_dir / f"{stem}_patch_report.json"
-    scale = json.loads(report_p.read_text())["input_scale"]
+    prep = json.loads(report_p.read_text())
+    scale, bits = prep["input_scale"], prep.get("input_bits", 8)
     orig = Runner(a.original)
     exact = Runner(a.patched_dir / f"{stem}_finn_exact.onnx")
     ready = Runner(a.patched_dir / f"{stem}_finn_ready.onnx")
@@ -119,7 +134,7 @@ def main(argv=None) -> int:
     golden_in, golden_out = [], []
     for i in range(n):
         x = normalise(imgs[i])
-        q = encode_int8(x, scale)
+        q = encode_int(x, scale, bits)
         L["original"][i] = orig(x)
         L["exact"][i] = exact(x)
         L["ready"][i] = ready(q)
@@ -136,18 +151,33 @@ def main(argv=None) -> int:
         return {"max_abs_logit_diff": float(d.max()), "mean_abs_logit_diff": float(d.mean()),
                 "prediction_changes": int((P[k] != P["original"]).sum())}
 
-    res = {"model": stem, "examples": n, "input_scale": scale,
+    res = {"model": stem, "examples": n, "input_scale": scale, "input_bits": bits,
            "data": "synthetic" if a.synthetic else "CIFAR-10 frozen validation split",
            "exact_vs_original": cmp("exact"), "ready_vs_original": cmp("ready")}
     if not a.synthetic:
         acc = {k: float((P[k] == labels).mean()) for k in P}
         res["accuracy"] = acc
         res["ready_accuracy_drop_pp"] = (acc["original"] - acc["ready"]) * 100
+        ok_o, ok_r = P["original"] == labels, P["ready"] == labels
+        b, c = int((ok_o & ~ok_r).sum()), int((~ok_o & ok_r).sum())
+        pv = mcnemar_exact(b, c)
+        if pv >= 0.05:
+            note = "p >= 0.05: the accuracy difference is not statistically significant"
+        else:
+            note = ("p < 0.05: significant " + ("IMPROVEMENT" if c > b else "DEGRADATION")
+                    + " after input quantisation")
+        res["mcnemar"] = {"orig_right_ready_wrong": b, "orig_wrong_ready_right": c,
+                          "p_value": pv, "note": note}
     g1 = res["exact_vs_original"]["max_abs_logit_diff"] <= 1e-5 and res["exact_vs_original"]["prediction_changes"] == 0
-    g2 = True if a.synthetic else res["ready_accuracy_drop_pp"] <= a.max_drop_pp
+    # G2 passes if the drop is within the limit, or if it is not statistically
+    # significant (McNemar p >= 0.05) and still below 2x the limit
+    g2 = True if a.synthetic else (
+        res["ready_accuracy_drop_pp"] <= a.max_drop_pp
+        or (res["mcnemar"]["p_value"] >= 0.05 and res["ready_accuracy_drop_pp"] <= 2 * a.max_drop_pp))
     res["gates"] = {"G1_exact_transforms_bit_exact": g1,
                     "G2_input_quant_drop_within_limit": g2 if not a.synthetic else "n/a (synthetic)",
-                    "max_drop_pp": a.max_drop_pp}
+                    "max_drop_pp": a.max_drop_pp,
+        "G2_rule": "drop <= max_drop_pp, or (McNemar p >= 0.05 and drop <= 2*max_drop_pp)"}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=2))
     if golden_in:

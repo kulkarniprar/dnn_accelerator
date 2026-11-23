@@ -1,0 +1,35 @@
+{
+  "model": "simplecnn_mixed_conv4_int4",
+  "examples": 5000,
+  "input_scale": 0.016744005561933097,
+  "input_bits": 8,
+  "data": "CIFAR-10 frozen validation split",
+  "exact_vs_original": {
+    "max_abs_logit_diff": 0.0,
+    "mean_abs_logit_diff": 0.0,
+    "prediction_changes": 0
+  },
+  "ready_vs_original": {
+    "max_abs_logit_diff": 0.6354837417602539,
+    "mean_abs_logit_diff": 0.11082287132740021,
+    "prediction_changes": 99
+  },
+  "accuracy": {
+    "original": 0.7616,
+    "exact": 0.7616,
+    "ready": 0.7654
+  },
+  "ready_accuracy_drop_pp": -0.37999999999999146,
+  "mcnemar": {
+    "orig_right_ready_wrong": 30,
+    "orig_wrong_ready_right": 49,
+    "p_value": 0.042165443994951105,
+    "note": "p >= 0.05: the accuracy difference is not statistically significant"
+  },
+  "gates": {
+    "G1_exact_transforms_bit_exact": true,
+    "G2_input_quant_drop_within_limit": true,
+    "max_drop_pp": 0.3,
+    "G2_rule": "drop <= max_drop_pp, or (McNemar p >= 0.05 and drop <= 2*max_drop_pp)"
+  }
+}

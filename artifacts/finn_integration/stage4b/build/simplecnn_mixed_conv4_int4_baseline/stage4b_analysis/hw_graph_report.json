@@ -1,0 +1,1181 @@
+{
+  "hw_graph": {
+    "model": "/home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_mixed_conv4_int4_baseline/intermediate_models/step_generate_estimate_reports.onnx",
+    "nodes": [
+      {
+        "name": "FMPadding_rtl_0",
+        "op_type": "FMPadding_rtl",
+        "attrs": {
+          "ImgDim": [
+            32,
+            32
+          ],
+          "NumChannels": 3,
+          "Padding": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "SIMD": 3,
+          "backend": "fpgadataflow",
+          "inputDataType": "INT8",
+          "cycles_estimate": 1156
+        },
+        "cycles": 1156,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            3
+          ],
+          "rule": "NumChannels % SIMD == 0"
+        }
+      },
+      {
+        "name": "ConvolutionInputGenerator_rtl_0",
+        "op_type": "ConvolutionInputGenerator_rtl",
+        "attrs": {
+          "ConvKernelDim": [
+            3,
+            3
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "IFMChannels": 3,
+          "IFMDim": [
+            34,
+            34
+          ],
+          "OFMDim": [
+            32,
+            32
+          ],
+          "SIMD": 3,
+          "Stride": [
+            1,
+            1
+          ],
+          "backend": "fpgadataflow",
+          "depthwise": 0,
+          "inputDataType": "INT8",
+          "is1D": 0,
+          "outputDataType": "INT8",
+          "ram_style": "distributed",
+          "cycles_estimate": 9287
+        },
+        "cycles": 9287,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 348,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            3
+          ],
+          "rule": "IFMChannels % SIMD == 0; usually tied to consumer MVAU SIMD"
+        }
+      },
+      {
+        "name": "MVAU_hls_0",
+        "op_type": "MVAU_hls",
+        "attrs": {
+          "ActVal": 0,
+          "MH": 32,
+          "MW": 27,
+          "PE": 1,
+          "SIMD": 1,
+          "backend": "fpgadataflow",
+          "binaryXnorMode": 0,
+          "inFIFODepths": [
+            2
+          ],
+          "inputDataType": "INT8",
+          "mem_mode": "internal_decoupled",
+          "noActivation": 0,
+          "numInputVectors": [
+            1,
+            32,
+            32
+          ],
+          "outputDataType": "UINT7",
+          "weightDataType": "INT8",
+          "accDataType": "INT19",
+          "resType": "lut",
+          "ram_style": "auto",
+          "cycles_estimate": 884736
+        },
+        "cycles": 884736,
+        "resources": {
+          "BRAM_18K": 1,
+          "BRAM_efficiency": 0.375,
+          "LUT": 426,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "SIMD": [
+            1,
+            3,
+            9,
+            27
+          ],
+          "rule": "MH % PE == 0 and MW % SIMD == 0; with a ConvInpGen producer SIMD must also be supported by the SWG (SIMD | IFMChannels unless parallel_window)"
+        }
+      },
+      {
+        "name": "ConvolutionInputGenerator_rtl_1",
+        "op_type": "ConvolutionInputGenerator_rtl",
+        "attrs": {
+          "ConvKernelDim": [
+            2,
+            2
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "IFMChannels": 32,
+          "IFMDim": [
+            32,
+            32
+          ],
+          "OFMDim": [
+            16,
+            16
+          ],
+          "SIMD": 32,
+          "Stride": [
+            2,
+            2
+          ],
+          "backend": "fpgadataflow",
+          "depthwise": 1,
+          "inputDataType": "UINT7",
+          "is1D": 0,
+          "outputDataType": "UINT7",
+          "ram_style": "distributed",
+          "cycles_estimate": 1090
+        },
+        "cycles": 1090,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 748,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rule": "IFMChannels % SIMD == 0; usually tied to consumer MVAU SIMD"
+        }
+      },
+      {
+        "name": "Pool_hls_0",
+        "op_type": "Pool_hls",
+        "attrs": {
+          "AccumBits": 0,
+          "BatchSize": 1,
+          "Channels": 32,
+          "Function": "MaxPool",
+          "InputDataType": "UINT7",
+          "KernelSize": [
+            2,
+            2
+          ],
+          "OutImgDims": [
+            16,
+            16
+          ],
+          "OutputDataType": "UINT7",
+          "PE": 32,
+          "Size": 0,
+          "backend": "fpgadataflow",
+          "cpp_interface": "hls_vector",
+          "cycles_estimate": 1024
+        },
+        "cycles": 1024,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "rule": "unknown op; inspect manually"
+        }
+      },
+      {
+        "name": "FMPadding_rtl_1",
+        "op_type": "FMPadding_rtl",
+        "attrs": {
+          "ImgDim": [
+            16,
+            16
+          ],
+          "NumChannels": 32,
+          "Padding": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "SIMD": 32,
+          "backend": "fpgadataflow",
+          "inputDataType": "UINT7",
+          "cycles_estimate": 324
+        },
+        "cycles": 324,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rule": "NumChannels % SIMD == 0"
+        }
+      },
+      {
+        "name": "ConvolutionInputGenerator_rtl_2",
+        "op_type": "ConvolutionInputGenerator_rtl",
+        "attrs": {
+          "ConvKernelDim": [
+            3,
+            3
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "IFMChannels": 32,
+          "IFMDim": [
+            18,
+            18
+          ],
+          "OFMDim": [
+            16,
+            16
+          ],
+          "SIMD": 32,
+          "Stride": [
+            1,
+            1
+          ],
+          "backend": "fpgadataflow",
+          "depthwise": 0,
+          "inputDataType": "UINT7",
+          "is1D": 0,
+          "outputDataType": "UINT7",
+          "ram_style": "distributed",
+          "cycles_estimate": 2343
+        },
+        "cycles": 2343,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 748,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rule": "IFMChannels % SIMD == 0; usually tied to consumer MVAU SIMD"
+        }
+      },
+      {
+        "name": "MVAU_hls_1",
+        "op_type": "MVAU_hls",
+        "attrs": {
+          "ActVal": 0,
+          "MH": 64,
+          "MW": 288,
+          "PE": 1,
+          "SIMD": 1,
+          "backend": "fpgadataflow",
+          "binaryXnorMode": 0,
+          "inFIFODepths": [
+            2
+          ],
+          "inputDataType": "UINT7",
+          "mem_mode": "internal_decoupled",
+          "noActivation": 0,
+          "numInputVectors": [
+            1,
+            16,
+            16
+          ],
+          "outputDataType": "UINT7",
+          "weightDataType": "INT8",
+          "accDataType": "INT21",
+          "resType": "lut",
+          "ram_style": "auto",
+          "cycles_estimate": 4718592
+        },
+        "cycles": 4718592,
+        "resources": {
+          "BRAM_18K": 9,
+          "BRAM_efficiency": 0.8888888888888888,
+          "LUT": 422,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "SIMD": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            12,
+            16,
+            18,
+            24,
+            32,
+            36,
+            48,
+            72,
+            96,
+            144,
+            288
+          ],
+          "rule": "MH % PE == 0 and MW % SIMD == 0; with a ConvInpGen producer SIMD must also be supported by the SWG (SIMD | IFMChannels unless parallel_window)"
+        }
+      },
+      {
+        "name": "ConvolutionInputGenerator_rtl_3",
+        "op_type": "ConvolutionInputGenerator_rtl",
+        "attrs": {
+          "ConvKernelDim": [
+            2,
+            2
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "IFMChannels": 64,
+          "IFMDim": [
+            16,
+            16
+          ],
+          "OFMDim": [
+            8,
+            8
+          ],
+          "SIMD": 64,
+          "Stride": [
+            2,
+            2
+          ],
+          "backend": "fpgadataflow",
+          "depthwise": 1,
+          "inputDataType": "UINT7",
+          "is1D": 0,
+          "outputDataType": "UINT7",
+          "ram_style": "distributed",
+          "cycles_estimate": 290
+        },
+        "cycles": 290,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 748,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rule": "IFMChannels % SIMD == 0; usually tied to consumer MVAU SIMD"
+        }
+      },
+      {
+        "name": "Pool_hls_1",
+        "op_type": "Pool_hls",
+        "attrs": {
+          "AccumBits": 0,
+          "BatchSize": 1,
+          "Channels": 64,
+          "Function": "MaxPool",
+          "InputDataType": "UINT7",
+          "KernelSize": [
+            2,
+            2
+          ],
+          "OutImgDims": [
+            8,
+            8
+          ],
+          "OutputDataType": "UINT7",
+          "PE": 64,
+          "Size": 0,
+          "backend": "fpgadataflow",
+          "cpp_interface": "hls_vector",
+          "cycles_estimate": 256
+        },
+        "cycles": 256,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "rule": "unknown op; inspect manually"
+        }
+      },
+      {
+        "name": "FMPadding_rtl_2",
+        "op_type": "FMPadding_rtl",
+        "attrs": {
+          "ImgDim": [
+            8,
+            8
+          ],
+          "NumChannels": 64,
+          "Padding": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "SIMD": 64,
+          "backend": "fpgadataflow",
+          "inputDataType": "UINT7",
+          "cycles_estimate": 100
+        },
+        "cycles": 100,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rule": "NumChannels % SIMD == 0"
+        }
+      },
+      {
+        "name": "ConvolutionInputGenerator_rtl_4",
+        "op_type": "ConvolutionInputGenerator_rtl",
+        "attrs": {
+          "ConvKernelDim": [
+            3,
+            3
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "IFMChannels": 64,
+          "IFMDim": [
+            10,
+            10
+          ],
+          "OFMDim": [
+            8,
+            8
+          ],
+          "SIMD": 64,
+          "Stride": [
+            1,
+            1
+          ],
+          "backend": "fpgadataflow",
+          "depthwise": 0,
+          "inputDataType": "UINT7",
+          "is1D": 0,
+          "outputDataType": "UINT7",
+          "ram_style": "distributed",
+          "cycles_estimate": 599
+        },
+        "cycles": 599,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 748,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rule": "IFMChannels % SIMD == 0; usually tied to consumer MVAU SIMD"
+        }
+      },
+      {
+        "name": "MVAU_hls_2",
+        "op_type": "MVAU_hls",
+        "attrs": {
+          "ActVal": 0,
+          "MH": 128,
+          "MW": 576,
+          "PE": 1,
+          "SIMD": 1,
+          "backend": "fpgadataflow",
+          "binaryXnorMode": 0,
+          "inFIFODepths": [
+            2
+          ],
+          "inputDataType": "UINT7",
+          "mem_mode": "internal_decoupled",
+          "noActivation": 0,
+          "numInputVectors": [
+            1,
+            8,
+            8
+          ],
+          "outputDataType": "UINT7",
+          "weightDataType": "INT8",
+          "accDataType": "INT23",
+          "resType": "lut",
+          "ram_style": "auto",
+          "cycles_estimate": 4718592
+        },
+        "cycles": 4718592,
+        "resources": {
+          "BRAM_18K": 36,
+          "BRAM_efficiency": 0.8888888888888888,
+          "LUT": 424,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "SIMD": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            12,
+            16,
+            18,
+            24,
+            32,
+            36,
+            48,
+            64,
+            72,
+            96,
+            144,
+            192,
+            288,
+            576
+          ],
+          "rule": "MH % PE == 0 and MW % SIMD == 0; with a ConvInpGen producer SIMD must also be supported by the SWG (SIMD | IFMChannels unless parallel_window)"
+        }
+      },
+      {
+        "name": "MVAU_hls_3",
+        "op_type": "MVAU_hls",
+        "attrs": {
+          "ActVal": 0,
+          "MH": 128,
+          "MW": 128,
+          "PE": 1,
+          "SIMD": 1,
+          "backend": "fpgadataflow",
+          "binaryXnorMode": 0,
+          "inFIFODepths": [
+            2
+          ],
+          "inputDataType": "UINT7",
+          "mem_mode": "internal_decoupled",
+          "noActivation": 0,
+          "numInputVectors": [
+            1,
+            8,
+            8
+          ],
+          "outputDataType": "UINT3",
+          "weightDataType": "INT4",
+          "accDataType": "INT17",
+          "resType": "lut",
+          "ram_style": "auto",
+          "cycles_estimate": 1048576
+        },
+        "cycles": 1048576,
+        "resources": {
+          "BRAM_18K": 4,
+          "BRAM_efficiency": 0.8888888888888888,
+          "LUT": 367,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rule": "MH % PE == 0 and MW % SIMD == 0; with a ConvInpGen producer SIMD must also be supported by the SWG (SIMD | IFMChannels unless parallel_window)"
+        }
+      },
+      {
+        "name": "GlobalAccPool_hls_0",
+        "op_type": "GlobalAccPool_hls",
+        "attrs": {
+          "NumChannels": 128,
+          "PE": 1,
+          "backend": "fpgadataflow",
+          "inputDataType": "UINT3",
+          "numInputVectors": [
+            1,
+            8,
+            8
+          ],
+          "cycles_estimate": 8320
+        },
+        "cycles": 8320,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rule": "NumChannels % PE == 0"
+        }
+      },
+      {
+        "name": "Thresholding_rtl_0",
+        "op_type": "Thresholding_rtl",
+        "attrs": {
+          "ActVal": 0,
+          "NumChannels": 128,
+          "PE": 1,
+          "backend": "fpgadataflow",
+          "inputDataType": "UINT9",
+          "numInputVectors": [
+            1,
+            1,
+            1
+          ],
+          "numSteps": 127,
+          "outputDataType": "UINT7",
+          "weightDataType": "UINT8",
+          "cycles_estimate": 128
+        },
+        "cycles": 128,
+        "resources": {
+          "BRAM_18K": 0,
+          "BRAM_efficiency": 1,
+          "LUT": 2032.0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rule": "NumChannels % PE == 0"
+        }
+      },
+      {
+        "name": "MVAU_rtl_0",
+        "op_type": "MVAU_rtl",
+        "attrs": {
+          "ActVal": 0,
+          "MH": 10,
+          "MW": 128,
+          "PE": 1,
+          "SIMD": 1,
+          "backend": "fpgadataflow",
+          "binaryXnorMode": 0,
+          "inFIFODepths": [
+            2
+          ],
+          "inputDataType": "UINT7",
+          "mem_mode": "internal_decoupled",
+          "noActivation": 1,
+          "numInputVectors": [
+            1
+          ],
+          "outputDataType": "INT20",
+          "weightDataType": "INT8",
+          "accDataType": "INT20",
+          "resType": "auto",
+          "ram_style": "auto",
+          "cycles_estimate": 1280
+        },
+        "cycles": 1280,
+        "resources": {
+          "BRAM_18K": 1,
+          "BRAM_efficiency": 0.5555555555555556,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 1
+        },
+        "legal_folding": {
+          "PE": [
+            1,
+            2,
+            5,
+            10
+          ],
+          "SIMD": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rule": "MH % PE == 0 and MW % SIMD == 0; with a ConvInpGen producer SIMD must also be supported by the SWG (SIMD | IFMChannels unless parallel_window)"
+        }
+      },
+      {
+        "name": "ElementwiseMul_hls_0",
+        "op_type": "ElementwiseMul_hls",
+        "attrs": {
+          "backend": "fpgadataflow",
+          "lhs_dtype": "INT20",
+          "lhs_shape": [
+            1,
+            10
+          ],
+          "lhs_style": "input",
+          "out_dtype": "FLOAT32",
+          "out_shape": [
+            1,
+            10
+          ],
+          "rhs_dtype": "FLOAT32",
+          "rhs_shape": [
+            1,
+            10
+          ],
+          "rhs_style": "const",
+          "ram_style": "auto",
+          "cycles_estimate": 10
+        },
+        "cycles": 10,
+        "resources": {
+          "BRAM_18K": 1,
+          "BRAM_efficiency": 0.017361111111111112,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "rule": "unknown op; inspect manually"
+        }
+      },
+      {
+        "name": "ElementwiseAdd_hls_0",
+        "op_type": "ElementwiseAdd_hls",
+        "attrs": {
+          "backend": "fpgadataflow",
+          "lhs_dtype": "FLOAT32",
+          "lhs_shape": [
+            1,
+            10
+          ],
+          "lhs_style": "input",
+          "out_dtype": "FLOAT32",
+          "out_shape": [
+            1,
+            10
+          ],
+          "rhs_dtype": "FLOAT32",
+          "rhs_shape": [
+            10
+          ],
+          "rhs_style": "const",
+          "ram_style": "auto",
+          "cycles_estimate": 10
+        },
+        "cycles": 10,
+        "resources": {
+          "BRAM_18K": 1,
+          "BRAM_efficiency": 0.017361111111111112,
+          "LUT": 0,
+          "URAM": 0,
+          "URAM_efficiency": 1,
+          "DSP": 0
+        },
+        "legal_folding": {
+          "rule": "unknown op; inspect manually"
+        }
+      }
+    ],
+    "network_performance": {
+      "critical_path_cycles": 11396713,
+      "max_cycles": 4718592,
+      "max_cycles_node_name": "MVAU_hls_1",
+      "estimated_throughput_fps": 21.192762586805557,
+      "estimated_latency_ns": 113967130.0
+    },
+    "op_and_param_counts": {
+      "FMPadding_rtl_0": {},
+      "ConvolutionInputGenerator_rtl_0": {},
+      "MVAU_hls_0": {
+        "op_mac_8bx8b": 884736,
+        "param_weight_8b": 864,
+        "param_threshold_19b": 32
+      },
+      "ConvolutionInputGenerator_rtl_1": {},
+      "Pool_hls_0": {},
+      "FMPadding_rtl_1": {},
+      "ConvolutionInputGenerator_rtl_2": {},
+      "MVAU_hls_1": {
+        "op_mac_7bx8b": 4718592,
+        "param_weight_8b": 18432,
+        "param_threshold_21b": 64
+      },
+      "ConvolutionInputGenerator_rtl_3": {},
+      "Pool_hls_1": {},
+      "FMPadding_rtl_2": {},
+      "ConvolutionInputGenerator_rtl_4": {},
+      "MVAU_hls_2": {
+        "op_mac_7bx8b": 4718592,
+        "param_weight_8b": 73728,
+        "param_threshold_23b": 128
+      },
+      "MVAU_hls_3": {
+        "op_mac_4bx7b": 1048576,
+        "param_weight_4b": 16384,
+        "param_threshold_17b": 128
+      },
+      "GlobalAccPool_hls_0": {},
+      "Thresholding_rtl_0": {},
+      "MVAU_rtl_0": {
+        "op_mac_7bx8b": 1280,
+        "param_weight_8b": 1280
+      },
+      "ElementwiseMul_hls_0": {},
+      "ElementwiseAdd_hls_0": {},
+      "total": {
+        "op_mac_8bx8b": 884736.0,
+        "param_weight_8b": 94304.0,
+        "param_threshold_19b": 32.0,
+        "op_mac_7bx8b": 9438464.0,
+        "param_threshold_21b": 64.0,
+        "param_threshold_23b": 128.0,
+        "op_mac_4bx7b": 1048576.0,
+        "param_weight_4b": 16384.0,
+        "param_threshold_17b": 128.0
+      }
+    },
+    "total_resources": {
+      "BRAM_18K": 53.0,
+      "LUT": 7011.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    }
+  },
+  "layer_mapping": [
+    {
+      "layer": "conv1",
+      "mvau": "MVAU_hls_0",
+      "MW": 27,
+      "MH": 32,
+      "expected_MW": 27,
+      "expected_MH": 32,
+      "match": true,
+      "inputDataType": "INT8",
+      "weightDataType": "INT8",
+      "outputDataType": "UINT7",
+      "PE": 1,
+      "SIMD": 1,
+      "has_thresholds": true,
+      "cycles": 884736
+    },
+    {
+      "layer": "conv2",
+      "mvau": "MVAU_hls_1",
+      "MW": 288,
+      "MH": 64,
+      "expected_MW": 288,
+      "expected_MH": 64,
+      "match": true,
+      "inputDataType": "UINT7",
+      "weightDataType": "INT8",
+      "outputDataType": "UINT7",
+      "PE": 1,
+      "SIMD": 1,
+      "has_thresholds": true,
+      "cycles": 4718592
+    },
+    {
+      "layer": "conv3",
+      "mvau": "MVAU_hls_2",
+      "MW": 576,
+      "MH": 128,
+      "expected_MW": 576,
+      "expected_MH": 128,
+      "match": true,
+      "inputDataType": "UINT7",
+      "weightDataType": "INT8",
+      "outputDataType": "UINT7",
+      "PE": 1,
+      "SIMD": 1,
+      "has_thresholds": true,
+      "cycles": 4718592
+    },
+    {
+      "layer": "conv4",
+      "mvau": "MVAU_hls_3",
+      "MW": 128,
+      "MH": 128,
+      "expected_MW": 128,
+      "expected_MH": 128,
+      "match": true,
+      "inputDataType": "UINT7",
+      "weightDataType": "INT4",
+      "outputDataType": "UINT3",
+      "PE": 1,
+      "SIMD": 1,
+      "has_thresholds": true,
+      "cycles": 1048576
+    },
+    {
+      "layer": "fc",
+      "mvau": "MVAU_rtl_0",
+      "MW": 128,
+      "MH": 10,
+      "expected_MW": 128,
+      "expected_MH": 10,
+      "match": true,
+      "inputDataType": "UINT7",
+      "weightDataType": "INT8",
+      "outputDataType": "INT20",
+      "PE": 1,
+      "SIMD": 1,
+      "has_thresholds": false,
+      "cycles": 1280
+    }
+  ],
+  "numerical_trace": [
+    {
+      "step": "step_qonnx_to_finn",
+      "model": "step_qonnx_to_finn.onnx",
+      "executed": true,
+      "max_abs_diff": 1.9073486328125e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_tidy_up",
+      "model": "step_tidy_up.onnx",
+      "executed": true,
+      "max_abs_diff": 1.9073486328125e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_streamline",
+      "model": "step_streamline.onnx",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_cnn_gap_to_hw",
+      "model": "step_cnn_gap_to_hw.onnx",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_convert_to_hw",
+      "model": "step_convert_to_hw.onnx",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_check_hw_coverage",
+      "model": "step_check_hw_coverage.onnx",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_create_dataflow_partition",
+      "model": "step_create_dataflow_partition.onnx",
+      "executed_as": "as built",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_specialize_layers",
+      "model": "step_specialize_layers.onnx",
+      "executed_as": "generic HW ops (python)",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_minimize_bit_width",
+      "model": "step_minimize_bit_width.onnx",
+      "executed_as": "generic HW ops (python)",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    },
+    {
+      "step": "step_generate_estimate_reports",
+      "model": "step_generate_estimate_reports.onnx",
+      "executed_as": "generic HW ops (python)",
+      "executed": true,
+      "max_abs_diff": 1.0728836059570312e-06,
+      "argmax_agree": 8,
+      "samples": 8
+    }
+  ]
+}

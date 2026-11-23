@@ -170,7 +170,6 @@ def main(argv=None) -> int:
     cfg = build_cfg.DataflowBuildConfig(
         output_dir=str(a.out),
         board=a.board,
-        shell_flow_type=build_cfg.ShellFlowType.VIVADO_ZYNQ,
         synth_clk_period_ns=a.clk_ns,
         target_fps=a.target_fps,
         folding_config_file=str(a.folding_config) if a.folding_config else None,

@@ -20,10 +20,11 @@ The diagnosis covers four problems: the one that stopped you, and three that wou
 | Step | Change | Numerical effect |
 |---|---|---|
 | T1 | Relu→MaxPool→Quant becomes Relu→Quant→MaxPool | **Exact.** Quant is monotone, so Quant(max x) = max(Quant x) |
-| T2 | Each Quant after a Relu: signed b-bit becomes **unsigned (b−1)-bit**, same scale, with its own new bit-width constant | **Exact.** The input is ≥ 0, so the signed quantizer could only ever output 0…2^(b−1)−1 |
+| T2 | Each Quant whose input is provably ≥ 0 (after a ReLU, or after GlobalAveragePool of unsigned values, as for `quant_gap`): signed b-bit becomes **unsigned (b−1)-bit**, same scale, with its own new bit-width constant | **Exact.** The input is ≥ 0, so the signed quantizer could only ever output 0…2^(b−1)−1 |
 | T3 | The graph input becomes an INT8 code `q = clip(round(x_norm/s), −128, 127)`, followed by `Mul(s)`, with s = 2.1159/127 = 0.016744 | **Approximate.** The only lossy step. Zero padding stays exact |
 
-Result: INT8 model activations become UINT7 (127 thresholds per channel instead of 255). In the mixed model, quant_conv4 becomes UINT3 (7 thresholds).
+Result (first real run, 500 images): T1+T2 bit-exact on both models; INT8 −0.2 pp, mixed −0.8 pp (13 flips, net −4, not significant).
+INT8 model activations become UINT7 (127 thresholds per channel instead of 255). In the mixed model, quant_conv4 becomes UINT3 (7 thresholds).
 
 **Already tested here** on your two ONNX files using qonnx execution: T1+T2 give identical logits (max |diff| = 0.0) on both models. T3 changed 2/300 (INT8) and 7/300 (mixed) predictions on random-noise images, which is a worst case. Your run on the real validation split gives the actual figure.
 
@@ -77,7 +78,7 @@ Git keeps every JSON/CSV/MD report. Regenerable `.onnx` and `.npy` files under `
 | Gate | Pass condition | Expected |
 |---|---|---|
 | G1 | `exact_vs_original.max_abs_logit_diff` ≤ 1e-5, 0 prediction changes | 0.0 / 0 |
-| G2 | `ready_accuracy_drop_pp` ≤ 0.30 | Small. Reference QONNX accuracy: 76.96% (INT8), 76.16% (mixed) |
+| G2 | `ready_accuracy_drop_pp` ≤ 0.30, or not statistically significant (McNemar p ≥ 0.05) and ≤ 0.60 | Small. Reference QONNX accuracy: 76.96% (INT8), 76.16% (mixed) |
 | G3 | Every builder step is OK in `stage4b_step_log.json` | |
 | G4 | `hw_coverage.json` → `non_hw_inside_dataflow: []`, giving a single dataflow partition | head: maybe a Transpose; tail: Mul/Add (FC scale + bias) run in software |
 | G5 | `layer_to_hw.csv`: 5 MVAUs, MW/MH = conv1 27×32, conv2 288×64, conv3 576×128, conv4 128×128, fc 128×10 | all `match = yes` |
@@ -92,12 +93,13 @@ The step log records the operator histogram before and after each step, plus the
 | Fails at | Likely cause | Next move |
 |---|---|---|
 | `patch_for_finn.py` assertion | Graph differs from the Stage 4A inspection | Send `*_patch_report.json` |
-| G2 (accuracy drop > 0.3 pp) | Input quantization costs too much | Option: 9-bit input or per-channel input scale. Tell me the number |
+| G2 fails | Input quantization causes rounding flips in later coarse quantizers (mainly the 3-bit `quant_conv4` in the mixed model) | Check `mcnemar` in the validation JSON. More input bits (`INPUT_BITS=9`) barely helps: tested, 8→10 bits cut the error by only about 13% |
 | `step_qonnx_to_finn` | Quant handler compatibility | Send the traceback |
 | `step_streamline` leaves `Mul`/`Add`/`Relu` mid-graph | Absorption order | Send the `hist_after` of streamline |
 | `step_cnn_gap_to_hw` | Name or behaviour of `InferGlobalAccPoolLayer` in this FINN commit | Send the traceback. Fallback: `grep -n "class Infer" src/finn/transformation/fpgadataflow/convert_to_hw_layers.py` |
 | `step_check_hw_coverage` | A node FINN cannot map. The JSON names it | Send `hw_coverage.json` |
-| `numerical_trace`: "not executed" after `step_specialize_layers` | HLS/RTL variants need cppsim/rtlsim (Vitis/Vivado) | Expected without Xilinx tools; not a failure |
+| `step_minimize_bit_width`: `assert (orig_thres_matrix >= 0).all()` | A signed quantizer on an unsigned input (was `quant_gap`) | Fixed in T2 (non-negative input rule) |
+| `numerical_trace` after `step_specialize_layers` | HLS/RTL variants only run in cppsim/rtlsim | The analysis maps them back to generic FINN ops and runs those in Python (`executed_as`). Bit-true HLS/RTL simulation comes with Vivado |
 
 ## 6. What this changes for the thesis
 

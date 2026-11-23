@@ -56,7 +56,25 @@ def load_json(p: Path):
 
 
 # ----------------------------------------------------------------------------- numerical trace
-def numerical_trace(build: Path, golden_in: np.ndarray, golden_ref: np.ndarray) -> list:
+def despecialize(path: Path, out_dir: Path) -> Path:
+    """HLS/RTL-specialised nodes (MVAU_hls, Thresholding_rtl, ...) only execute in
+    cppsim/rtlsim, which need Vitis/Vivado. Map each back to its generic FINN HW op
+    (same attributes, incl. minimised datatypes) so the python reference model runs.
+    This checks the arithmetic of every step, not the generated HLS/RTL code."""
+    m = onnx.load(str(path))
+    changed = 0
+    for n in m.graph.node:
+        for suf in ("_hls", "_rtl"):
+            if n.op_type.endswith(suf) and n.domain.endswith(suf.replace("_", ".")):
+                n.op_type = n.op_type[: -len(suf)]
+                n.domain = n.domain[: -len(suf)]
+                changed += 1
+    out = out_dir / f"{path.stem}__generic.onnx"
+    onnx.save(m, str(out))
+    return out if changed else path
+
+
+def numerical_trace(build: Path, golden_in: np.ndarray, golden_ref: np.ndarray, work: Path) -> list:
     from finn.core.onnx_exec import execute_onnx
     from qonnx.core.modelwrapper import ModelWrapper
     im = build / "intermediate_models"
@@ -79,9 +97,11 @@ def numerical_trace(build: Path, golden_in: np.ndarray, golden_ref: np.ndarray) 
                 sdp = [n for n in parent.graph.node if n.op_type == "StreamingDataflowPartition"]
                 if len(sdp) != 1:
                     raise RuntimeError(f"{len(sdp)} dataflow partitions (expected 1)")
+                child = despecialize(p, work)
+                row["executed_as"] = "generic HW ops (python)" if child != p else "as built"
                 for a in sdp[0].attribute:
                     if a.name == "model":
-                        a.s = str(p).encode()
+                        a.s = str(child).encode()
                 model = parent
             else:
                 model = ModelWrapper(str(p))
@@ -188,7 +208,7 @@ def main(argv=None) -> int:
     if not a.skip_numerics and a.golden_dir:
         gi = np.load(a.golden_dir / f"{a.stem}_golden_input.npy")
         go = np.load(a.golden_dir / f"{a.stem}_golden_output.npy")
-        trace = numerical_trace(a.build, gi, go)
+        trace = numerical_trace(a.build, gi, go, out)
         (out / "numerical_trace.json").write_text(json.dumps(trace, indent=2))
 
     hg = hw_graph(a.build)

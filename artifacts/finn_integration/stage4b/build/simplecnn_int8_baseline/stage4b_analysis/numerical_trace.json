@@ -1,0 +1,86 @@
+[
+  {
+    "step": "step_qonnx_to_finn",
+    "model": "step_qonnx_to_finn.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_tidy_up",
+    "model": "step_tidy_up.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_streamline",
+    "model": "step_streamline.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_cnn_gap_to_hw",
+    "model": "step_cnn_gap_to_hw.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_convert_to_hw",
+    "model": "step_convert_to_hw.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_check_hw_coverage",
+    "model": "step_check_hw_coverage.onnx",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_create_dataflow_partition",
+    "model": "step_create_dataflow_partition.onnx",
+    "executed_as": "as built",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_specialize_layers",
+    "model": "step_specialize_layers.onnx",
+    "executed_as": "generic HW ops (python)",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_minimize_bit_width",
+    "model": "step_minimize_bit_width.onnx",
+    "executed_as": "generic HW ops (python)",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  },
+  {
+    "step": "step_generate_estimate_reports",
+    "model": "step_generate_estimate_reports.onnx",
+    "executed_as": "generic HW ops (python)",
+    "executed": true,
+    "max_abs_diff": 1.9073486328125e-06,
+    "argmax_agree": 8,
+    "samples": 8
+  }
+]

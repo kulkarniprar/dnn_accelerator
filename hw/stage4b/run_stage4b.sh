@@ -5,6 +5,7 @@
 #   bash hw/stage4b/run_stage4b.sh                    # full validation (5000 images)
 #   LIMIT=500 bash hw/stage4b/run_stage4b.sh          # quick pass first
 #   TARGET_FPS=5000 bash hw/stage4b/run_stage4b.sh    # also build a SetFolding variant
+#   INPUT_BITS=9 bash hw/stage4b/run_stage4b.sh       # finer input quantisation (T3)
 set -uo pipefail
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"          # <project>/hw/stage4b
@@ -16,11 +17,12 @@ BUILD=$OUT/build
 CIFAR=${CIFAR:-$PROJ/data/cifar10/cifar-10-batches-py}
 MANIFEST=${MANIFEST:-$PROJ/artifacts/split_manifest.json}
 LIMIT_ARG=${LIMIT:+--limit $LIMIT}
+INPUT_BITS=${INPUT_BITS:-8}
 mkdir -p "$PATCHED" "$BUILD" "$OUT/logs"
 LOG=$OUT/logs/run_stage4b_$(date +%Y%m%dT%H%M%S).log
 exec > >(tee -a "$LOG") 2>&1
 
-echo "== Stage 4B run $(date -Is) =="
+echo "== Stage 4B run $(date -Is)  (input bits: $INPUT_BITS) =="
 echo "project : $PROJ ($(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo no-git))"
 echo "FINN    : ${FINN_ROOT:-?} ($(git -C "${FINN_ROOT:-.}" rev-parse HEAD 2>/dev/null || echo unknown))"
 for f in "$CIFAR" "$MANIFEST" "$IN/simplecnn_int8.onnx" "$IN/simplecnn_mixed_conv4_int4.onnx"; do
@@ -32,7 +34,7 @@ for M in simplecnn_int8 simplecnn_mixed_conv4_int4; do
   echo; echo "################ $M ################"
 
   echo "--- 4B.1 patch"
-  python "$KIT/patch_for_finn.py" --model "$IN/$M.onnx" --out-dir "$PATCHED" || { overall=1; continue; }
+  python "$KIT/patch_for_finn.py" --model "$IN/$M.onnx" --out-dir "$PATCHED" --input-bits "$INPUT_BITS" || { overall=1; continue; }
 
   echo "--- 4B.2 validate patch on CIFAR-10 validation split"
   python "$KIT/validate_patch.py" --original "$IN/$M.onnx" --patched-dir "$PATCHED" \
