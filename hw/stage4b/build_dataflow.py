@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 Stage 4B.3 - FINN dataflow conversion (estimate-only build, no Vivado needed).
+With --bitfile (Stage 9-10): continues through HLS/RTL generation, FIFO sizing,
+stitched IP, Vivado synthesis + place & route + bitstream, and the PYNQ driver.
 
 Runs the FINN builder on a *_finn_ready.onnx model from patch_for_finn.py:
 
@@ -54,6 +56,7 @@ from qonnx.transformation.infer_datatypes import InferDataTypes
 from qonnx.transformation.infer_shapes import InferShapes
 
 HW_DOMAIN_PREFIX = "finn.custom_op.fpgadataflow"
+RETIRED_BOARDS = {"Pynq-Z1", "Pynq-Z2"}
 STEP_LOG: list = []
 
 
@@ -137,6 +140,16 @@ def main(argv=None) -> int:
     ap.add_argument("--target-fps", type=int, default=None)
     ap.add_argument("--folding-config", type=Path, default=None)
     ap.add_argument("--force", action="store_true", help="delete --out if it exists")
+    ap.add_argument("--bitfile", action="store_true",
+                    help="full flow: HLS/RTL generation, FIFO sizing, stitched IP, Vivado bitstream, "
+                         "PYNQ driver (needs FINN_XILINX_PATH/VERSION)")
+    ap.add_argument("--fifo", choices=["auto", "fixed"], default="auto",
+                    help="auto: FINN sizes FIFOs by rtlsim (slow for slow designs); fixed: default depths")
+    ap.add_argument("--rtlsim-perf", action="store_true", help="also measure throughput in rtlsim")
+    ap.add_argument("--rtlsim-verify", action="store_true", help="verify the stitched IP in rtlsim")
+    ap.add_argument("--mute-config-check", action="store_true",
+                    help="turn FINN config-check errors into warnings (automatic for retired Zynq-7000 "
+                         "boards Pynq-Z1/Pynq-Z2, which FINN still builds for but no longer officially supports)")
     a = ap.parse_args(argv)
 
     if a.out.exists():
@@ -153,6 +166,16 @@ def main(argv=None) -> int:
     if a.folding_config:
         steps.append("step_apply_folding_config")
     steps += ["step_minimize_bit_width", "step_generate_estimate_reports"]
+    outputs = [build_cfg.DataflowOutputType.ESTIMATE_REPORTS]
+    if a.bitfile:
+        steps += ["step_hw_codegen", "step_hw_ipgen", "step_set_fifo_depths", "step_create_stitched_ip"]
+        outputs += [build_cfg.DataflowOutputType.STITCHED_IP]
+        if a.rtlsim_perf:
+            steps.append("step_measure_rtlsim_performance")
+            outputs.append(build_cfg.DataflowOutputType.RTLSIM_PERFORMANCE)
+        steps += ["step_synthesize_bitfile", "step_make_driver", "step_deployment_package"]
+        outputs += [build_cfg.DataflowOutputType.BITFILE, build_cfg.DataflowOutputType.PYNQ_DRIVER,
+                    build_cfg.DataflowOutputType.DEPLOYMENT_PACKAGE]
 
     verify = {}
     stem = a.model.stem.replace("_finn_ready", "")
@@ -166,7 +189,13 @@ def main(argv=None) -> int:
                               build_cfg.VerificationStepType.STREAMLINED_PYTHON],
                 verify_input_npy=str(gi), verify_expected_output_npy=str(go),
                 verify_save_full_context=False)
+            if a.bitfile and a.rtlsim_verify:
+                verify["verify_steps"].append(build_cfg.VerificationStepType.STITCHED_IP_RTLSIM)
 
+    mute = a.mute_config_check or a.board in RETIRED_BOARDS
+    if a.board in RETIRED_BOARDS:
+        print(f"NOTE: {a.board} is retired from official FINN support (Vivado 2024.2); muting the config "
+              "check as FINN's own message suggests. Estimates are unaffected; bitstreams are unofficial.")
     cfg = build_cfg.DataflowBuildConfig(
         output_dir=str(a.out),
         board=a.board,
@@ -174,10 +203,13 @@ def main(argv=None) -> int:
         target_fps=a.target_fps,
         folding_config_file=str(a.folding_config) if a.folding_config else None,
         steps=[logged(s) for s in steps],
-        generate_outputs=[build_cfg.DataflowOutputType.ESTIMATE_REPORTS],
+        generate_outputs=outputs,
         save_intermediate_models=True,
         verbose=True,
         enable_build_pdb_debug=False,   # default True drops into pdb on error and hangs the run
+        **({"mute_config_assertions": True} if mute else {}),
+        **({"shell_flow_type": build_cfg.ShellFlowType.VIVADO_ZYNQ,
+            "auto_fifo_depths": a.fifo == "auto"} if a.bitfile else {}),
         **verify,
     )
     status = "ok"
@@ -190,6 +222,7 @@ def main(argv=None) -> int:
         status = "failed at " + next(s["step"] for s in STEP_LOG if not s["ok"])
     (a.out / "stage4b_step_log.json").write_text(json.dumps(
         {"model": str(a.model), "status": status, "board": a.board, "clk_ns": a.clk_ns,
+         "bitfile": a.bitfile, "fifo": a.fifo,
          "target_fps": a.target_fps, "folding_config": str(a.folding_config) if a.folding_config else None,
          "steps": STEP_LOG}, indent=2))
     print(f"\n=== Stage 4B build: {status} ===")

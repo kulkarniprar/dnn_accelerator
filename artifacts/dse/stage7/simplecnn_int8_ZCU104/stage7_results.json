@@ -1,0 +1,820 @@
+{
+  "space": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_int8_ZCU104.json",
+  "board": "ZCU104",
+  "objectives": [
+    "cycles",
+    "LUT",
+    "BRAM_18K",
+    "DSP"
+  ],
+  "budget": {
+    "LUT": 161280.0,
+    "BRAM_18K": 499.20000000000005,
+    "DSP": 1382.4
+  },
+  "cap": {
+    "LUT": 0.7,
+    "BRAM_18K": 0.8,
+    "DSP": 0.8
+  },
+  "exact": {
+    "front_size": 29,
+    "seconds": 0.015,
+    "max_fps": 10767.73985140519,
+    "min_fps": 21.192762586805557
+  },
+  "finn_emulated": [
+    {
+      "fps": 21.192762586805557,
+      "cycles": 4718592,
+      "latency_ms": 116.56213,
+      "LUT": 7522.0,
+      "BRAM_18K": 57.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv2",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv3",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.03264756944444445,
+        "BRAM_18K": 0.09134615384615384,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 21.192762586805557,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 7522.0,
+      "LUT_saving_pct": 0.0,
+      "exact_min_BRAM_same_fps": 57.0
+    },
+    {
+      "fps": 42.385525173611114,
+      "cycles": 2359296,
+      "latency_ms": 68.72581,
+      "LUT": 7766.0,
+      "BRAM_18K": 57.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv2",
+          "PE": 1,
+          "SIMD": 2
+        },
+        {
+          "block": "conv3",
+          "PE": 1,
+          "SIMD": 2
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.033706597222222225,
+        "BRAM_18K": 0.09134615384615384,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 24.86397568817449,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 7766.0,
+      "LUT_saving_pct": 0.0,
+      "exact_min_BRAM_same_fps": 57.0
+    },
+    {
+      "fps": 84.77105034722223,
+      "cycles": 1179648,
+      "latency_ms": 44.80765,
+      "LUT": 8242.0,
+      "BRAM_18K": 58.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv2",
+          "PE": 1,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 1,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.035772569444444444,
+        "BRAM_18K": 0.09294871794871795,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 47.10885737692112,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 8242.0,
+      "LUT_saving_pct": 0.0,
+      "exact_min_BRAM_same_fps": 58.0
+    },
+    {
+      "fps": 95.367431640625,
+      "cycles": 1048576,
+      "latency_ms": 32.81597,
+      "LUT": 9189.0,
+      "BRAM_18K": 60.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv2",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.0398828125,
+        "BRAM_18K": 0.09615384615384616,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 89.25541398492385,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 9179.0,
+      "LUT_saving_pct": 0.10882576994232229,
+      "exact_min_BRAM_same_fps": 60.0
+    },
+    {
+      "fps": 113.02806712962963,
+      "cycles": 884736,
+      "latency_ms": 27.57309,
+      "LUT": 9304.0,
+      "BRAM_18K": 60.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 1
+        },
+        {
+          "block": "conv2",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 2
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.04038194444444444,
+        "BRAM_18K": 0.09615384615384616,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 104.71709076478675,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 9294.0,
+      "LUT_saving_pct": 0.10748065348237246,
+      "exact_min_BRAM_same_fps": 60.0
+    },
+    {
+      "fps": 169.54210069444446,
+      "cycles": 589824,
+      "latency_ms": 21.46599,
+      "LUT": 9550.0,
+      "BRAM_18K": 60.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 2
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.041449652777777776,
+        "BRAM_18K": 0.09615384615384616,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 122.85718712920664,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 9428.0,
+      "LUT_saving_pct": 1.2774869109947629,
+      "exact_min_BRAM_same_fps": 60.0
+    },
+    {
+      "fps": 339.0842013888889,
+      "cycles": 294912,
+      "latency_ms": 12.84871,
+      "LUT": 11660.0,
+      "BRAM_18K": 68.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 1,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 4,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 4,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.05060763888888889,
+        "BRAM_18K": 0.10897435897435898,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 198.40360832200565,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 11642.0,
+      "LUT_saving_pct": 0.15437392795882854,
+      "exact_min_BRAM_same_fps": 67.0
+    },
+    {
+      "fps": 381.4697265625,
+      "cycles": 262144,
+      "latency_ms": 7.99703,
+      "LUT": 15825.0,
+      "BRAM_18K": 73.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 2,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 1,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.06868489583333333,
+        "BRAM_18K": 0.11698717948717949,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 375.9079965619975,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 15539.0,
+      "LUT_saving_pct": 1.8072669826224352,
+      "exact_min_BRAM_same_fps": 72.0
+    },
+    {
+      "fps": 678.1684027777778,
+      "cycles": 147456,
+      "latency_ms": 6.64407,
+      "LUT": 16294.0,
+      "BRAM_18K": 73.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 2,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.0707204861111111,
+        "BRAM_18K": 0.11698717948717949,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 441.02637630296374,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 16226.0,
+      "LUT_saving_pct": 0.41733153307965676,
+      "exact_min_BRAM_same_fps": 73.0
+    },
+    {
+      "fps": 762.939453125,
+      "cycles": 131072,
+      "latency_ms": 4.21823,
+      "LUT": 24625.0,
+      "BRAM_18K": 87.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 4,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 2,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.10687934027777778,
+        "BRAM_18K": 0.13942307692307693,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 712.2190119139173,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 23988.0,
+      "LUT_saving_pct": 2.5868020304568473,
+      "exact_min_BRAM_same_fps": 85.0
+    },
+    {
+      "fps": 1356.3368055555557,
+      "cycles": 73728,
+      "latency_ms": 3.54175,
+      "LUT": 25586.0,
+      "BRAM_18K": 87.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 4,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 4,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.11105034722222222,
+        "BRAM_18K": 0.13942307692307693,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 835.5964034584388,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 25391.0,
+      "LUT_saving_pct": 0.7621355428750087,
+      "exact_min_BRAM_same_fps": 86.0
+    },
+    {
+      "fps": 2712.6736111111113,
+      "cycles": 36864,
+      "latency_ms": 1.99059,
+      "LUT": 44079.0,
+      "BRAM_18K": 103.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 8,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 32,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 32,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.19131510416666667,
+        "BRAM_18K": 0.16506410256410256,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 1583.1736761998875,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 43627.0,
+      "LUT_saving_pct": 1.0254316114249429,
+      "exact_min_BRAM_same_fps": 103.0
+    },
+    {
+      "fps": 3051.7578125,
+      "cycles": 32768,
+      "latency_ms": 1.38413,
+      "LUT": 77179.0,
+      "BRAM_18K": 136.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 16,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 8,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.3349782986111111,
+        "BRAM_18K": 0.21794871794871795,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 2999.5807529070253,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 74495.0,
+      "LUT_saving_pct": 3.4776299252387344,
+      "exact_min_BRAM_same_fps": 133.0
+    },
+    {
+      "fps": 5335.0405463081515,
+      "cycles": 18744,
+      "latency_ms": 1.21501,
+      "LUT": 81216.0,
+      "BRAM_18K": 143.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 16,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.3525,
+        "BRAM_18K": 0.22916666666666666,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 3519.1968300267845,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 80109.0,
+      "LUT_saving_pct": 1.3630319148936199,
+      "exact_min_BRAM_same_fps": 143.0
+    },
+    {
+      "fps": 5335.0405463081515,
+      "cycles": 18744,
+      "latency_ms": 1.00699,
+      "LUT": 117313.0,
+      "BRAM_18K": 211.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 32,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 128,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 16,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.5091710069444444,
+        "BRAM_18K": 0.33814102564102566,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 5683.194982629484,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 80109.0,
+      "LUT_saving_pct": 31.71345034224681,
+      "exact_min_BRAM_same_fps": 143.0
+    },
+    {
+      "fps": 5335.0405463081515,
+      "cycles": 18744,
+      "latency_ms": 0.92243,
+      "LUT": 125579.0,
+      "BRAM_18K": 225.0,
+      "URAM": 0.0,
+      "DSP": 1.0,
+      "folding": [
+        {
+          "block": "conv1",
+          "PE": 32,
+          "SIMD": 3
+        },
+        {
+          "block": "conv2",
+          "PE": 64,
+          "SIMD": 4
+        },
+        {
+          "block": "conv3",
+          "PE": 128,
+          "SIMD": 4
+        },
+        {
+          "block": "conv4",
+          "PE": 32,
+          "SIMD": 4
+        },
+        {
+          "block": "fc",
+          "PE": 1,
+          "SIMD": 1
+        }
+      ],
+      "util": {
+        "LUT": 0.5450477430555556,
+        "BRAM_18K": 0.3605769230769231,
+        "URAM": 0.0,
+        "DSP": 0.0005787037037037037
+      },
+      "target_fps": 6667.692392648758,
+      "feasible": true,
+      "exact_min_LUT_same_fps": 80109.0,
+      "LUT_saving_pct": 36.208283232069064,
+      "exact_min_BRAM_same_fps": 143.0
+    }
+  ],
+  "nsga2": [
+    {
+      "seed": 0,
+      "seconds": 1.19,
+      "front_size": 27,
+      "exact_points_found": 22,
+      "igd": 0.052055498862369175,
+      "hv2d_cycles_LUT_ratio": 0.999885573468917
+    },
+    {
+      "seed": 1,
+      "seconds": 1.23,
+      "front_size": 28,
+      "exact_points_found": 24,
+      "igd": 0.052050512682398,
+      "hv2d_cycles_LUT_ratio": 0.9998858810139963
+    },
+    {
+      "seed": 2,
+      "seconds": 1.27,
+      "front_size": 28,
+      "exact_points_found": 25,
+      "igd": 0.052078246836450806,
+      "hv2d_cycles_LUT_ratio": 0.999847461494148
+    }
+  ],
+  "lut_saving_vs_finn_pct": {
+    "mean": 5.063095648580338,
+    "max": 36.208283232069064
+  },
+  "selected": [
+    "min_lut_ge_100fps",
+    "min_lut_ge_500fps",
+    "min_lut_ge_1000fps",
+    "min_lut_ge_2000fps",
+    "min_lut_ge_5000fps",
+    "min_lut_ge_10000fps",
+    "max_fps_within_budget",
+    "min_resources"
+  ]
+}

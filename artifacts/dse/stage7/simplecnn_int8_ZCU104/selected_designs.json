@@ -1,0 +1,362 @@
+[
+  {
+    "fps": 113.02806712962963,
+    "cycles": 884736,
+    "latency_ms": 27.63293,
+    "LUT": 9294.0,
+    "BRAM_18K": 60.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 4,
+        "SIMD": 2
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 2
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.040338541666666665,
+      "BRAM_18K": 0.09615384615384616,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_100fps",
+    "front_id": 24,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_100fps.json"
+  },
+  {
+    "fps": 678.1684027777778,
+    "cycles": 147456,
+    "latency_ms": 6.57251,
+    "LUT": 16226.0,
+    "BRAM_18K": 73.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 2,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 4,
+        "SIMD": 8
+      },
+      {
+        "block": "conv3",
+        "PE": 4,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.07042534722222223,
+      "BRAM_18K": 0.11698717948717949,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_500fps",
+    "front_id": 14,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_500fps.json"
+  },
+  {
+    "fps": 1356.3368055555557,
+    "cycles": 73728,
+    "latency_ms": 3.46691,
+    "LUT": 25391.0,
+    "BRAM_18K": 87.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 4,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 8
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 16
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.11020399305555556,
+      "BRAM_18K": 0.13942307692307693,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_1000fps",
+    "front_id": 9,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_1000fps.json"
+  },
+  {
+    "fps": 2712.6736111111113,
+    "cycles": 36864,
+    "latency_ms": 1.85721,
+    "LUT": 43627.0,
+    "BRAM_18K": 103.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 8,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 16
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 32
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.1893532986111111,
+      "BRAM_18K": 0.16506410256410256,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_2000fps",
+    "front_id": 5,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_2000fps.json"
+  },
+  {
+    "fps": 5425.347222222223,
+    "cycles": 18432,
+    "latency_ms": 1.06861,
+    "LUT": 80109.0,
+    "BRAM_18K": 143.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 16,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 16,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 16,
+        "SIMD": 16
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 64
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.3476953125,
+      "BRAM_18K": 0.22916666666666666,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_5000fps",
+    "front_id": 2,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_5000fps.json"
+  },
+  {
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.65334,
+    "LUT": 152751.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.6629817708333333,
+      "BRAM_18K": 0.4519230769230769,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_lut_ge_10000fps",
+    "front_id": 0,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_10000fps.json"
+  },
+  {
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.65334,
+    "LUT": 152751.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.6629817708333333,
+      "BRAM_18K": 0.4519230769230769,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "max_fps_within_budget",
+    "front_id": 0,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/max_fps_within_budget.json"
+  },
+  {
+    "fps": 21.192762586805557,
+    "cycles": 4718592,
+    "latency_ms": 116.56213,
+    "LUT": 7522.0,
+    "BRAM_18K": 57.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.03264756944444445,
+      "BRAM_18K": 0.09134615384615384,
+      "URAM": 0.0,
+      "DSP": 0.0005787037037037037
+    },
+    "label": "min_resources",
+    "front_id": 28,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_resources.json"
+  }
+]

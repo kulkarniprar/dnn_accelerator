@@ -1,0 +1,56 @@
+[
+  {
+    "fps": 21,
+    "lut_a": 7943.0,
+    "lut_b": 6872.0,
+    "bram_a": 57.0,
+    "bram_b": 53.0,
+    "lut_saving_pct": 13.483570439380587,
+    "bram_saving_pct": 7.017543859649122
+  },
+  {
+    "fps": 100,
+    "lut_a": 9715.0,
+    "lut_b": 8589.0,
+    "bram_a": 60.0,
+    "bram_b": 56.0,
+    "lut_saving_pct": 11.590324240864646,
+    "bram_saving_pct": 6.666666666666665
+  },
+  {
+    "fps": 500,
+    "lut_a": 16647.0,
+    "lut_b": 15191.0,
+    "bram_a": 73.0,
+    "bram_b": 69.0,
+    "lut_saving_pct": 8.746320658376883,
+    "bram_saving_pct": 5.47945205479452
+  },
+  {
+    "fps": 1000,
+    "lut_a": 25812.0,
+    "lut_b": 23916.0,
+    "bram_a": 86.0,
+    "bram_b": 82.0,
+    "lut_saving_pct": 7.345420734542074,
+    "bram_saving_pct": 4.651162790697672
+  },
+  {
+    "fps": 2000,
+    "lut_a": NaN,
+    "lut_b": NaN,
+    "bram_a": NaN,
+    "bram_b": NaN,
+    "lut_saving_pct": null,
+    "bram_saving_pct": null
+  },
+  {
+    "fps": 5000,
+    "lut_a": NaN,
+    "lut_b": NaN,
+    "bram_a": NaN,
+    "bram_b": NaN,
+    "lut_saving_pct": null,
+    "bram_saving_pct": null
+  }
+]

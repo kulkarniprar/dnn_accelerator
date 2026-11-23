@@ -1,0 +1,348 @@
+== Stages 5-7 2026-11-23T06:03:19+00:00  project 694a095
+
+################ simplecnn_int8 on Pynq-Z2 ################
+--- 4B build for Pynq-Z2 (estimate-only)
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/gemm_to_matmul.py:57: UserWarning: The GemmToMatMul transformation only offers explicit support for version 9 of the Gemm node, but the ONNX version of the supplied model is 20. Thus the transformation may fail or return incomplete results.
+  warnings.warn(
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/infer_data_layouts.py:151: UserWarning: Assuming 4D input is NCHW
+  warnings.warn("Assuming 4D input is NCHW")
+/home/manohara/Projects/dnn_accelerator/third_party/finn/src/finn/custom_op/fpgadataflow/elementwise_binary.py:198: UserWarning: ElementwiseMul_hls_0: lhs_dtype changing from INT32 to INT20
+  warnings.warn(f"{node.name}: lhs_dtype changing from {self.lhs_dtype} to {new_dtype}")
+NOTE: Pynq-Z2 is retired from official FINN support (Vivado 2024.2); muting the config check as FINN's own message suggests. Estimates are unaffected; bitstreams are unofficial.
+Building dataflow accelerator from /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_ready.onnx
+Intermediate outputs will be generated in /tmp/finn_dev_manohara
+Final outputs will be generated in /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_int8_Pynq-Z2_baseline
+Build log is at /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_int8_Pynq-Z2_baseline/build_dataflow.log
+======================================================================
+FINN Build Configuration Check Report
+======================================================================
+Timestamp: 2026-11-23T06:03:26.021764
+Vivado: Not detected
+----------------------------------------------------------------------
+
+ERRORS:
+  [X] zynq7000_retired: Board 'Pynq-Z2' (Zynq-7000) was retired from official FINN support with the move to Vivado 2024.2.
+      -> The build flow is unchanged and Vivado 2024.2 still supports the xc7z020 part, so you can re-enable this board by removing it from retired_pynq_boards in finn.util.basic. The AUP-ZU3_8GB (Zynq UltraScale+) board is the recommended supported replacement.
+
+WARNINGS:
+  [!] standalone_thresholds: standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead
+      -> Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation
+
+SUMMARY: 1 errors, 1 warnings, 0 info
+======================================================================
+Configuration check report saved to: /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_int8_Pynq-Z2_baseline/config_check_report.txt
+WARNING: Configuration errors detected but muted by mute_config_assertions=True
+Build may fail or produce unexpected results.
+Running step: step_qonnx_to_finn [1/10]
+Running verification for finn_onnx_python
+Verification for finn_onnx_python : SUCCESS
+Running step: step_tidy_up [2/10]
+Running verification for initial_python
+Verification for initial_python : SUCCESS
+Running step: step_streamline [3/10]
+Running verification for streamlined_python
+Verification for streamlined_python : SUCCESS
+Running step: step_cnn_gap_to_hw [4/10]
+Running step: step_convert_to_hw [5/10]
+standalone_thresholds are set to False.
+            Please be aware that this means the MVAUs might be implemented in HLS
+            because the RTL variant doesn't support the merge of
+            MatMul + MultiThreshold into one layer. If you would like to have the RTL variant,
+            please set standalone_thresholds to True.
+Converting quantized matmul layers...
+Converting high-bitwidth input quantization as requant...
+Converting threshold layers...
+Converting pooling layers...
+Converting conv input generator...
+Converting Flatten...
+Converting elementwise binary operations...
+Checking for graph forks (duplicate streams)...
+Converting shuffle/transpose layers...
+Dataflow conversion validation: Fpgadataflow layers form contiguous block (positions 1-19)
+Running step: step_check_hw_coverage [6/10]
+Running step: step_create_dataflow_partition [7/10]
+Running step: step_specialize_layers [8/10]
+Running step: step_minimize_bit_width [9/10]
+Running step: step_generate_estimate_reports [10/10]
+Completed successfully
+
+=== Stage 4B build: ok ===
+  OK  step_qonnx_to_finn                   {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_tidy_up                         {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_streamline                      {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_cnn_gap_to_hw                   {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAccPool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_convert_to_hw                   {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_check_hw_coverage               {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_create_dataflow_partition       {'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_specialize_layers               {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_minimize_bit_width              {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_generate_estimate_reports       {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  log: /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_int8_Pynq-Z2_baseline/stage4b_step_log.json
+--- Stage 5: hardware graph analysis
+# Stage 5: hardware graph analysis (simplecnn_int8_Pynq-Z2_baseline, Pynq-Z2)
+
+Evaluator vs builder report: **MATCH** (totals evaluator {'LUT': 8503.0, 'BRAM_18K': 57.0, 'URAM': 0.0, 'DSP': 0.0}, report {'BRAM_18K': 57.0, 'LUT': 8503.0, 'URAM': 0.0, 'DSP': 0.0})
+
+## Blocks (baseline folding)
+
+| block | MVAU | MW×MH | Cin | nodes | cycles | share | LUT | BRAM_18K | DSP | legal PE | legal SIMD | configs |
+|---|---|---|---:|---|---:|---:|---:|---:|---:|---|---|---:|
+| conv1 | MVAU_hls_0 | 27×32 | 3 | FMPadding, ConvolutionInputGenerator, MVAU, ConvolutionInputGenerator, Pool | 884,736 | 19% | 1522 | 1 | 0 | [1, 2, 4, 8, 16, 32] | [1, 3] | 12 |
+| conv2 | MVAU_hls_1 | 288×64 | 32 | FMPadding, ConvolutionInputGenerator, MVAU, ConvolutionInputGenerator, Pool | 4,718,592 | 100% | 1918 | 9 | 0 | [1, 2, 4, 8, 16, 32, 64] | [1, 2, 4, 8, 16, 32] | 42 |
+| conv3 | MVAU_hls_2 | 576×128 | 64 | FMPadding, ConvolutionInputGenerator, MVAU | 4,718,592 | 100% | 1172 | 36 | 0 | [1, 2, 4, 8, 16, 32, 64, 128] | [1, 2, 4, 8, 16, 32, 64] | 56 |
+| conv4 | MVAU_hls_3 | 128×128 | 128 | MVAU, GlobalAccPool, Thresholding | 1,048,576 | 22% | 3470 | 8 | 0 | [1, 2, 4, 8, 16, 32, 64, 128] | [1, 2, 4, 8, 16, 32, 64, 128] | 64 |
+| fc | MVAU_hls_4 | 128×10 | 128 | MVAU, ElementwiseMul, ElementwiseAdd | 1,280 | 0% | 421 | 3 | 0 | [1, 2, 5, 10] | [1, 2, 4, 8, 16, 32, 64, 128] | 32 |
+
+- Throughput 21.2 FPS at 100 MHz; bottleneck conv2.
+- Totals: LUT 8503 (16.0%), BRAM_18K 57 (20.4%), URAM 0, DSP 0 (0.0%) of Pynq-Z2.
+- Design space: 57,802,752 folding configurations (product of per-block counts).
+- Upper bound with maximum folding on every MVAU: 10851 FPS (ignoring resources and non-MVAU nodes).
+- Unassigned nodes: none
+--- Stage 6: configuration space
+  conv1   12/12 configs  cycles 9,287 .. 884,736
+  conv2   42/42 configs  cycles 2,343 .. 4,718,592
+  conv3   56/56 configs  cycles 599 .. 4,718,592
+  conv4   64/64 configs  cycles 65 .. 1,048,576
+  fc      32/32 configs  cycles 1 .. 1,280
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_int8_Pynq-Z2.json
+--- Stage 7: optimisation
+# Stage 7: hardware optimisation (simplecnn_int8_Pynq-Z2_baseline, Pynq-Z2)
+
+Design space: 57,802,752 folding configurations; objectives ['cycles', 'LUT', 'BRAM_18K']; budget LUT <= 37240, BRAM_18K <= 224.
+
+**Exact Pareto front:** 21 designs in 0.01s; throughput 21.2 to 1356 FPS within budget.
+
+## Selected designs
+
+| design | FPS | latency (ms) | LUT | BRAM_18K | DSP | folding (PE×SIMD) conv1, conv2, conv3, conv4, fc |
+|---|---:|---:|---:|---:|---:|---|
+| min_lut_ge_100fps | 113 | 27.633 | 9715 | 60 | 0 | 1×1, 4×2, 1×8, 1×2, 1×1 |
+| min_lut_ge_500fps | 678 | 6.573 | 16647 | 73 | 0 | 2×3, 4×8, 4×8, 1×8, 1×1 |
+| min_lut_ge_1000fps | 1356 | 3.467 | 25812 | 87 | 0 | 4×3, 8×8, 8×8, 1×16, 1×1 |
+| max_fps_within_budget | 1356 | 3.467 | 25812 | 87 | 0 | 4×3, 8×8, 8×8, 1×16, 1×1 |
+| min_resources | 21 | 116.562 | 7943 | 57 | 0 | 1×1, 1×1, 1×1, 1×1, 1×1 |
+
+## Exact optimum vs FINN SetFolding (emulated), same throughput
+
+| target FPS | FINN-style FPS | FINN-style LUT | exact min LUT | LUT saving | FINN-style BRAM | exact min BRAM | fits budget |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 21 | 21 | 7943 | 7943 | 0.0% | 57 | 57 | yes |
+| 24 | 42 | 8187 | 8187 | 0.0% | 57 | 57 | yes |
+| 45 | 85 | 8663 | 8663 | 0.0% | 58 | 58 | yes |
+| 94 | 95 | 9610 | 9600 | 0.1% | 60 | 60 | yes |
+| 105 | 113 | 9725 | 9715 | 0.1% | 60 | 60 | yes |
+| 117 | 170 | 9971 | 9849 | 1.2% | 60 | 60 | yes |
+| 179 | 191 | 11850 | 11720 | 1.1% | 68 | 67 | yes |
+| 199 | 339 | 12081 | 12063 | 0.1% | 68 | 67 | yes |
+| 339 | 381 | 16246 | 15960 | 1.8% | 73 | 72 | yes |
+| 420 | 678 | 16715 | 16647 | 0.4% | 73 | 73 | yes |
+| 715 | 763 | 25046 | 24409 | 2.5% | 87 | 85 | yes |
+| 796 | 1356 | 26007 | 25812 | 0.7% | 87 | 86 | yes |
+
+Mean LUT saving of the exact optimum over the FINN-style heuristic at equal throughput: 0.7% (max 2.5%).
+
+## NSGA-II vs exact front
+
+| seed | front size | exact points found | IGD (normalised) | HV ratio (cycles–LUT) | time (s) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 21 | 21 | 0.0000 | 1.000 | 0.97 |
+| 1 | 22 | 20 | 0.0000 | 1.000 | 1.08 |
+| 2 | 16 | 15 | 0.1874 | 0.994 | 1.13 |
+
+Plots: `fps_vs_lut.png`, `fps_vs_bram.png`. Folding configs for FINN: `folding/*.json`.
+All numbers are FINN analytical estimates (no FIFOs, width converters or shell); validate selected designs with `stage7_validate.sh` and later with Vivado.
+--- Stage 7c: validate selected designs with FINN builds
+--- min_lut_ge_1000fps: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+--- max_fps_within_budget: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+--- min_resources: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+| design | predicted cycles | FINN cycles | predicted LUT | FINN LUT | predicted BRAM | FINN BRAM | match |
+|---|---:|---:|---:|---:|---:|---:|---|
+| min_lut_ge_1000fps | 73,728 | 73728 | 25812 | 25812.0 | 87 | 87.0 | yes |
+| max_fps_within_budget | 73,728 | 73728 | 25812 | 25812.0 | 87 | 87.0 | yes |
+| min_resources | 4,718,592 | 4718592 | 7943 | 7943.0 | 57 | 57.0 | yes |
+
+################ simplecnn_mixed_conv4_int4 on Pynq-Z2 ################
+--- 4B build for Pynq-Z2 (estimate-only)
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/gemm_to_matmul.py:57: UserWarning: The GemmToMatMul transformation only offers explicit support for version 9 of the Gemm node, but the ONNX version of the supplied model is 20. Thus the transformation may fail or return incomplete results.
+  warnings.warn(
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/infer_data_layouts.py:151: UserWarning: Assuming 4D input is NCHW
+  warnings.warn("Assuming 4D input is NCHW")
+/home/manohara/Projects/dnn_accelerator/third_party/finn/src/finn/custom_op/fpgadataflow/elementwise_binary.py:198: UserWarning: ElementwiseMul_hls_0: lhs_dtype changing from INT32 to INT20
+  warnings.warn(f"{node.name}: lhs_dtype changing from {self.lhs_dtype} to {new_dtype}")
+NOTE: Pynq-Z2 is retired from official FINN support (Vivado 2024.2); muting the config check as FINN's own message suggests. Estimates are unaffected; bitstreams are unofficial.
+Building dataflow accelerator from /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/patched/simplecnn_mixed_conv4_int4_finn_ready.onnx
+Intermediate outputs will be generated in /tmp/finn_dev_manohara
+Final outputs will be generated in /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_mixed_conv4_int4_Pynq-Z2_baseline
+Build log is at /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_mixed_conv4_int4_Pynq-Z2_baseline/build_dataflow.log
+======================================================================
+FINN Build Configuration Check Report
+======================================================================
+Timestamp: 2026-11-23T06:04:27.784272
+Vivado: Not detected
+----------------------------------------------------------------------
+
+ERRORS:
+  [X] zynq7000_retired: Board 'Pynq-Z2' (Zynq-7000) was retired from official FINN support with the move to Vivado 2024.2.
+      -> The build flow is unchanged and Vivado 2024.2 still supports the xc7z020 part, so you can re-enable this board by removing it from retired_pynq_boards in finn.util.basic. The AUP-ZU3_8GB (Zynq UltraScale+) board is the recommended supported replacement.
+
+WARNINGS:
+  [!] standalone_thresholds: standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead
+      -> Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation
+
+SUMMARY: 1 errors, 1 warnings, 0 info
+======================================================================
+Configuration check report saved to: /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_mixed_conv4_int4_Pynq-Z2_baseline/config_check_report.txt
+WARNING: Configuration errors detected but muted by mute_config_assertions=True
+Build may fail or produce unexpected results.
+Running step: step_qonnx_to_finn [1/10]
+Running verification for finn_onnx_python
+Verification for finn_onnx_python : SUCCESS
+Running step: step_tidy_up [2/10]
+Running verification for initial_python
+Verification for initial_python : SUCCESS
+Running step: step_streamline [3/10]
+Running verification for streamlined_python
+Verification for streamlined_python : SUCCESS
+Running step: step_cnn_gap_to_hw [4/10]
+Running step: step_convert_to_hw [5/10]
+standalone_thresholds are set to False.
+            Please be aware that this means the MVAUs might be implemented in HLS
+            because the RTL variant doesn't support the merge of
+            MatMul + MultiThreshold into one layer. If you would like to have the RTL variant,
+            please set standalone_thresholds to True.
+Converting quantized matmul layers...
+Converting high-bitwidth input quantization as requant...
+Converting threshold layers...
+Converting pooling layers...
+Converting conv input generator...
+Converting Flatten...
+Converting elementwise binary operations...
+Checking for graph forks (duplicate streams)...
+Converting shuffle/transpose layers...
+Dataflow conversion validation: Fpgadataflow layers form contiguous block (positions 1-19)
+Running step: step_check_hw_coverage [6/10]
+Running step: step_create_dataflow_partition [7/10]
+Running step: step_specialize_layers [8/10]
+Running step: step_minimize_bit_width [9/10]
+Running step: step_generate_estimate_reports [10/10]
+Completed successfully
+
+=== Stage 4B build: ok ===
+  OK  step_qonnx_to_finn                   {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_tidy_up                         {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_streamline                      {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_cnn_gap_to_hw                   {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAccPool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_convert_to_hw                   {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_check_hw_coverage               {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_create_dataflow_partition       {'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_specialize_layers               {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_minimize_bit_width              {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_generate_estimate_reports       {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  log: /home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/build/simplecnn_mixed_conv4_int4_Pynq-Z2_baseline/stage4b_step_log.json
+--- Stage 5: hardware graph analysis
+# Stage 5: hardware graph analysis (simplecnn_mixed_conv4_int4_Pynq-Z2_baseline, Pynq-Z2)
+
+Evaluator vs builder report: **MATCH** (totals evaluator {'LUT': 7432.0, 'BRAM_18K': 53.0, 'URAM': 0.0, 'DSP': 0.0}, report {'BRAM_18K': 53.0, 'LUT': 7432.0, 'URAM': 0.0, 'DSP': 0.0})
+
+## Blocks (baseline folding)
+
+| block | MVAU | MW×MH | Cin | nodes | cycles | share | LUT | BRAM_18K | DSP | legal PE | legal SIMD | configs |
+|---|---|---|---:|---|---:|---:|---:|---:|---:|---|---|---:|
+| conv1 | MVAU_hls_0 | 27×32 | 3 | FMPadding, ConvolutionInputGenerator, MVAU, ConvolutionInputGenerator, Pool | 884,736 | 19% | 1522 | 1 | 0 | [1, 2, 4, 8, 16, 32] | [1, 3] | 12 |
+| conv2 | MVAU_hls_1 | 288×64 | 32 | FMPadding, ConvolutionInputGenerator, MVAU, ConvolutionInputGenerator, Pool | 4,718,592 | 100% | 1918 | 9 | 0 | [1, 2, 4, 8, 16, 32, 64] | [1, 2, 4, 8, 16, 32] | 42 |
+| conv3 | MVAU_hls_2 | 576×128 | 64 | FMPadding, ConvolutionInputGenerator, MVAU | 4,718,592 | 100% | 1172 | 36 | 0 | [1, 2, 4, 8, 16, 32, 64, 128] | [1, 2, 4, 8, 16, 32, 64] | 56 |
+| conv4 | MVAU_hls_3 | 128×128 | 128 | MVAU, GlobalAccPool, Thresholding | 1,048,576 | 22% | 2399 | 4 | 0 | [1, 2, 4, 8, 16, 32, 64, 128] | [1, 2, 4, 8, 16, 32, 64, 128] | 64 |
+| fc | MVAU_hls_4 | 128×10 | 128 | MVAU, ElementwiseMul, ElementwiseAdd | 1,280 | 0% | 421 | 3 | 0 | [1, 2, 5, 10] | [1, 2, 4, 8, 16, 32, 64, 128] | 32 |
+
+- Throughput 21.2 FPS at 100 MHz; bottleneck conv2.
+- Totals: LUT 7432 (14.0%), BRAM_18K 53 (18.9%), URAM 0, DSP 0 (0.0%) of Pynq-Z2.
+- Design space: 57,802,752 folding configurations (product of per-block counts).
+- Upper bound with maximum folding on every MVAU: 10851 FPS (ignoring resources and non-MVAU nodes).
+- Unassigned nodes: none
+--- Stage 6: configuration space
+  conv1   12/12 configs  cycles 9,287 .. 884,736
+  conv2   42/42 configs  cycles 2,343 .. 4,718,592
+  conv3   56/56 configs  cycles 599 .. 4,718,592
+  conv4   64/64 configs  cycles 65 .. 1,048,576
+  fc      32/32 configs  cycles 1 .. 1,280
+[ok] 206 block configs evaluated in 0.8s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_mixed_conv4_int4_Pynq-Z2.json
+--- Stage 7: optimisation
+# Stage 7: hardware optimisation (simplecnn_mixed_conv4_int4_Pynq-Z2_baseline, Pynq-Z2)
+
+Design space: 57,802,752 folding configurations; objectives ['cycles', 'LUT', 'BRAM_18K']; budget LUT <= 37240, BRAM_18K <= 224.
+
+**Exact Pareto front:** 21 designs in 0.01s; throughput 21.2 to 1356 FPS within budget.
+
+## Selected designs
+
+| design | FPS | latency (ms) | LUT | BRAM_18K | DSP | folding (PE×SIMD) conv1, conv2, conv3, conv4, fc |
+|---|---:|---:|---:|---:|---:|---|
+| min_lut_ge_100fps | 113 | 27.633 | 8589 | 56 | 0 | 1×1, 4×2, 1×8, 1×2, 1×1 |
+| min_lut_ge_500fps | 678 | 6.573 | 15191 | 69 | 0 | 2×3, 4×8, 4×8, 1×8, 1×1 |
+| min_lut_ge_1000fps | 1356 | 3.467 | 23916 | 83 | 0 | 4×3, 8×8, 8×8, 1×16, 1×1 |
+| max_fps_within_budget | 1356 | 3.467 | 23916 | 83 | 0 | 4×3, 8×8, 8×8, 1×16, 1×1 |
+| min_resources | 21 | 116.562 | 6872 | 53 | 0 | 1×1, 1×1, 1×1, 1×1, 1×1 |
+
+## Exact optimum vs FINN SetFolding (emulated), same throughput
+
+| target FPS | FINN-style FPS | FINN-style LUT | exact min LUT | LUT saving | FINN-style BRAM | exact min BRAM | fits budget |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 21 | 21 | 6872 | 6872 | 0.0% | 53 | 53 | yes |
+| 24 | 42 | 7116 | 7116 | 0.0% | 53 | 53 | yes |
+| 45 | 85 | 7592 | 7592 | 0.0% | 54 | 54 | yes |
+| 94 | 95 | 8539 | 8529 | 0.1% | 56 | 56 | yes |
+| 105 | 113 | 8599 | 8589 | 0.1% | 56 | 56 | yes |
+| 117 | 170 | 8845 | 8723 | 1.4% | 56 | 56 | yes |
+| 179 | 191 | 10724 | 10594 | 1.2% | 64 | 63 | yes |
+| 199 | 339 | 10845 | 10827 | 0.2% | 64 | 63 | yes |
+| 339 | 381 | 15010 | 14724 | 1.9% | 69 | 68 | yes |
+| 420 | 678 | 15259 | 15191 | 0.4% | 69 | 69 | yes |
+| 715 | 763 | 23590 | 22953 | 2.7% | 83 | 81 | yes |
+| 796 | 1356 | 24103 | 23916 | 0.8% | 83 | 82 | yes |
+
+Mean LUT saving of the exact optimum over the FINN-style heuristic at equal throughput: 0.7% (max 2.7%).
+
+## NSGA-II vs exact front
+
+| seed | front size | exact points found | IGD (normalised) | HV ratio (cycles–LUT) | time (s) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 21 | 21 | 0.0000 | 1.000 | 0.99 |
+| 1 | 22 | 21 | 0.0000 | 1.000 | 1.12 |
+| 2 | 22 | 18 | 0.0001 | 1.000 | 0.93 |
+
+Plots: `fps_vs_lut.png`, `fps_vs_bram.png`. Folding configs for FINN: `folding/*.json`.
+All numbers are FINN analytical estimates (no FIFOs, width converters or shell); validate selected designs with `stage7_validate.sh` and later with Vivado.
+--- Stage 7c: validate selected designs with FINN builds
+--- min_lut_ge_1000fps: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+--- max_fps_within_budget: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+--- min_resources: building
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+| design | predicted cycles | FINN cycles | predicted LUT | FINN LUT | predicted BRAM | FINN BRAM | match |
+|---|---:|---:|---:|---:|---:|---:|---|
+| min_lut_ge_1000fps | 73,728 | 73728 | 23916 | 23916.0 | 83 | 83.0 | yes |
+| max_fps_within_budget | 73,728 | 73728 | 23916 | 23916.0 | 83 | 83.0 | yes |
+| min_resources | 4,718,592 | 4718592 | 6872 | 6872.0 | 53 | 53.0 | yes |
+
+--- Stage 7d: INT8 vs mixed on Pynq-Z2
+# INT8 vs mixed precision on Pynq-Z2: minimum resources at equal throughput
+
+| min FPS | Uniform INT8 LUT | Mixed (conv4 INT4) LUT | LUT saving | Uniform INT8 BRAM | Mixed (conv4 INT4) BRAM | BRAM saving |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 7943 | 6872 | 13.5% | 57 | 53 | 7.0% |
+| 100 | 9715 | 8589 | 11.6% | 60 | 56 | 6.7% |
+| 500 | 16647 | 15191 | 8.7% | 73 | 69 | 5.5% |
+| 1000 | 25812 | 23916 | 7.3% | 86 | 82 | 4.7% |
+| 2000 | - | - | - | - | - | - |
+| 5000 | - | - | - | - | - | - |
+
+Max FPS within budget: Uniform INT8 1356, Mixed (conv4 INT4) 1356.
+Accuracy (Stage 4B, FINN-ready models): INT8 77.10 %, mixed 76.54 %.
+
+== done (exit 0). Log: /home/manohara/Projects/dnn_accelerator/artifacts/dse/logs/run_stage5_7_20261123T060319.log
+Send back: /home/manohara/Projects/dnn_accelerator/artifacts/dse/stage5/*/stage5_summary.md, /home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/*/stage7_summary.md,
+           /home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/*/validation/validation_summary.md, /home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/compare_*/compare.md, plots (*.png), and /home/manohara/Projects/dnn_accelerator/artifacts/dse/logs/run_stage5_7_20261123T060319.log

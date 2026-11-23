@@ -1,0 +1,80 @@
+[
+  {
+    "label": "min_lut_ge_1000fps",
+    "build_rc": 0,
+    "predicted": {
+      "cycles": 73728,
+      "LUT": 25391.0,
+      "BRAM_18K": 87.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "finn": {
+      "cycles": 73728,
+      "LUT": 25391.0,
+      "BRAM_18K": 87.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "diff": {
+      "cycles": 0,
+      "LUT": 0.0,
+      "BRAM_18K": 0.0,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "match": true
+  },
+  {
+    "label": "max_fps_within_budget",
+    "build_rc": 0,
+    "predicted": {
+      "cycles": 9287,
+      "LUT": 152751.0,
+      "BRAM_18K": 282.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "finn": {
+      "cycles": 9287,
+      "LUT": 152751.0,
+      "BRAM_18K": 282.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "diff": {
+      "cycles": 0,
+      "LUT": 0.0,
+      "BRAM_18K": 0.0,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "match": true
+  },
+  {
+    "label": "min_resources",
+    "build_rc": 0,
+    "predicted": {
+      "cycles": 4718592,
+      "LUT": 7522.0,
+      "BRAM_18K": 57.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "finn": {
+      "cycles": 4718592,
+      "LUT": 7522.0,
+      "BRAM_18K": 57.0,
+      "URAM": 0.0,
+      "DSP": 1.0
+    },
+    "diff": {
+      "cycles": 0,
+      "LUT": 0.0,
+      "BRAM_18K": 0.0,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "match": true
+  }
+]
