@@ -1,7 +1,0 @@
-{
-  "critical_path_cycles": 11396713,
-  "max_cycles": 4718592,
-  "max_cycles_node_name": "MVAU_hls_1",
-  "estimated_throughput_fps": 21.192762586805557,
-  "estimated_latency_ns": 113967130.0
-}

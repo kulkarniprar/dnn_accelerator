@@ -1,5 +1,0 @@
-project: /home/manohara/finn_builds/vivado_zynq_proj_zpx3gm6v/finn_zynq_link.xpr
-part: xczu7ev-ffvc1156-2-e
-clock: clk_pl_0 period 10.000 ns
-WNS (setup): 0.837 ns
-achievable clock ~ 109.1 MHz
