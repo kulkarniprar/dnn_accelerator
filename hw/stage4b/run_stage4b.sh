@@ -22,42 +22,43 @@ mkdir -p "$PATCHED" "$BUILD" "$OUT/logs"
 LOG=$OUT/logs/run_stage4b_$(date +%Y%m%dT%H%M%S).log
 exec > >(tee -a "$LOG") 2>&1
 
-echo "== Stage 4B run $(date -Is)  (input bits: $INPUT_BITS) =="
-echo "project : $PROJ ($(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo no-git))"
-echo "FINN    : ${FINN_ROOT:-?} ($(git -C "${FINN_ROOT:-.}" rev-parse HEAD 2>/dev/null || echo unknown))"
+echo "==> Stage 4B  $(date '+%Y-%m-%d %H:%M')  input bits: $INPUT_BITS"
+echo "    Project  $PROJ ($(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo no-git))"
+echo "    FINN     ${FINN_ROOT:-?} ($(git -C "${FINN_ROOT:-.}" rev-parse HEAD 2>/dev/null || echo unknown))"
 for f in "$CIFAR" "$MANIFEST" "$IN/simplecnn_int8.onnx" "$IN/simplecnn_mixed_conv4_int4.onnx"; do
-  [ -e "$f" ] || { echo "missing: $f"; exit 2; }
+  [ -e "$f" ] || { echo "missing input: $f"; exit 2; }
 done
 
 overall=0
 for M in simplecnn_int8 simplecnn_mixed_conv4_int4; do
-  echo; echo "################ $M ################"
+  echo; echo "==> $M"
 
-  echo "--- 4B.1 patch"
+  echo "  - 4B.1 patch graph for FINN"
   python "$KIT/patch_for_finn.py" --model "$IN/$M.onnx" --out-dir "$PATCHED" --input-bits "$INPUT_BITS" || { overall=1; continue; }
 
-  echo "--- 4B.2 validate patch on CIFAR-10 validation split"
+  echo "  - 4B.2 validate patch (CIFAR-10 validation split)"
   python "$KIT/validate_patch.py" --original "$IN/$M.onnx" --patched-dir "$PATCHED" \
       --cifar-dir "$CIFAR" --manifest "$MANIFEST" $LIMIT_ARG \
       --out "$PATCHED/${M}_validation.json" \
-    || { echo "!! validation gate failed for $M (continuing so you see the graph)"; overall=1; }
+    || { echo "    validation gate FAILED for $M (continuing to build the graph)"; overall=1; }
 
-  echo "--- 4B.3 FINN build (baseline folding PE=SIMD=1)"
+  echo "  - 4B.3 FINN build (PE=SIMD=1)"
   python "$KIT/build_dataflow.py" --model "$PATCHED/${M}_finn_ready.onnx" \
       --golden-dir "$PATCHED" --out "$BUILD/${M}_baseline" --force || overall=1
 
-  echo "--- 4B.4 analysis"
+  echo "  - 4B.4 analysis"
   python "$KIT/analyze_build.py" --build "$BUILD/${M}_baseline" --golden-dir "$PATCHED" --stem "$M" || overall=1
 
   if [ -n "${TARGET_FPS:-}" ]; then
-    echo "--- 4B.3b FINN build with SetFolding target_fps=$TARGET_FPS"
+    echo "  - 4B.3b FINN build (SetFolding, target $TARGET_FPS FPS)"
     python "$KIT/build_dataflow.py" --model "$PATCHED/${M}_finn_ready.onnx" \
         --golden-dir "$PATCHED" --out "$BUILD/${M}_fps${TARGET_FPS}" --target-fps "$TARGET_FPS" --force || overall=1
     python "$KIT/analyze_build.py" --build "$BUILD/${M}_fps${TARGET_FPS}" --golden-dir "$PATCHED" --stem "$M" || overall=1
   fi
 done
 
-echo; echo "== done (exit $overall). Log: $LOG"
-echo "Send back: $PATCHED/*.json, $BUILD/*/stage4b_step_log.json, $BUILD/*/hw_coverage.json,"
-echo "           $BUILD/*/stage4b_analysis/, $BUILD/*/report/, and $LOG"
+echo; echo "==> Done: $([ $overall = 0 ] && echo all OK || echo some steps FAILED)"
+echo "    Validation  $PATCHED/*_validation.json"
+echo "    Builds      $BUILD/*/ (report/, stage4b_analysis/)"
+echo "    Log         $LOG"
 exit $overall

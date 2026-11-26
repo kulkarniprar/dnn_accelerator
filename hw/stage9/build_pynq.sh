@@ -43,9 +43,9 @@ command -v vivado >/dev/null || { echo "Vivado not visible in the container (che
 BF=${FINN_ROOT:-$PROJ/third_party/finn}/deps/board_files/pynq-z2
 KEEP=$PROJ/hw/board_files/pynq-z2
 if [ -f "$BF/A.0/board.xml" ]; then
-  [ -f "$KEEP/A.0/board.xml" ] || { mkdir -p "$(dirname "$KEEP")"; cp -r "$BF" "$KEEP"; echo "board files backed up to $KEEP"; }
+  [ -f "$KEEP/A.0/board.xml" ] || { mkdir -p "$(dirname "$KEEP")"; cp -r "$BF" "$KEEP"; echo "    board files backed up to $KEEP"; }
 elif [ -f "$KEEP/A.0/board.xml" ]; then
-  cp -r "$KEEP" "$(dirname "$BF")/" && echo "board files restored from $KEEP"
+  cp -r "$KEEP" "$(dirname "$BF")/" && echo "    board files restored from $KEEP"
 else
   echo "PYNQ-Z2 board files missing. On the host:"
   echo "  cd /tmp && wget https://dpoauwgwqsy2x.cloudfront.net/Download/pynq-z2.zip && unzip -o pynq-z2.zip -d $(dirname "$BF")/"
@@ -64,25 +64,25 @@ export LIVENESS_THRESHOLD=${LIVENESS_THRESHOLD:-10000000}
 export NUM_DEFAULT_WORKERS=${BITSTREAM_WORKERS:-1}
 LOG=$OUT/logs/build_pynq_$(date +%Y%m%dT%H%M%S).log
 exec > >(tee -a "$LOG") 2>&1
-echo "== PYNQ-Z2 builds $(date -Is)  $(vivado -version | head -1)  style: ${STYLE[*]}"
+echo "==> PYNQ-Z2 builds  $(date '+%Y-%m-%d %H:%M')  $(vivado -version | head -1)"; echo "    Style  ${STYLE[*]}"
 
 declare -A DONE=()
 for d in "${DESIGNS[@]}"; do
   IFS='|' read -r NAME TAG FOLD LAD WHY <<<"$d"
   if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $NAME "* ]]; then continue; fi
   BD=$OUT/$NAME
-  if ls "$BD"/bitfile/*.bit >/dev/null 2>&1; then echo "[$NAME] already built"; DONE[$LAD]=$NAME; continue; fi
-  [ -z "${DONE[$LAD]:-}" ] || { echo "[$NAME] skipped: ladder '$LAD' already has ${DONE[$LAD]}"; continue; }
+  if ls "$BD"/bitfile/*.bit >/dev/null 2>&1; then echo "  [$NAME] already built"; DONE[$LAD]=$NAME; continue; fi
+  [ -z "${DONE[$LAD]:-}" ] || { echo "  [$NAME] skipped: ladder '$LAD' already has ${DONE[$LAD]}"; continue; }
   if [ "$TAG" = p88888 ] && [[ "$FOLD" == fps:* ]]; then MODEL=$S4P/simplecnn_int8_finn_ready.onnx; GOLD=$S4P
   else MODEL=$S8/patched/${TAG}_finn_ready.onnx; GOLD=$S8/patched; fi
   if [[ "$FOLD" == fps:* ]]; then FOLDARG=(--target-fps "${FOLD#fps:}")
   else
     FJ=$OUT/folding/$NAME.json
     python3 "$HERE/make_folding.py" --space "$S8/config_space/${TAG}_$BOARD.json" --fold "$FOLD" --out "$FJ" \
-      || { echo "[$NAME] folding not legal"; continue; }
+      || { echo "  [$NAME] folding not legal"; continue; }
     FOLDARG=(--folding-config "$FJ")
   fi
-  echo; echo "################ [$NAME] $WHY ################"
+  echo; echo "==> [$NAME] $WHY"
   T0=$(date +%s)
   python "$PROJ/hw/stage4b/build_dataflow.py" --bitfile --fifo auto --board "$BOARD" "${STYLE[@]}" \
       --model "$MODEL" --golden-dir "$GOLD" "${FOLDARG[@]}" --out "$BD" --force > "$OUT/logs/${NAME}.log" 2>&1
@@ -94,8 +94,11 @@ for d in "${DESIGNS[@]}"; do
         "$OUT/logs/${NAME}.log" | sed -E 's/Resource utilization: //; s/ of such cell types but only / of /; s/ compatible sites//' \
         | paste -sd' ' | cut -c1-200)"
   else R="FAILED ($ST); see $OUT/logs/${NAME}.log"; fi
-  echo "[$NAME] $R  (${MIN} min)"
+  echo "    $R  (${MIN} min)"
   echo "$NAME,$LAD,$MIN,$R" >> "$OUT/logs/build_results.csv"
 done
 python3 "$HERE/collect_bitstreams.py" --root "$OUT" || true
-echo; echo "== done: $OUT/bitstreams_summary.md   ladders: $(for k in "${!DONE[@]}"; do printf '%s=%s ' "$k" "${DONE[$k]}"; done)"
+echo; echo "==> Done"
+echo "    Bitstreams  $(for k in "${!DONE[@]}"; do printf '%s ' "${DONE[$k]}"; done)"
+echo "    Summary     $OUT/bitstreams_summary.md"
+echo "    Log         $LOG"

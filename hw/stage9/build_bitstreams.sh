@@ -48,15 +48,15 @@ STOP=${STOP_STEP:-}
 if [ "$EST" = 1 ]; then OUT=$OUT/estimate_only; mkdir -p "$OUT/logs"
 else command -v vivado >/dev/null || { echo "Vivado not visible in the container (check FINN_XILINX_* in hw/finn_shell.sh)"; exit 2; }; fi
 
-# lessons from the first runs
+# build settings
 export LIVENESS_THRESHOLD=${LIVENESS_THRESHOLD:-10000000}   # FIFO-sizing simulation budget
 export NUM_DEFAULT_WORKERS=${BITSTREAM_WORKERS:-1}         # FINN presets 4; one HLS job at a time (OOM seen)
 SWAP_GB=$(awk '/SwapTotal/ {printf "%d", $2/1048576}' /proc/meminfo)
 LOG=$OUT/logs/build_bitstreams_$(date +%Y%m%dT%H%M%S).log
 exec > >(tee -a "$LOG") 2>&1
-echo "== builds $(date -Is)  mode: $([ "$EST" = 1 ] && echo estimate-only || vivado -version | head -1)"
-echo "   LIVENESS_THRESHOLD=$LIVENESS_THRESHOLD  NUM_DEFAULT_WORKERS=$NUM_DEFAULT_WORKERS  swap=${SWAP_GB}GB"
-[ "${SWAP_GB:-0}" -lt 8 ] && echo "   WARNING: little swap; wide HLS layers can need >10 GB (see README)"
+echo "==> Builds  $(date '+%Y-%m-%d %H:%M')  $([ "$EST" = 1 ] && echo estimates only || vivado -version | head -1)"
+echo "    FIFO sim budget $LIVENESS_THRESHOLD  |  HLS workers $NUM_DEFAULT_WORKERS  |  swap ${SWAP_GB} GB"
+[ "${SWAP_GB:-0}" -lt 8 ] && echo "    WARNING: under 8 GB swap; wide HLS layers can need more than 10 GB"
 
 declare -A LADDER_DONE=()
 for d in "${DESIGNS[@]}"; do
@@ -64,8 +64,8 @@ for d in "${DESIGNS[@]}"; do
   if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $NAME "* ]]; then continue; fi
   BD=$OUT/$NAME
   if [ "$EST" = 0 ] && [ -z "$STOP" ] && ls "$BD"/bitfile/*.bit >/dev/null 2>&1; then
-    echo "[$NAME] already built"; LADDER_DONE[$LAD]=$NAME; continue; fi
-  if [ -n "${LADDER_DONE[$LAD]:-}" ]; then echo "[$NAME] skipped: ladder '$LAD' already has ${LADDER_DONE[$LAD]}"; continue; fi
+    echo "  [$NAME] already built"; LADDER_DONE[$LAD]=$NAME; continue; fi
+  if [ -n "${LADDER_DONE[$LAD]:-}" ]; then echo "  [$NAME] skipped: ladder '$LAD' already has ${LADDER_DONE[$LAD]}"; continue; fi
   # resolve the folding
   if [[ "$FOLD" == fps:* ]]; then FOLDARG=(--target-fps "${FOLD#fps:}")
   elif [[ "$FOLD" == joint:* ]]; then
@@ -73,13 +73,13 @@ for d in "${DESIGNS[@]}"; do
     read -r MREL FCFG < <(python3 -c "
 import json,sys; d={x['label']:x for x in json.load(open('$SEL'))}; x=d.get('${FOLD#joint:}')
 print(x['finn_ready_model'], x['folding_config']) if x else print('- -')" 2>/dev/null)
-    [ "${MREL:--}" != "-" ] || { echo "[$NAME] no '${FOLD#joint:}' in $SEL"; continue; }
+    [ "${MREL:--}" != "-" ] || { echo "  [$NAME] no '${FOLD#joint:}' in $SEL"; continue; }
     MODEL=$PROJ/$MREL; FOLDARG=(--folding-config "$FCFG")
-    echo "[$NAME] uses $(basename "$MODEL") with $(basename "$FCFG")"
-  else FOLDARG=(--folding-config "$FOLD"); [ -f "$FOLD" ] || { echo "[$NAME] missing $FOLD"; continue; }; fi
-  [ -f "$MODEL" ] || { echo "[$NAME] missing model $MODEL"; continue; }
+    echo "  [$NAME] uses $(basename "$MODEL") with $(basename "$FCFG")"
+  else FOLDARG=(--folding-config "$FOLD"); [ -f "$FOLD" ] || { echo "  [$NAME] missing $FOLD"; continue; }; fi
+  [ -f "$MODEL" ] || { echo "  [$NAME] missing model $MODEL"; continue; }
 
-  echo; echo "################ [$NAME] $BOARD: $WHY ################"
+  echo; echo "==> [$NAME] $BOARD: $WHY"
   T0=$(date +%s)
   if [ "$EST" = 1 ]; then MODEARGS=(); else MODEARGS=(--bitfile --fifo "$FIFO"); fi
   [ -n "$STOP" ] && MODEARGS+=(--stop-step "$STOP")
@@ -96,10 +96,12 @@ print(x['finn_ready_model'], x['folding_config']) if x else print('- -')" 2>/dev
 import json; c=json.load(open('$BD/report/fit_check.json'))['check']
 print(', '.join(f\"{k} {v['needed']:.0f}>{v['available']:.0f}\" for k,v in c.items() if not v['fits']))")"
   else R="FAILED ($STATUS); log: $OUT/logs/${NAME}.log"; fi
-  echo "[$NAME] $R  (${MIN} min)"
+  echo "    $R  (${MIN} min)"
   echo "$NAME,$BOARD,$LAD,$MIN,$R" >> "$OUT/logs/build_results.csv"
 done
 
 python3 "$HERE/collect_bitstreams.py" --root "$OUT" || true
-echo; echo "== done. Summary: $OUT/bitstreams_summary.md  Log: $LOG"
-echo "Ladders with a bitstream: $(for k in "${!LADDER_DONE[@]}"; do printf '%s=%s ' "$k" "${LADDER_DONE[$k]}"; done)"
+echo; echo "==> Done"
+echo "    Bitstreams  $(for k in "${!LADDER_DONE[@]}"; do printf '%s ' "${LADDER_DONE[$k]}"; done)"
+echo "    Summary     $OUT/bitstreams_summary.md"
+echo "    Log         $LOG"

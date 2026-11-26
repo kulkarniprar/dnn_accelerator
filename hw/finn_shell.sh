@@ -12,11 +12,11 @@ FINN_ROOT_HOST="${FINN_ROOT_HOST:-$PROJ/third_party/finn}"
 
 [ -x "$FINN_ROOT_HOST/run-docker.sh" ] || { echo "FINN not found at $FINN_ROOT_HOST"; exit 2; }
 export FINN_DOCKER_EXTRA="${FINN_DOCKER_EXTRA:-} -v $PROJ:$PROJ -e PROJ=$PROJ"
-# Vivado/Vitis (later stages): uncomment and set when installed
+# Vivado/Vitis + host build directory
 export FINN_XILINX_PATH=/tools/Xilinx
 export FINN_XILINX_VERSION=2024.2
 export FINN_HOST_BUILD_DIR=$HOME/finn_builds
-echo "FINN   : $FINN_ROOT_HOST"
-echo "project: $PROJ  (mounted at the same path)"
+printf "FINN     %s\nProject  %s (same path inside the container)\nVivado   %s/Vivado/%s\nBuilds   %s\n" \
+  "$FINN_ROOT_HOST" "$PROJ" "$FINN_XILINX_PATH" "$FINN_XILINX_VERSION" "$FINN_HOST_BUILD_DIR"
 cd "$FINN_ROOT_HOST"
 exec ./run-docker.sh "$@"
