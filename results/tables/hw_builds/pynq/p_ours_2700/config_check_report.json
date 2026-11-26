@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-25T07:18:21.288717",
+  "vivado_version": [
+    2024,
+    2
+  ],
+  "checks": [
+    {
+      "name": "zynq7000_retired",
+      "severity": "ERROR",
+      "passed": false,
+      "message": "Board 'Pynq-Z2' (Zynq-7000) was retired from official FINN support with the move to Vivado 2024.2.",
+      "suggestion": "The build flow is unchanged and Vivado 2024.2 still supports the xc7z020 part, so you can re-enable this board by removing it from retired_pynq_boards in finn.util.basic. The AUP-ZU3_8GB (Zynq UltraScale+) board is the recommended supported replacement."
+    }
+  ],
+  "summary": {
+    "errors": 1,
+    "warnings": 0,
+    "info": 0
+  }
+}

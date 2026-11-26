@@ -91,3 +91,45 @@ Use a design of about 1000 FPS for the first bitstream, not the PE=SIMD=1 baseli
 FINN sizes FIFOs by RTL simulation, and the baseline's 11 M cycles per image would make
 that take hours. `--fifo fixed` skips the simulation (default depths; throughput may then
 fall short of the estimate).
+
+---
+
+# Stage 8: joint precision + parallelism
+
+Each layer gets INT8 or INT4 (weights and output activation together, as in Stage 2B/2C),
+which gives 2⁵ = 32 precision assignments. Accuracy depends only on the assignment, and for a
+fixed assignment the hardware objectives are separable (Stage 7). So the **exact** joint
+Pareto front over accuracy, throughput, LUT and BRAM is the Pareto-filtered union of the 32
+exact hardware fronts: 1.85×10⁹ designs, in seconds. NSGA-II runs on the same joint space and
+is scored against the exact front. That's the evidence it can be trusted for bigger precision
+sets (e.g. `--bits 8 6 4`, 243 assignments), where building every FINN table gets expensive.
+
+| Step | Script | Runs in | Time |
+|---|---|---|---|
+| 8A accuracy + export | `experiments/run_stage8_precision_sweep.py` | FINN container or project venv | ~4 s per assignment on CPU |
+| 8B FINN tables | `hw/dse/run_stage8_hw.sh` | FINN container | ~30–60 s per assignment per board |
+| 8C joint optimisation | `hw/dse/stage8_joint.py` (via `run_stage8_joint.sh`) | anywhere | seconds |
+| 8D verification | `hw/dse/stage8_verify.py` (`VERIFY=1`) | FINN container | ~1 min per design + accuracy check |
+
+```bash
+# inside the FINN container, from $PROJ
+python experiments/run_stage8_precision_sweep.py      # 8A: 32 assignments -> artifacts/stage8/
+bash hw/dse/run_stage8_hw.sh                          # 8B: tables for ZCU104 + Pynq-Z2 (resumable)
+VERIFY=1 LIMIT=1000 bash hw/dse/run_stage8_joint.sh   # 8C + 8D
+```
+
+**Check after 8A:** `artifacts/stage8/reproducibility.json`. The assignments already measured in
+Stage 2B/2C (p88888 76.96 %, p88848 76.16 %, p88488 76.04 %, p88448 74.94 %, p48888 63.68 %,
+p84888 71.04 %, p88884 73.22 %) should reproduce within 0.2 pp. If p88888 doesn't, stop: the
+weights or data differ from Stage 2.
+
+The FP32 checkpoint (`artifacts/checkpoints/best_model.pt`) isn't in git. If it's missing, 8A
+recovers the frozen FP32 master weights from `artifacts/quantization/w8a8.pt` (they're stored in
+the Brevitas state under `fp.`), and the reproducibility check confirms they're right.
+
+**Outputs (`artifacts/stage8/joint_<board>/`):**
+`stage8_summary.md` (best accuracy per throughput tier, max throughput per accuracy floor, vs
+uniform INT8 and the Stage 2C choice; NSGA-II vs exact), `joint_front.csv`,
+`accuracy_vs_fps.png`, `lut_vs_fps_by_accuracy_floor.png`, `nsga2_vs_exact.png`,
+`selected_joint.json` + `folding/*.json` (each design names its FINN-ready model:
+`artifacts/stage8/patched/<tag>_finn_ready.onnx`).

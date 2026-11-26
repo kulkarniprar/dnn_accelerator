@@ -1,0 +1,8 @@
+group,real_LUT,real_FF,real_BRAM_18K,real_DSP,est_LUT,est_BRAM_18K,est_DSP,nodes_not_found
+conv1,0.0,0.0,0.0,0.0,7362.0,11.0,0.0,MVAU_hls_0 FMPadding_rtl_0 ConvolutionInputGenerator_rtl_0 ConvolutionInputGenerator_rtl_1 Pool_hls_0
+conv2,0.0,0.0,0.0,0.0,31357.0,57.0,0.0,MVAU_hls_1 FMPadding_rtl_1 ConvolutionInputGenerator_rtl_2 ConvolutionInputGenerator_rtl_3 Pool_hls_1
+conv3,0.0,0.0,0.0,0.0,30644.0,57.0,0.0,MVAU_hls_2 FMPadding_rtl_2 ConvolutionInputGenerator_rtl_4
+conv4,0.0,0.0,0.0,0.0,10746.0,15.0,0.0,MVAU_hls_3 GlobalAccPool_hls_0 Thresholding_rtl_0
+fc,0.0,0.0,0.0,0.0,0.0,3.0,1.0,MVAU_rtl_0 ElementwiseMul_hls_0 ElementwiseAdd_hls_0
+"rest of design (PS, DMA, interconnect)",160900.0,82641.0,263.0,6.0,0.0,0.0,0.0,
+TOTAL,160900.0,82641.0,263.0,6.0,80109.0,143.0,1.0,

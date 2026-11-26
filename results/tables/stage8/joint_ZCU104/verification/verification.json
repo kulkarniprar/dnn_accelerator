@@ -1,0 +1,298 @@
+{
+  "designs": [
+    {
+      "label": "best_acc_ge_21fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 4718592,
+        "LUT": 7522.0,
+        "BRAM_18K": 57.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 4718592,
+        "LUT": 7522.0,
+        "BRAM_18K": 57.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_100fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 884736,
+        "LUT": 9294.0,
+        "BRAM_18K": 60.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 884736,
+        "LUT": 9294.0,
+        "BRAM_18K": 60.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_500fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 147456,
+        "LUT": 16226.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 147456,
+        "LUT": 16226.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_1000fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 73728,
+        "LUT": 25391.0,
+        "BRAM_18K": 87.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 73728,
+        "LUT": 25391.0,
+        "BRAM_18K": 87.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_2000fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 36864,
+        "LUT": 43627.0,
+        "BRAM_18K": 103.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 36864,
+        "LUT": 43627.0,
+        "BRAM_18K": 103.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_2700fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 36864,
+        "LUT": 43627.0,
+        "BRAM_18K": 103.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 36864,
+        "LUT": 43627.0,
+        "BRAM_18K": 103.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_5000fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 18432,
+        "LUT": 80109.0,
+        "BRAM_18K": 143.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 18432,
+        "LUT": 80109.0,
+        "BRAM_18K": 143.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "best_acc_ge_10000fps",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "max_fps_drop_le_0pp",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "max_fps_drop_le_0p5pp",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "max_fps_drop_le_1pp",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "max_fps_drop_le_2pp",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    },
+    {
+      "label": "max_fps_drop_le_5pp",
+      "tag": "p88888",
+      "build_rc": 0,
+      "predicted": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "brevitas_accuracy": 0.7696,
+      "finn": {
+        "cycles": 9287,
+        "LUT": 152751.0,
+        "BRAM_18K": 282.0,
+        "URAM": 0.0,
+        "DSP": 1.0
+      },
+      "match": true,
+      "finn_ready_accuracy": 0.771
+    }
+  ],
+  "accuracy": {
+    "p88888": {
+      "qonnx_original": 0.772,
+      "finn_ready": 0.771,
+      "examples": 1000,
+      "mcnemar_p": 1.0
+    }
+  }
+}

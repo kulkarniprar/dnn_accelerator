@@ -1,0 +1,24 @@
+[
+  {
+    "candidate": "w8a8",
+    "weight_bits": 8,
+    "activation_bits": 8,
+    "accuracy": 0.7696,
+    "loss": 0.6791524508476258,
+    "macro_precision": 0.7708331212345967,
+    "macro_recall": 0.7696,
+    "macro_f1": 0.7689334721850252,
+    "accuracy_degradation_pp": 0.20000000000000018
+  },
+  {
+    "candidate": "w4a4",
+    "weight_bits": 4,
+    "activation_bits": 4,
+    "accuracy": 0.6402,
+    "loss": 1.2593050325393678,
+    "macro_precision": 0.6917091016262906,
+    "macro_recall": 0.6402,
+    "macro_f1": 0.6339008388884368,
+    "accuracy_degradation_pp": 13.139999999999997
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "FMPadding_rtl_0": 3468,
+  "ConvolutionInputGenerator_rtl_0": 27861,
+  "MVAU_hls_0": 884736,
+  "ConvolutionInputGenerator_rtl_1": 42816,
+  "Pool_hls_0": 32768,
+  "FMPadding_rtl_1": 5184,
+  "ConvolutionInputGenerator_rtl_2": 37488,
+  "MVAU_hls_1": 589824,
+  "ConvolutionInputGenerator_rtl_3": 5600,
+  "Pool_hls_1": 4096,
+  "FMPadding_rtl_2": 800,
+  "ConvolutionInputGenerator_rtl_4": 4792,
+  "MVAU_hls_2": 589824,
+  "MVAU_hls_3": 524288,
+  "GlobalAccPool_hls_0": 8320,
+  "Thresholding_rtl_0": 128,
+  "MVAU_rtl_0": 1280,
+  "ElementwiseMul_hls_0": 10,
+  "ElementwiseAdd_hls_0": 10
+}

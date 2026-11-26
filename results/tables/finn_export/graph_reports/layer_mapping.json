@@ -1,0 +1,184 @@
+{
+  "mixed_conv4_int4": {
+    "mapping_method": "Conv nodes in graph order and final Gemm/MatMul; verify shapes/weights in graph report",
+    "layers": {
+      "conv1": {
+        "node_name": "/conv1/Conv",
+        "op_type": "Conv",
+        "inputs": [
+          "input",
+          "/conv1/weight_quant/export_handler/Quant_output_0"
+        ],
+        "outputs": [
+          "/conv1/Conv_output_0"
+        ]
+      },
+      "conv2": {
+        "node_name": "/conv2/Conv",
+        "op_type": "Conv",
+        "inputs": [
+          "/quant_pool1/act_quant/export_handler/Quant_output_0",
+          "/conv2/weight_quant/export_handler/Quant_output_0"
+        ],
+        "outputs": [
+          "/conv2/Conv_output_0"
+        ]
+      },
+      "conv3": {
+        "node_name": "/conv3/Conv",
+        "op_type": "Conv",
+        "inputs": [
+          "/quant_pool2/act_quant/export_handler/Quant_output_0",
+          "/conv3/weight_quant/export_handler/Quant_output_0"
+        ],
+        "outputs": [
+          "/conv3/Conv_output_0"
+        ]
+      },
+      "conv4": {
+        "node_name": "/conv4/Conv",
+        "op_type": "Conv",
+        "inputs": [
+          "/quant_conv3/act_quant/export_handler/Quant_output_0",
+          "/conv4/weight_quant/export_handler/Quant_output_0"
+        ],
+        "outputs": [
+          "/conv4/Conv_output_0"
+        ]
+      },
+      "fc": {
+        "node_name": "/fc/Gemm",
+        "op_type": "Gemm",
+        "inputs": [
+          "/Flatten_output_0",
+          "/fc/weight_quant/export_handler/Quant_output_0",
+          "fc.bias"
+        ],
+        "outputs": [
+          "logits"
+        ]
+      }
+    },
+    "activation_node_names": [
+      {
+        "name": "/conv1/weight_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/conv1/weight_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/conv2/weight_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/conv2/weight_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/conv3/weight_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/conv3/weight_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/conv4/weight_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/conv4/weight_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/fc/weight_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/fc/weight_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/relu1/Relu",
+        "op_type": "Relu",
+        "outputs": [
+          "/relu1/Relu_output_0"
+        ]
+      },
+      {
+        "name": "/pool1/MaxPool",
+        "op_type": "MaxPool",
+        "outputs": [
+          "/pool1/MaxPool_output_0"
+        ]
+      },
+      {
+        "name": "/quant_pool1/act_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/quant_pool1/act_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/relu2/Relu",
+        "op_type": "Relu",
+        "outputs": [
+          "/relu2/Relu_output_0"
+        ]
+      },
+      {
+        "name": "/pool2/MaxPool",
+        "op_type": "MaxPool",
+        "outputs": [
+          "/pool2/MaxPool_output_0"
+        ]
+      },
+      {
+        "name": "/quant_pool2/act_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/quant_pool2/act_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/relu3/Relu",
+        "op_type": "Relu",
+        "outputs": [
+          "/relu3/Relu_output_0"
+        ]
+      },
+      {
+        "name": "/quant_conv3/act_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/quant_conv3/act_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/relu4/Relu",
+        "op_type": "Relu",
+        "outputs": [
+          "/relu4/Relu_output_0"
+        ]
+      },
+      {
+        "name": "/quant_conv4/act_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/quant_conv4/act_quant/export_handler/Quant_output_0"
+        ]
+      },
+      {
+        "name": "/gap/GlobalAveragePool",
+        "op_type": "GlobalAveragePool",
+        "outputs": [
+          "/gap/GlobalAveragePool_output_0"
+        ]
+      },
+      {
+        "name": "/quant_gap/act_quant/export_handler/Quant",
+        "op_type": "Quant",
+        "outputs": [
+          "/quant_gap/act_quant/export_handler/Quant_output_0"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "step_qonnx_to_finn": 0.14537572860717773,
+  "step_tidy_up": 0.028994083404541016,
+  "step_streamline": 1.1264498233795166,
+  "step_cnn_gap_to_hw": 0.6352083683013916,
+  "step_convert_to_hw": 0.09359169006347656,
+  "step_check_hw_coverage": 0.00047898292541503906,
+  "step_create_dataflow_partition": 0.012590169906616211,
+  "step_specialize_layers": 0.015486001968383789,
+  "step_apply_folding_config": 0.0034079551696777344,
+  "step_minimize_bit_width": 0.5276017189025879,
+  "step_generate_estimate_reports": 0.06270623207092285
+}

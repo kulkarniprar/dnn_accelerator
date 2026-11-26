@@ -1,0 +1,312 @@
+{
+  "date": "2026-11-23",
+  "source": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/models/p88484.onnx",
+  "source_sha256": "a8f6cd490f58afa8d39f9ae4bd5c9671aa4fb7b83119279ab788a323323b0bd0",
+  "precision_before": [
+    {
+      "node": "/conv1/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/quant_pool1/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "MaxPool"
+    },
+    {
+      "node": "/conv2/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/quant_pool2/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "MaxPool"
+    },
+    {
+      "node": "/conv3/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/quant_conv3/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/conv4/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/quant_conv4/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/quant_gap/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "GlobalAveragePool"
+    },
+    {
+      "node": "/fc/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    }
+  ],
+  "edits": [
+    {
+      "transform": "T1_reorder_quant_before_maxpool",
+      "relu": "/relu1/Relu",
+      "quant": "/quant_pool1/act_quant/export_handler/Quant",
+      "maxpool": "/pool1/MaxPool",
+      "exact": true
+    },
+    {
+      "transform": "T1_reorder_quant_before_maxpool",
+      "relu": "/relu2/Relu",
+      "quant": "/quant_pool2/act_quant/export_handler/Quant",
+      "maxpool": "/pool2/MaxPool",
+      "exact": true
+    },
+    {
+      "transform": "T2_signed_to_unsigned_nonneg_input",
+      "quant": "/quant_pool1/act_quant/export_handler/Quant",
+      "fed_by": "Relu",
+      "before": {
+        "signed": 1,
+        "bitwidth": 8,
+        "bitwidth_initializer": "/conv1/weight_quant/export_handler/Constant_2_output_0"
+      },
+      "after": {
+        "signed": 0,
+        "bitwidth": 7,
+        "bitwidth_initializer": "/quant_pool1/act_quant/export_handler/Quant/bitwidth_unsigned"
+      },
+      "scale": 0.04071899130940437,
+      "levels": 128,
+      "exact": true
+    },
+    {
+      "transform": "T2_signed_to_unsigned_nonneg_input",
+      "quant": "/quant_pool2/act_quant/export_handler/Quant",
+      "fed_by": "Relu",
+      "before": {
+        "signed": 1,
+        "bitwidth": 8,
+        "bitwidth_initializer": "/conv1/weight_quant/export_handler/Constant_2_output_0"
+      },
+      "after": {
+        "signed": 0,
+        "bitwidth": 7,
+        "bitwidth_initializer": "/quant_pool2/act_quant/export_handler/Quant/bitwidth_unsigned"
+      },
+      "scale": 0.11208286881446838,
+      "levels": 128,
+      "exact": true
+    },
+    {
+      "transform": "T2_signed_to_unsigned_nonneg_input",
+      "quant": "/quant_conv3/act_quant/export_handler/Quant",
+      "fed_by": "Relu",
+      "before": {
+        "signed": 1,
+        "bitwidth": 4,
+        "bitwidth_initializer": "/conv3/weight_quant/export_handler/Constant_1_output_0"
+      },
+      "after": {
+        "signed": 0,
+        "bitwidth": 3,
+        "bitwidth_initializer": "/quant_conv3/act_quant/export_handler/Quant/bitwidth_unsigned"
+      },
+      "scale": 3.715257167816162,
+      "levels": 8,
+      "exact": true
+    },
+    {
+      "transform": "T2_signed_to_unsigned_nonneg_input",
+      "quant": "/quant_conv4/act_quant/export_handler/Quant",
+      "fed_by": "Relu",
+      "before": {
+        "signed": 1,
+        "bitwidth": 8,
+        "bitwidth_initializer": "/conv1/weight_quant/export_handler/Constant_2_output_0"
+      },
+      "after": {
+        "signed": 0,
+        "bitwidth": 7,
+        "bitwidth_initializer": "/quant_conv4/act_quant/export_handler/Quant/bitwidth_unsigned"
+      },
+      "scale": 0.3085705041885376,
+      "levels": 128,
+      "exact": true
+    },
+    {
+      "transform": "T2_signed_to_unsigned_nonneg_input",
+      "quant": "/quant_gap/act_quant/export_handler/Quant",
+      "fed_by": "GlobalAveragePool",
+      "before": {
+        "signed": 1,
+        "bitwidth": 4,
+        "bitwidth_initializer": "/conv3/weight_quant/export_handler/Constant_1_output_0"
+      },
+      "after": {
+        "signed": 0,
+        "bitwidth": 3,
+        "bitwidth_initializer": "/quant_gap/act_quant/export_handler/Quant/bitwidth_unsigned"
+      },
+      "scale": 1.422450065612793,
+      "levels": 8,
+      "exact": true
+    },
+    {
+      "transform": "T3_integer_input",
+      "graph_input": "input",
+      "finn_datatype": "INT8",
+      "input_bits": 8,
+      "scale": 0.016744005561933097,
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.247,
+        0.2435,
+        0.2616
+      ],
+      "host_preprocessing": "q = clip(round(((x/255) - mean) / std / scale), -128, 127)",
+      "exact": false
+    }
+  ],
+  "precision_after": [
+    {
+      "node": "/conv1/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/conv2/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/conv3/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/conv4/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 8,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/fc/weight_quant/export_handler/Quant",
+      "kind": "weight",
+      "bitwidth": 4,
+      "signed": 1,
+      "narrow": 0,
+      "fed_by": "graph_input"
+    },
+    {
+      "node": "/quant_pool1/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 7,
+      "signed": 0,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/quant_pool2/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 7,
+      "signed": 0,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/quant_conv3/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 3,
+      "signed": 0,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/quant_conv4/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 7,
+      "signed": 0,
+      "narrow": 0,
+      "fed_by": "Relu"
+    },
+    {
+      "node": "/quant_gap/act_quant/export_handler/Quant",
+      "kind": "activation",
+      "bitwidth": 3,
+      "signed": 0,
+      "narrow": 0,
+      "fed_by": "GlobalAveragePool"
+    }
+  ],
+  "input_scale": 0.016744005561933097,
+  "input_bits": 8,
+  "outputs": {
+    "exact": {
+      "path": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/patched/p88484_finn_exact.onnx",
+      "sha256": "a2b3445f8b6a1fb367ddced7ac511b9de67ac9883b3ecb9525618a8ce6258ae2"
+    },
+    "ready": {
+      "path": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/patched/p88484_finn_ready.onnx",
+      "sha256": "a2d06169cbf984996913c39d8b3ad1949fd366d5d09a2865cae1ea6ca71b25bc"
+    }
+  },
+  "checks": {
+    "weight_bitwidths_unchanged": true,
+    "no_signed_quant_on_nonneg_input": true,
+    "every_relu_followed_by_quant": true,
+    "onnx_checker": "valid"
+  }
+}

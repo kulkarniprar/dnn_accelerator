@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-23T06:44:08.743143",
+  "vivado_version": null,
+  "checks": [
+    {
+      "name": "zynq7000_retired",
+      "severity": "ERROR",
+      "passed": false,
+      "message": "Board 'Pynq-Z2' (Zynq-7000) was retired from official FINN support with the move to Vivado 2024.2.",
+      "suggestion": "The build flow is unchanged and Vivado 2024.2 still supports the xc7z020 part, so you can re-enable this board by removing it from retired_pynq_boards in finn.util.basic. The AUP-ZU3_8GB (Zynq UltraScale+) board is the recommended supported replacement."
+    },
+    {
+      "name": "standalone_thresholds",
+      "severity": "WARNING",
+      "passed": false,
+      "message": "standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead",
+      "suggestion": "Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation"
+    }
+  ],
+  "summary": {
+    "errors": 1,
+    "warnings": 1,
+    "info": 0
+  }
+}

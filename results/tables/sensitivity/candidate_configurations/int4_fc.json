@@ -1,0 +1,40 @@
+{
+  "candidate_id": "int4_fc",
+  "changed_layer": "fc",
+  "precision": {
+    "weight_bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 4
+    },
+    "activation_bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 4
+    }
+  },
+  "activation_boundaries": {
+    "conv1": "quant_pool1",
+    "conv2": "quant_pool2",
+    "conv3": "quant_conv3",
+    "conv4": "quant_conv4",
+    "fc": "quant_gap"
+  },
+  "calibration": {
+    "samples": 1000,
+    "seed": 42,
+    "batch_size": 128,
+    "subset_index_sha256": "9a2b1eda8ff89fa5d44e2ea6f9c76c6cebdc7f6a5daf7bcc0ea4398734ad0d67",
+    "policy": "recalibrate all activation boundaries candidate-wise; upstream changes propagate downstream"
+  },
+  "evaluation": {
+    "split": "validation",
+    "samples": 5000,
+    "batch_size": 128,
+    "shuffle": false
+  }
+}

@@ -1,0 +1,6 @@
+layer_name,layer_type,weight_shape,num_params,output_shape,macs_per_image,is_analytical_estimate
+conv1,Conv2d,"[32, 3, 3, 3]",864,"[32, 32, 32]",884736,True
+conv2,Conv2d,"[64, 32, 3, 3]",18432,"[64, 16, 16]",4718592,True
+conv3,Conv2d,"[128, 64, 3, 3]",73728,"[128, 8, 8]",4718592,True
+conv4,Conv2d,"[128, 128, 1, 1]",16384,"[128, 8, 8]",1048576,True
+fc,Linear,"[10, 128]",1280,[10],1280,True

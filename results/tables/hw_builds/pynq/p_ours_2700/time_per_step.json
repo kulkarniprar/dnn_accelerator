@@ -1,0 +1,21 @@
+{
+  "step_qonnx_to_finn": 0.23951220512390137,
+  "step_tidy_up": 0.11270308494567871,
+  "step_streamline": 1.7863554954528809,
+  "step_cnn_gap_to_hw": 0.7437431812286377,
+  "step_convert_to_hw": 0.14712142944335938,
+  "step_check_hw_coverage": 0.0005803108215332031,
+  "step_create_dataflow_partition": 0.01715874671936035,
+  "step_specialize_layers": 0.025176286697387695,
+  "step_apply_folding_config": 0.00816488265991211,
+  "step_resource_style": 0.0030803680419921875,
+  "step_minimize_bit_width": 0.7073948383331299,
+  "step_generate_estimate_reports": 0.08022356033325195,
+  "step_hw_codegen": 3.851562023162842,
+  "step_hw_ipgen": 659.8478372097015,
+  "step_set_fifo_depths": 265.9531772136688,
+  "step_create_stitched_ip": 176.5290126800537,
+  "step_synthesize_bitfile": 1779.5525963306427,
+  "step_make_driver": 0.044417619705200195,
+  "step_deployment_package": 0.0023262500762939453
+}

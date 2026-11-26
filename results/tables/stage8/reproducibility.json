@@ -1,0 +1,44 @@
+{
+  "p88888": {
+    "stage2": 0.7696,
+    "stage8": 0.7696,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p88848": {
+    "stage2": 0.7616,
+    "stage8": 0.7616,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p88488": {
+    "stage2": 0.7604,
+    "stage8": 0.7604,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p88448": {
+    "stage2": 0.7494,
+    "stage8": 0.7494,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p48888": {
+    "stage2": 0.6368,
+    "stage8": 0.6368,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p84888": {
+    "stage2": 0.7104,
+    "stage8": 0.7104,
+    "diff_pp": 0.0,
+    "ok": true
+  },
+  "p88884": {
+    "stage2": 0.7322,
+    "stage8": 0.7322,
+    "diff_pp": 0.0,
+    "ok": true
+  }
+}

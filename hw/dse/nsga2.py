@@ -129,3 +129,57 @@ def run(tables, is_max, budget=None, pop=100, gens=150, p_mut=None, seed=0, init
     fronts = nondominated_sort(F, V)
     best = [i for i in fronts[0] if V[i] == 0]
     return G[best], F[best], history
+
+
+def run_custom(evaluate, sizes, pop=100, gens=150, seed=0, orders=None, p_mut=None):
+    """NSGA-II with an arbitrary evaluator: evaluate(G) -> (F, V) for an int genome
+    matrix G (pop x genes), F objectives (minimised), V constraint violation (0 = feasible).
+    orders[j] (optional): option indices of gene j sorted by a meaningful key, used by
+    the neighbour-step mutation."""
+    rng = np.random.default_rng(seed)
+    sizes = np.asarray(sizes)
+    n_genes = len(sizes)
+    orders = orders or [np.arange(s) for s in sizes]
+    ranks = [np.argsort(o) for o in orders]
+    p_mut = p_mut if p_mut is not None else 1.0 / n_genes
+    G = rng.integers(0, sizes, size=(pop, n_genes))
+    F, V = evaluate(G)
+    n_eval = pop
+    for _ in range(gens):
+        fronts = nondominated_sort(F, V)
+        rank = np.empty(pop, int)
+        crowd = np.empty(pop)
+        for r, fr in enumerate(fronts):
+            rank[fr] = r
+            crowd[fr] = crowding(F, np.array(fr))
+        a, b = rng.integers(0, pop, (2, pop))
+        parents = np.where((rank[a] < rank[b]) | ((rank[a] == rank[b]) & (crowd[a] > crowd[b])), a, b)
+        P1, P2 = G[parents[0::2]], G[parents[1::2]]
+        mask = rng.random(P1.shape) < 0.5
+        C = np.vstack([np.where(mask, P1, P2), np.where(mask, P2, P1)])[:pop]
+        for i, j in zip(*np.nonzero(rng.random(C.shape) < p_mut)):
+            if rng.random() < 0.5 or sizes[j] <= 2:
+                C[i, j] = rng.integers(0, sizes[j])
+            else:
+                r = ranks[j][C[i, j]] + rng.choice([-1, 1])
+                C[i, j] = orders[j][int(np.clip(r, 0, sizes[j] - 1))]
+        FC, VC = evaluate(C)
+        n_eval += len(C)
+        GA, FA, VA = np.vstack([G, C]), np.vstack([F, FC]), np.concatenate([V, VC])
+        _, uniq = np.unique(GA, axis=0, return_index=True)
+        GA, FA, VA = GA[uniq], FA[uniq], VA[uniq]
+        fronts = nondominated_sort(FA, VA)
+        sel = []
+        for fr in fronts:
+            if len(sel) + len(fr) <= pop:
+                sel += fr
+            else:
+                cd = crowding(FA, np.array(fr))
+                sel += [fr[k] for k in np.argsort(-cd)[: pop - len(sel)]]
+                break
+        while len(sel) < pop:
+            sel.append(int(rng.integers(0, len(GA))))
+        G, F, V = GA[sel], FA[sel], VA[sel]
+    fronts = nondominated_sort(F, V)
+    best = [i for i in fronts[0] if V[i] == 0]
+    return G[best], F[best], n_eval

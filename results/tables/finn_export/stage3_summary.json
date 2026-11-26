@@ -1,0 +1,4596 @@
+{
+  "timestamp_utc": "2026-10-30T16:54:55.326429+00:00",
+  "scope": "phases A-D only",
+  "phase_e_performed": false,
+  "phase_f_performed": false,
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "torch": {
+        "available": true,
+        "version": "2.9.1",
+        "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\torch\\__init__.py"
+      },
+      "torchvision": {
+        "available": true,
+        "version": "0.24.1",
+        "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\torchvision\\__init__.py"
+      },
+      "brevitas": {
+        "available": true,
+        "version": "0.13.4",
+        "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\brevitas\\__init__.py"
+      },
+      "onnx": {
+        "available": true,
+        "version": "1.19.0",
+        "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\onnx\\__init__.py"
+      },
+      "onnxoptimizer": {
+        "available": true,
+        "version": "0.4.2",
+        "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\onnxoptimizer\\__init__.py"
+      },
+      "onnxruntime": {
+        "available": true,
+        "version": "1.24.2",
+        "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\onnxruntime\\__init__.py"
+      },
+      "qonnx": {
+        "available": true,
+        "version": "1.0.0",
+        "module_origin": "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages\\qonnx\\__init__.py"
+      },
+      "numpy": {
+        "available": true,
+        "version": "2.4.4",
+        "module_origin": "C:\\Users\\prart\\AppData\\Roaming\\Python\\Python313\\site-packages\\numpy\\__init__.py"
+      },
+      "pandas": {
+        "available": true,
+        "version": "3.0.2",
+        "module_origin": null
+      },
+      "matplotlib": {
+        "available": true,
+        "version": "3.10.8",
+        "module_origin": null
+      },
+      "pytest": {
+        "available": true,
+        "version": "7.4.4",
+        "module_origin": null
+      }
+    },
+    "executables": {
+      "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+      "vivado": null,
+      "wsl": "C:\\WINDOWS\\system32\\wsl.EXE"
+    },
+    "finn_import_available": false,
+    "docker_daemon_or_finn_container_checked": false,
+    "optional_package_overlay_paths": [
+      "C:\\Users\\prart\\AppData\\Local\\Temp\\accelerator_stage3_packages"
+    ],
+    "project_declared_core_constraints": {
+      "torch": ">=2.1,<2.5",
+      "torchvision": ">=0.16,<0.20"
+    },
+    "active_torch_stack_within_project_declared_constraints": false,
+    "phase_e_attempted": false
+  },
+  "checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "split_manifest_sha256": "515f812f8e259e071f1f94a3ee7e86f59420d9c94c567b0f6aa1e9a1d7a7e204",
+  "data_split": "existing frozen CIFAR-10 train/validation split; test split not loaded",
+  "calibration": {
+    "recalibrated": false,
+    "source": "stored Stage 2A/2C Brevitas model state",
+    "samples": 1000,
+    "seed": 42
+  },
+  "models": {
+    "int8_reference": {
+      "model": "int8_reference",
+      "status": "FAILED_NUMERICAL_VALIDATION",
+      "quantization": {
+        "conv1": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv2": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv3": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv4": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "fc": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        }
+      },
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        10
+      ],
+      "brevitas_version": "0.13.4",
+      "state_artifact": "artifacts\\quantization\\w8a8.pt",
+      "state_artifact_sha256": "05d1e777d9426c73f57a73caf5f7ce324d0ddafe9f632c26784093d98cec234c",
+      "quantizer_metadata": {
+        "conv1": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.00213914574123919,
+              0.002569083124399185,
+              0.001521194470115006,
+              0.0028748156037181616,
+              0.0023460767697542906,
+              0.002674141898751259,
+              0.0023724695201963186,
+              0.0027444649022072554,
+              0.0026285783387720585,
+              0.002223336836323142,
+              0.0021733392495661974,
+              0.002131960354745388,
+              0.0024062993470579386,
+              0.002027008216828108,
+              0.002029712311923504,
+              0.0027517431881278753,
+              0.002918653655797243,
+              0.002974538132548332,
+              0.003149110823869705,
+              0.0024447196628898382,
+              0.0034087048843503,
+              0.002213170053437352,
+              0.002607672708109021,
+              0.0017368029803037643,
+              0.0019728580955415964,
+              0.0028389375656843185,
+              0.0023718138691037893,
+              0.002851354656741023,
+              0.0030355164781212807,
+              0.0027978639118373394,
+              0.002530698198825121,
+              0.00208891648799181
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.04071899130940437
+            ]
+          }
+        },
+        "conv2": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.0028264811262488365,
+              0.0026218723505735397,
+              0.004409686662256718,
+              0.0060397060588002205,
+              0.005083928350359201,
+              0.002814670791849494,
+              0.002377481199800968,
+              0.003515455638989806,
+              0.0032994006760418415,
+              0.0029317494481801987,
+              0.003391686361283064,
+              0.0029845002572983503,
+              0.0023447107523679733,
+              0.0037828711792826653,
+              0.004238911438733339,
+              0.0022656554356217384,
+              0.004338785540312529,
+              0.0038917900528758764,
+              0.0035846238024532795,
+              0.0031397962011396885,
+              0.0028991601429879665,
+              0.002952299080789089,
+              0.002510789316147566,
+              0.00266962475143373,
+              0.0031768346671015024,
+              0.0029252180829644203,
+              0.002779139671474695,
+              0.0025332411751151085,
+              0.003851589048281312,
+              0.0029648293275386095,
+              0.0029988165479153395,
+              0.0041483258828520775,
+              0.0052425917237997055,
+              0.004169301129877567,
+              0.0034658845979720354,
+              0.0026709712110459805,
+              0.00432617636397481,
+              0.0026164136361330748,
+              0.003223203355446458,
+              0.004746431019157171,
+              0.002801842289045453,
+              0.004271618090569973,
+              0.0033816162031143904,
+              0.004784597549587488,
+              0.00228701950982213,
+              0.0034856300335377455,
+              0.0025316427927464247,
+              0.0034041667822748423,
+              0.003783246036618948,
+              0.005185343790799379,
+              0.00283528002910316,
+              0.0026562034618109465,
+              0.0035797208547592163,
+              0.002369269262999296,
+              0.0037111060228198767,
+              0.0036146652419120073,
+              0.004222919698804617,
+              0.0030110031366348267,
+              0.00286285113543272,
+              0.0027583956252783537,
+              0.00557726202532649,
+              0.0035278426948934793,
+              0.005045748315751553,
+              0.0028225418645888567
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.11208286881446838
+            ]
+          }
+        },
+        "conv3": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.004016756545752287,
+              0.0038330203387886286,
+              0.0029589792247861624,
+              0.0046333493664860725,
+              0.0036005768924951553,
+              0.003458924125880003,
+              0.003567212726920843,
+              0.00416157953441143,
+              0.005899783223867416,
+              0.0012240418000146747,
+              0.0023652988020330667,
+              0.00388482678681612,
+              0.004149193409830332,
+              0.002933529671281576,
+              0.004106989596039057,
+              0.00441573653370142,
+              0.007329407148063183,
+              0.003916644025593996,
+              0.0055259461514651775,
+              0.0027651989366859198,
+              0.0028805918991565704,
+              0.0030256605241447687,
+              0.005127282347530127,
+              0.0025191938038915396,
+              0.004501620307564735,
+              0.0032046090345829725,
+              0.004751152358949184,
+              0.0022805645130574703,
+              0.004394878633320332,
+              0.0034214267507195473,
+              0.002184465527534485,
+              0.0011680555762723088,
+              0.003787572029978037,
+              0.005417175125330687,
+              0.00264208996668458,
+              0.0031380553264170885,
+              0.001230881316587329,
+              0.0011331592686474323,
+              0.003051644889637828,
+              0.003039941191673279,
+              0.0028517544269561768,
+              0.002451208420097828,
+              0.003428796073421836,
+              0.003699681954458356,
+              0.00412772037088871,
+              0.004535475745797157,
+              0.004905964247882366,
+              0.0024351044557988644,
+              0.003226100467145443,
+              0.003742662025615573,
+              0.003920001443475485,
+              0.0011018310906365514,
+              0.00515588466078043,
+              0.002644085558131337,
+              0.0032470475416630507,
+              0.0029105350840836763,
+              0.0027146178763359785,
+              0.004480066709220409,
+              0.003846976673230529,
+              0.0021201241761446,
+              0.0051395343616604805,
+              0.0030224004294723272,
+              0.0013064411468803883,
+              0.004303827881813049,
+              0.0036412205081433058,
+              0.003544048871845007,
+              0.0022160583175718784,
+              0.0032671974040567875,
+              0.0013870104448869824,
+              0.0034691409673541784,
+              0.0013834943529218435,
+              0.0034064960200339556,
+              0.0024473730009049177,
+              0.0042510684579610825,
+              0.0031078436877578497,
+              0.0030207554809749126,
+              0.0027626072987914085,
+              0.002800122369080782,
+              0.001174452598206699,
+              0.003909998573362827,
+              0.0034002219326794147,
+              0.003544633509591222,
+              0.003745181718841195,
+              0.004075787961483002,
+              0.002508422825485468,
+              0.0025101664941757917,
+              0.0038555851206183434,
+              0.004105356987565756,
+              0.0012672519078478217,
+              0.004701864439994097,
+              0.0029831286519765854,
+              0.005641391966491938,
+              0.0014298016903921962,
+              0.0030028061009943485,
+              0.0027322478126734495,
+              0.0016209357418119907,
+              0.002663207007572055,
+              0.0029727574437856674,
+              0.0026740531902760267,
+              0.003539744531735778,
+              0.003320447402074933,
+              0.004532855469733477,
+              0.002768453909084201,
+              0.00367248198017478,
+              0.006092851050198078,
+              0.003773126285523176,
+              0.004158712457865477,
+              0.001127538038417697,
+              0.0046321130357682705,
+              0.0036489819176495075,
+              0.00405994663015008,
+              0.0013619267847388983,
+              0.003243713639676571,
+              0.0010380567982792854,
+              0.0036311871372163296,
+              0.002511868719011545,
+              0.0028790279757231474,
+              0.004406815394759178,
+              0.00313657452352345,
+              0.00432823458686471,
+              0.0040858350694179535,
+              0.0026080626994371414,
+              0.003651566570624709,
+              0.004113230854272842,
+              0.003850922454148531,
+              0.0024835187941789627,
+              0.0029256490524858236,
+              0.005268196575343609
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.22499938309192657
+            ]
+          }
+        },
+        "conv4": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.004024313762784004,
+              0.004327537026256323,
+              0.005007253028452396,
+              0.004680497106164694,
+              0.0041210767813026905,
+              0.004827551543712616,
+              0.0045262789353728294,
+              0.004465008154511452,
+              0.004330320283770561,
+              0.00416797399520874,
+              0.004117559641599655,
+              0.004773877561092377,
+              0.0035779064055532217,
+              0.005204324144870043,
+              0.005375534296035767,
+              0.004285939037799835,
+              0.004209133796393871,
+              0.006362800486385822,
+              0.004158278461545706,
+              0.00410511065274477,
+              0.0038001411594450474,
+              0.0033462464343756437,
+              0.004888067953288555,
+              0.005756208207458258,
+              0.00688276207074523,
+              0.0050469511188566685,
+              0.006225987337529659,
+              0.005108038429170847,
+              0.003314987290650606,
+              0.005161844659596682,
+              0.00425660889595747,
+              0.00478816032409668,
+              0.004159446805715561,
+              0.004406922031193972,
+              0.003400167217478156,
+              0.004288363270461559,
+              0.005441456101834774,
+              0.003644069191068411,
+              0.004764191806316376,
+              0.004385656211525202,
+              0.004455116577446461,
+              0.005261839833110571,
+              0.003879859112203121,
+              0.004402081947773695,
+              0.00464946124702692,
+              0.004235179163515568,
+              0.004877251572906971,
+              0.004755657631903887,
+              0.004089795518666506,
+              0.0034823291935026646,
+              0.004527582786977291,
+              0.005222859792411327,
+              0.004201468545943499,
+              0.005016583018004894,
+              0.004345163702964783,
+              0.0037860015872865915,
+              0.004039092920720577,
+              0.006641677115112543,
+              0.005286701954901218,
+              0.005961508955806494,
+              0.0038846302777528763,
+              0.004677004646509886,
+              0.00492281885817647,
+              0.0058923931792378426,
+              0.0044030845165252686,
+              0.003895076923072338,
+              0.004810262005776167,
+              0.0049852305091917515,
+              0.005091405473649502,
+              0.0038736413698643446,
+              0.0034344831947237253,
+              0.0038049272261559963,
+              0.005174076650291681,
+              0.004929663613438606,
+              0.006686381995677948,
+              0.003945568110793829,
+              0.004771282896399498,
+              0.00521841598674655,
+              0.003644139738753438,
+              0.0034766518510878086,
+              0.004576615057885647,
+              0.004034415818750858,
+              0.004316291306167841,
+              0.0054699331521987915,
+              0.00536402128636837,
+              0.004208795726299286,
+              0.005075330380350351,
+              0.003212251467630267,
+              0.005251710303127766,
+              0.005030750297009945,
+              0.0048815286718308926,
+              0.004558970220386982,
+              0.004698066506534815,
+              0.0027540456503629684,
+              0.004139526281505823,
+              0.005385777447372675,
+              0.005648165941238403,
+              0.004124177619814873,
+              0.005079824011772871,
+              0.004735717549920082,
+              0.0046160113997757435,
+              0.0042204586789011955,
+              0.004866170231252909,
+              0.005067087709903717,
+              0.003808420617133379,
+              0.004990157671272755,
+              0.005065496079623699,
+              0.0068952119909226894,
+              0.003800993552431464,
+              0.004494791384786367,
+              0.004321608692407608,
+              0.004380857106298208,
+              0.0036200436297804117,
+              0.005183244589716196,
+              0.003122905036434531,
+              0.0037819715216755867,
+              0.005205932538956404,
+              0.004163545090705156,
+              0.004870987962931395,
+              0.005596621427685022,
+              0.005238547921180725,
+              0.00466102035716176,
+              0.0038808886893093586,
+              0.004074055701494217,
+              0.004177476745098829,
+              0.004447226412594318,
+              0.005777307786047459,
+              0.004388071596622467
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.3020632266998291
+            ]
+          }
+        },
+        "fc": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.004269526805728674,
+              0.0038558796513825655,
+              0.003965321462601423,
+              0.004732843954116106,
+              0.0036229360848665237,
+              0.003926526289433241,
+              0.003777826204895973,
+              0.0035152724012732506,
+              0.004625061992555857,
+              0.0031648436561226845
+            ],
+            "bias_representation": "FP32 master bias; no separate bias quantizer",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.0832185447216034
+            ]
+          }
+        }
+      },
+      "validation_metrics": {
+        "examples": 5000,
+        "validation_loss": 0.6791524508476258,
+        "validation_accuracy": 0.7696,
+        "macro_precision": 0.7708331212345967,
+        "macro_recall": 0.7696,
+        "macro_f1": 0.7689334721850252,
+        "per_class_accuracy": [
+          0.764,
+          0.878,
+          0.638,
+          0.576,
+          0.698,
+          0.722,
+          0.826,
+          0.828,
+          0.882,
+          0.884
+        ],
+        "confusion_matrix": [
+          [
+            382,
+            21,
+            32,
+            11,
+            8,
+            4,
+            3,
+            5,
+            20,
+            14
+          ],
+          [
+            11,
+            439,
+            0,
+            2,
+            0,
+            1,
+            2,
+            2,
+            6,
+            37
+          ],
+          [
+            30,
+            0,
+            319,
+            24,
+            24,
+            30,
+            40,
+            20,
+            6,
+            7
+          ],
+          [
+            7,
+            2,
+            17,
+            288,
+            11,
+            121,
+            28,
+            15,
+            3,
+            8
+          ],
+          [
+            2,
+            1,
+            22,
+            37,
+            349,
+            19,
+            29,
+            36,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            17,
+            68,
+            10,
+            361,
+            7,
+            31,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            21,
+            33,
+            10,
+            12,
+            413,
+            1,
+            4,
+            1
+          ],
+          [
+            9,
+            3,
+            11,
+            15,
+            16,
+            24,
+            4,
+            414,
+            1,
+            3
+          ],
+          [
+            27,
+            17,
+            2,
+            1,
+            0,
+            2,
+            2,
+            0,
+            441,
+            8
+          ],
+          [
+            8,
+            35,
+            2,
+            5,
+            1,
+            1,
+            2,
+            1,
+            3,
+            442
+          ]
+        ],
+        "model": "int8_reference"
+      },
+      "qonnx_validation_metrics": {
+        "examples": 5000,
+        "validation_loss": 0.6791149377822876,
+        "validation_accuracy": 0.7696,
+        "macro_precision": 0.7708331212345967,
+        "macro_recall": 0.7696,
+        "macro_f1": 0.7689334721850252,
+        "per_class_accuracy": [
+          0.764,
+          0.878,
+          0.638,
+          0.576,
+          0.698,
+          0.722,
+          0.826,
+          0.828,
+          0.882,
+          0.884
+        ],
+        "confusion_matrix": [
+          [
+            382,
+            21,
+            32,
+            11,
+            8,
+            4,
+            3,
+            5,
+            20,
+            14
+          ],
+          [
+            11,
+            439,
+            0,
+            2,
+            0,
+            1,
+            2,
+            2,
+            6,
+            37
+          ],
+          [
+            30,
+            0,
+            319,
+            24,
+            24,
+            30,
+            40,
+            20,
+            6,
+            7
+          ],
+          [
+            7,
+            2,
+            17,
+            288,
+            11,
+            121,
+            28,
+            15,
+            3,
+            8
+          ],
+          [
+            2,
+            1,
+            22,
+            37,
+            349,
+            19,
+            29,
+            36,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            17,
+            68,
+            10,
+            361,
+            7,
+            31,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            21,
+            33,
+            10,
+            12,
+            413,
+            1,
+            4,
+            1
+          ],
+          [
+            9,
+            3,
+            11,
+            15,
+            16,
+            24,
+            4,
+            414,
+            1,
+            3
+          ],
+          [
+            27,
+            17,
+            2,
+            1,
+            0,
+            2,
+            2,
+            0,
+            441,
+            8
+          ],
+          [
+            8,
+            35,
+            2,
+            5,
+            1,
+            1,
+            2,
+            1,
+            3,
+            442
+          ]
+        ],
+        "model": "int8_reference",
+        "runtime": "QONNX"
+      },
+      "batch_numerical_comparisons": [
+        {
+          "model": "int8_reference",
+          "batch_start": 0,
+          "examples": 128,
+          "logit_mae": 0.00014974861696828156,
+          "logit_mse": 4.289404006445959e-06,
+          "logit_max_absolute_error": 0.048104286193847656,
+          "mean_per_example_cosine_similarity": 0.9999999320485691,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 128,
+          "examples": 128,
+          "logit_mae": 0.00010432363487780094,
+          "logit_mse": 2.113997182451831e-06,
+          "logit_max_absolute_error": 0.03615450859069824,
+          "mean_per_example_cosine_similarity": 0.9999999700793395,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 256,
+          "examples": 128,
+          "logit_mae": 0.0006562626687809825,
+          "logit_mse": 3.449633762627503e-05,
+          "logit_max_absolute_error": 0.10209274291992188,
+          "mean_per_example_cosine_similarity": 0.9999997257501264,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 384,
+          "examples": 128,
+          "logit_mae": 0.00030594023992307483,
+          "logit_mse": 9.182380458633505e-06,
+          "logit_max_absolute_error": 0.05941963195800781,
+          "mean_per_example_cosine_similarity": 0.9999999267742237,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 512,
+          "examples": 128,
+          "logit_mae": 0.00026685516349971293,
+          "logit_mse": 4.565704500777891e-06,
+          "logit_max_absolute_error": 0.03309822082519531,
+          "mean_per_example_cosine_similarity": 0.9999999155749792,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 640,
+          "examples": 128,
+          "logit_mae": 0.00054573206580244,
+          "logit_mse": 2.2170785179612605e-05,
+          "logit_max_absolute_error": 0.0708470344543457,
+          "mean_per_example_cosine_similarity": 0.9999995837720852,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 768,
+          "examples": 128,
+          "logit_mae": 8.607421768829227e-05,
+          "logit_mse": 1.338197514696819e-06,
+          "logit_max_absolute_error": 0.022782325744628906,
+          "mean_per_example_cosine_similarity": 0.9999999720298609,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 896,
+          "examples": 128,
+          "logit_mae": 0.00015544149791821838,
+          "logit_mse": 3.913499921462046e-06,
+          "logit_max_absolute_error": 0.04075193405151367,
+          "mean_per_example_cosine_similarity": 0.9999999148100477,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1024,
+          "examples": 128,
+          "logit_mae": 4.604179412126541e-05,
+          "logit_mse": 3.859329212568818e-07,
+          "logit_max_absolute_error": 0.011852502822875977,
+          "mean_per_example_cosine_similarity": 0.9999999909303443,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1152,
+          "examples": 128,
+          "logit_mae": 0.0002536418818635866,
+          "logit_mse": 6.223540739187718e-06,
+          "logit_max_absolute_error": 0.05065011978149414,
+          "mean_per_example_cosine_similarity": 0.9999998838429744,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1280,
+          "examples": 128,
+          "logit_mae": 0.00020366350654512643,
+          "logit_mse": 7.626152743125947e-06,
+          "logit_max_absolute_error": 0.05134081840515137,
+          "mean_per_example_cosine_similarity": 0.9999999185897483,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1408,
+          "examples": 128,
+          "logit_mae": 0.00015429839259013535,
+          "logit_mse": 4.033908278905981e-06,
+          "logit_max_absolute_error": 0.036609649658203125,
+          "mean_per_example_cosine_similarity": 0.9999999288645344,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1536,
+          "examples": 128,
+          "logit_mae": 7.344434270635247e-05,
+          "logit_mse": 9.56523999898467e-07,
+          "logit_max_absolute_error": 0.02116990089416504,
+          "mean_per_example_cosine_similarity": 0.9999999659741232,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1664,
+          "examples": 128,
+          "logit_mae": 0.00042178843286819754,
+          "logit_mse": 1.1931838050945964e-05,
+          "logit_max_absolute_error": 0.05734848976135254,
+          "mean_per_example_cosine_similarity": 0.9999998569741176,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1792,
+          "examples": 128,
+          "logit_mae": 8.852366590872407e-07,
+          "logit_mse": 1.7547423692039487e-12,
+          "logit_max_absolute_error": 6.67572021484375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999823,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 1920,
+          "examples": 128,
+          "logit_mae": 0.0010307987802661955,
+          "logit_mse": 3.458200277287118e-05,
+          "logit_max_absolute_error": 0.06947803497314453,
+          "mean_per_example_cosine_similarity": 0.9999994657617504,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2048,
+          "examples": 128,
+          "logit_mae": 0.0005098344699945301,
+          "logit_mse": 1.1213971953154483e-05,
+          "logit_max_absolute_error": 0.05376148223876953,
+          "mean_per_example_cosine_similarity": 0.9999998050593302,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2176,
+          "examples": 128,
+          "logit_mae": 0.0003783199063036591,
+          "logit_mse": 1.0658693110157181e-05,
+          "logit_max_absolute_error": 0.058402061462402344,
+          "mean_per_example_cosine_similarity": 0.9999998396042735,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2304,
+          "examples": 128,
+          "logit_mae": 9.031384252011776e-07,
+          "logit_mse": 1.815919203201899e-12,
+          "logit_max_absolute_error": 7.62939453125e-06,
+          "mean_per_example_cosine_similarity": 0.99999999999998,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2432,
+          "examples": 128,
+          "logit_mae": 0.00028269607573747633,
+          "logit_mse": 5.517544767165514e-06,
+          "logit_max_absolute_error": 0.03332877159118652,
+          "mean_per_example_cosine_similarity": 0.9999999134799145,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2560,
+          "examples": 128,
+          "logit_mae": 8.3183404058218e-07,
+          "logit_mse": 1.5475912218398946e-12,
+          "logit_max_absolute_error": 8.58306884765625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999809,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2688,
+          "examples": 128,
+          "logit_mae": 0.00024831329355947675,
+          "logit_mse": 9.290339402454787e-06,
+          "logit_max_absolute_error": 0.047934532165527344,
+          "mean_per_example_cosine_similarity": 0.9999999244970814,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2816,
+          "examples": 128,
+          "logit_mae": 7.924565579742193e-07,
+          "logit_mse": 1.3474267274854457e-12,
+          "logit_max_absolute_error": 5.7220458984375e-06,
+          "mean_per_example_cosine_similarity": 0.999999999999983,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 2944,
+          "examples": 128,
+          "logit_mae": 8.104834705591202e-07,
+          "logit_mse": 1.463289645703414e-12,
+          "logit_max_absolute_error": 7.62939453125e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999821,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3072,
+          "examples": 128,
+          "logit_mae": 0.0004070056049386039,
+          "logit_mse": 2.0286962440790403e-05,
+          "logit_max_absolute_error": 0.1100454330444336,
+          "mean_per_example_cosine_similarity": 0.9999993924391954,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3200,
+          "examples": 128,
+          "logit_mae": 8.574163075536489e-07,
+          "logit_mse": 1.5011001556347602e-12,
+          "logit_max_absolute_error": 5.7220458984375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999816,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3328,
+          "examples": 128,
+          "logit_mae": 0.00044739804579876365,
+          "logit_mse": 1.872105270237889e-05,
+          "logit_max_absolute_error": 0.09198856353759766,
+          "mean_per_example_cosine_similarity": 0.9999996558988846,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3456,
+          "examples": 128,
+          "logit_mae": 0.0003129681455902755,
+          "logit_mse": 6.752030614252513e-06,
+          "logit_max_absolute_error": 0.04156970977783203,
+          "mean_per_example_cosine_similarity": 0.999999885034403,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3584,
+          "examples": 128,
+          "logit_mae": 0.00013612676411867142,
+          "logit_mse": 5.35308999905686e-06,
+          "logit_max_absolute_error": 0.06931018829345703,
+          "mean_per_example_cosine_similarity": 0.9999999112033273,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3712,
+          "examples": 128,
+          "logit_mae": 0.00036408945452421905,
+          "logit_mse": 9.088078350886868e-06,
+          "logit_max_absolute_error": 0.05507230758666992,
+          "mean_per_example_cosine_similarity": 0.9999998303236751,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3840,
+          "examples": 128,
+          "logit_mae": 0.00039135825936682523,
+          "logit_mse": 1.3113936629462848e-05,
+          "logit_max_absolute_error": 0.08168888092041016,
+          "mean_per_example_cosine_similarity": 0.9999999147999421,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 3968,
+          "examples": 128,
+          "logit_mae": 0.0003162988985422999,
+          "logit_mse": 2.121251887967743e-05,
+          "logit_max_absolute_error": 0.12701416015625,
+          "mean_per_example_cosine_similarity": 0.9999997462019056,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4096,
+          "examples": 128,
+          "logit_mae": 7.905124220997095e-07,
+          "logit_mse": 1.3602648955141071e-12,
+          "logit_max_absolute_error": 7.62939453125e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999827,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4224,
+          "examples": 128,
+          "logit_mae": 0.0007108694990165532,
+          "logit_mse": 2.364280430928855e-05,
+          "logit_max_absolute_error": 0.0713644027709961,
+          "mean_per_example_cosine_similarity": 0.9999993379968914,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4352,
+          "examples": 128,
+          "logit_mae": 0.00012518206203822048,
+          "logit_mse": 3.408175501303228e-06,
+          "logit_max_absolute_error": 0.0382046103477478,
+          "mean_per_example_cosine_similarity": 0.9999999160161325,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4480,
+          "examples": 128,
+          "logit_mae": 0.00017219788860529662,
+          "logit_mse": 4.23704952671744e-06,
+          "logit_max_absolute_error": 0.03376960754394531,
+          "mean_per_example_cosine_similarity": 0.9999999805110542,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4608,
+          "examples": 128,
+          "logit_mae": 8.142145816236735e-07,
+          "logit_mse": 1.5765245445914511e-12,
+          "logit_max_absolute_error": 8.58306884765625e-06,
+          "mean_per_example_cosine_similarity": 0.999999999999982,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4736,
+          "examples": 128,
+          "logit_mae": 0.0003478591504972428,
+          "logit_mse": 6.710027569056159e-06,
+          "logit_max_absolute_error": 0.04772758483886719,
+          "mean_per_example_cosine_similarity": 0.9999999231632999,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4864,
+          "examples": 128,
+          "logit_mae": 8.870381861925126e-07,
+          "logit_mse": 1.7782771782881568e-12,
+          "logit_max_absolute_error": 8.58306884765625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999808,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "int8_reference",
+          "batch_start": 4992,
+          "examples": 8,
+          "logit_mae": 7.672235369682312e-07,
+          "logit_mse": 1.336844523969205e-12,
+          "logit_max_absolute_error": 5.7220458984375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999742,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        }
+      ],
+      "numerical_comparison": {
+        "examples": 5000,
+        "logit_mae": 0.000246072141751647,
+        "logit_mse": 8.115622294554616e-06,
+        "logit_max_absolute_error": 0.12701416015625,
+        "mean_per_example_cosine_similarity": 0.999999870156953,
+        "prediction_agreement_percent": 100.0,
+        "prediction_disagreement_rate": 0.0,
+        "prediction_disagreement_count": 0,
+        "model": "int8_reference",
+        "runtime": "qonnx.core.onnx_exec.execute_onnx",
+        "comparison_space": "float logits / dequantized real-valued representation",
+        "export_batch_size": 1,
+        "validation_runtime_batch_size": 128,
+        "validation_runtime_batching": "in-memory fixed batch dimension inferred on a copy; final batch padded and padding outputs discarded",
+        "absolute_tolerance": 1e-05,
+        "relative_tolerance": 1e-05,
+        "tolerance_basis": "float32 execution path; 32-example smoke comparison observed max absolute error 5.73e-6, MAE 8.54e-7",
+        "numerical_equivalence_pass": false,
+        "tolerance_status": "fail"
+      },
+      "graph_report": {
+        "file": "simplecnn_int8.onnx",
+        "bytes": 451995,
+        "checker": {
+          "status": "passed",
+          "message": null
+        },
+        "node_count": 23,
+        "operator_counts": {
+          "Quant": 10,
+          "Conv": 4,
+          "Relu": 4,
+          "MaxPool": 2,
+          "GlobalAveragePool": 1,
+          "Flatten": 1,
+          "Gemm": 1
+        },
+        "operator_domains": {
+          "qonnx.custom_op.general": 10,
+          "ai.onnx": 13
+        },
+        "initializer_count": 36,
+        "initializers": [
+          {
+            "name": "conv1.weight",
+            "shape": [
+              32,
+              3,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv2.weight",
+            "shape": [
+              64,
+              32,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv3.weight",
+            "shape": [
+              128,
+              64,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv4.weight",
+            "shape": [
+              128,
+              128,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "fc.weight",
+            "shape": [
+              10,
+              128
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "fc.bias",
+            "shape": [
+              10
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              32,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_1_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_2_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_pool1/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv2/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              64,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_pool2/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv3/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_conv3/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv4/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_conv4/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_gap/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/fc/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              10,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "8WwKyq",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "tTqXUn",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "DjhhaS",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "1RHeEL",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "xgbpDV",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "wnFpC5",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "lwmFlb",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "kQfSl9",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "HQeI4J",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "x3K4hB",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "eGdYSv",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "dXNkbg",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "eU4Xwo",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "suvFQA",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "V1Y9Tb",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "p3QTo7",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "K6S3tw",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "TeNOyr",
+            "shape": [],
+            "data_type": 1
+          }
+        ],
+        "inputs": [
+          {
+            "name": "input",
+            "shape": [
+              1,
+              3,
+              32,
+              32
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              10
+            ]
+          }
+        ],
+        "tensor_shapes": {
+          "input": [
+            1,
+            3,
+            32,
+            32
+          ],
+          "logits": [
+            1,
+            10
+          ],
+          "/conv1/weight_quant/export_handler/Quant_output_0": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "/quant_pool1/act_quant/export_handler/Quant_output_0": [
+            1,
+            32,
+            16,
+            16
+          ],
+          "/conv2/weight_quant/export_handler/Quant_output_0": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "/quant_pool2/act_quant/export_handler/Quant_output_0": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "/conv3/weight_quant/export_handler/Quant_output_0": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "/quant_conv3/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/conv4/weight_quant/export_handler/Quant_output_0": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "/quant_conv4/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/quant_gap/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            1,
+            1
+          ],
+          "/fc/weight_quant/export_handler/Quant_output_0": [
+            10,
+            128
+          ],
+          "/conv1/weight_quant/export_handler/Constant_output_0": [
+            32,
+            1,
+            1,
+            1
+          ],
+          "/conv1/weight_quant/export_handler/Constant_1_output_0": [],
+          "/conv1/weight_quant/export_handler/Constant_2_output_0": [],
+          "/quant_pool1/act_quant/export_handler/Constant_output_0": [],
+          "/conv2/weight_quant/export_handler/Constant_output_0": [
+            64,
+            1,
+            1,
+            1
+          ],
+          "/quant_pool2/act_quant/export_handler/Constant_output_0": [],
+          "/conv3/weight_quant/export_handler/Constant_output_0": [
+            128,
+            1,
+            1,
+            1
+          ],
+          "/quant_conv3/act_quant/export_handler/Constant_output_0": [],
+          "/conv4/weight_quant/export_handler/Constant_output_0": [
+            128,
+            1,
+            1,
+            1
+          ],
+          "/quant_conv4/act_quant/export_handler/Constant_output_0": [],
+          "/quant_gap/act_quant/export_handler/Constant_output_0": [],
+          "/fc/weight_quant/export_handler/Constant_output_0": [
+            10,
+            1
+          ],
+          "/conv1/Conv_output_0": [
+            1,
+            32,
+            32,
+            32
+          ],
+          "/relu1/Relu_output_0": [
+            1,
+            32,
+            32,
+            32
+          ],
+          "/pool1/MaxPool_output_0": [
+            1,
+            32,
+            16,
+            16
+          ],
+          "/conv2/Conv_output_0": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "/relu2/Relu_output_0": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "/pool2/MaxPool_output_0": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "/conv3/Conv_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/relu3/Relu_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/conv4/Conv_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/relu4/Relu_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/gap/GlobalAveragePool_output_0": [
+            1,
+            128,
+            1,
+            1
+          ],
+          "/Flatten_output_0": [
+            1,
+            128
+          ],
+          "conv1.weight": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "conv3.weight": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "fc.weight": [
+            10,
+            128
+          ],
+          "conv2.weight": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "fc.bias": [
+            10
+          ],
+          "conv4.weight": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "8WwKyq": [],
+          "tTqXUn": [],
+          "DjhhaS": [],
+          "1RHeEL": [],
+          "xgbpDV": [],
+          "wnFpC5": [],
+          "lwmFlb": [],
+          "kQfSl9": [],
+          "HQeI4J": [],
+          "x3K4hB": [],
+          "eGdYSv": [],
+          "dXNkbg": [],
+          "eU4Xwo": [],
+          "suvFQA": [],
+          "V1Y9Tb": [],
+          "p3QTo7": [],
+          "K6S3tw": [],
+          "TeNOyr": []
+        },
+        "quantization_node_count": 10,
+        "quantization_nodes": [
+          {
+            "name": "/conv1/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv2/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv3/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv4/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/fc/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_pool1/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_pool2/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_conv3/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_conv4/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_gap/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          }
+        ],
+        "precision_evidence": {
+          "weight_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 8,
+            "fc": 8
+          },
+          "expected_weight_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 8,
+            "fc": 8
+          },
+          "activation_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 8,
+            "fc": 8
+          },
+          "expected_activation_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 8,
+            "fc": 8
+          },
+          "activation_boundary_nodes": {
+            "conv1": {
+              "node_name": "/quant_pool1/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/pool1/MaxPool_output_0",
+              "output_tensor": "/quant_pool1/act_quant/export_handler/Quant_output_0"
+            },
+            "conv2": {
+              "node_name": "/quant_pool2/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/pool2/MaxPool_output_0",
+              "output_tensor": "/quant_pool2/act_quant/export_handler/Quant_output_0"
+            },
+            "conv3": {
+              "node_name": "/quant_conv3/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/relu3/Relu_output_0",
+              "output_tensor": "/quant_conv3/act_quant/export_handler/Quant_output_0"
+            },
+            "conv4": {
+              "node_name": "/quant_conv4/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/relu4/Relu_output_0",
+              "output_tensor": "/quant_conv4/act_quant/export_handler/Quant_output_0"
+            },
+            "fc": {
+              "node_name": "/quant_gap/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/gap/GlobalAveragePool_output_0",
+              "output_tensor": "/quant_gap/act_quant/export_handler/Quant_output_0"
+            }
+          },
+          "activation_quantizer_bit_width_histogram": {
+            "8": 5
+          },
+          "expected_activation_quantizer_bit_width_histogram": {
+            "8": 5
+          },
+          "weight_layer_precision_verified": true,
+          "activation_layer_precision_verified": true,
+          "activation_precision_multiset_verified": true,
+          "scope_note": "Activation nodes are traced from each semantic boundary to its following Conv, GlobalAveragePool, or Gemm consumer through layout-only nodes."
+        },
+        "float_operation_count": 6,
+        "custom_operator_count": 10,
+        "layer_mapping": {
+          "mapping_method": "Conv nodes in graph order and final Gemm/MatMul; verify shapes/weights in graph report",
+          "layers": {
+            "conv1": {
+              "node_name": "/conv1/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "input",
+                "/conv1/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv1/Conv_output_0"
+              ]
+            },
+            "conv2": {
+              "node_name": "/conv2/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_pool1/act_quant/export_handler/Quant_output_0",
+                "/conv2/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv2/Conv_output_0"
+              ]
+            },
+            "conv3": {
+              "node_name": "/conv3/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_pool2/act_quant/export_handler/Quant_output_0",
+                "/conv3/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv3/Conv_output_0"
+              ]
+            },
+            "conv4": {
+              "node_name": "/conv4/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_conv3/act_quant/export_handler/Quant_output_0",
+                "/conv4/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv4/Conv_output_0"
+              ]
+            },
+            "fc": {
+              "node_name": "/fc/Gemm",
+              "op_type": "Gemm",
+              "inputs": [
+                "/Flatten_output_0",
+                "/fc/weight_quant/export_handler/Quant_output_0",
+                "fc.bias"
+              ],
+              "outputs": [
+                "logits"
+              ]
+            }
+          },
+          "activation_node_names": [
+            {
+              "name": "/conv1/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv1/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv2/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv2/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv3/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv3/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv4/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv4/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/fc/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/fc/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu1/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu1/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/pool1/MaxPool",
+              "op_type": "MaxPool",
+              "outputs": [
+                "/pool1/MaxPool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_pool1/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_pool1/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu2/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu2/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/pool2/MaxPool",
+              "op_type": "MaxPool",
+              "outputs": [
+                "/pool2/MaxPool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_pool2/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_pool2/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu3/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu3/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/quant_conv3/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_conv3/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu4/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu4/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/quant_conv4/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_conv4/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/gap/GlobalAveragePool",
+              "op_type": "GlobalAveragePool",
+              "outputs": [
+                "/gap/GlobalAveragePool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_gap/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_gap/act_quant/export_handler/Quant_output_0"
+              ]
+            }
+          ]
+        }
+      },
+      "qonnx_sha256": "663cbc0373c292f015748f1bdb2899e8b3573c6e3a893bc45d4691c6f7ed7a1e"
+    },
+    "mixed_conv4_int4": {
+      "model": "mixed_conv4_int4",
+      "status": "FAILED_NUMERICAL_VALIDATION",
+      "quantization": {
+        "conv1": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv2": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv3": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        },
+        "conv4": {
+          "weight_bits": 4,
+          "activation_bits": 4
+        },
+        "fc": {
+          "weight_bits": 8,
+          "activation_bits": 8
+        }
+      },
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "output_shape": [
+        1,
+        10
+      ],
+      "brevitas_version": "0.13.4",
+      "state_artifact": "artifacts\\mixed_precision\\candidate_configurations\\int4_conv4_quantized_state.pt",
+      "state_artifact_sha256": "3dc39d2401cdf0e66c77a79d55f67b61f8ef39d9702757f3536f33430a842375",
+      "quantizer_metadata": {
+        "conv1": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.00213914574123919,
+              0.002569083124399185,
+              0.001521194470115006,
+              0.0028748156037181616,
+              0.0023460767697542906,
+              0.002674141898751259,
+              0.0023724695201963186,
+              0.0027444649022072554,
+              0.0026285783387720585,
+              0.002223336836323142,
+              0.0021733392495661974,
+              0.002131960354745388,
+              0.0024062993470579386,
+              0.002027008216828108,
+              0.002029712311923504,
+              0.0027517431881278753,
+              0.002918653655797243,
+              0.002974538132548332,
+              0.003149110823869705,
+              0.0024447196628898382,
+              0.0034087048843503,
+              0.002213170053437352,
+              0.002607672708109021,
+              0.0017368029803037643,
+              0.0019728580955415964,
+              0.0028389375656843185,
+              0.0023718138691037893,
+              0.002851354656741023,
+              0.0030355164781212807,
+              0.0027978639118373394,
+              0.002530698198825121,
+              0.00208891648799181
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.04071899130940437
+            ]
+          }
+        },
+        "conv2": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.0028264811262488365,
+              0.0026218723505735397,
+              0.004409686662256718,
+              0.0060397060588002205,
+              0.005083928350359201,
+              0.002814670791849494,
+              0.002377481199800968,
+              0.003515455638989806,
+              0.0032994006760418415,
+              0.0029317494481801987,
+              0.003391686361283064,
+              0.0029845002572983503,
+              0.0023447107523679733,
+              0.0037828711792826653,
+              0.004238911438733339,
+              0.0022656554356217384,
+              0.004338785540312529,
+              0.0038917900528758764,
+              0.0035846238024532795,
+              0.0031397962011396885,
+              0.0028991601429879665,
+              0.002952299080789089,
+              0.002510789316147566,
+              0.00266962475143373,
+              0.0031768346671015024,
+              0.0029252180829644203,
+              0.002779139671474695,
+              0.0025332411751151085,
+              0.003851589048281312,
+              0.0029648293275386095,
+              0.0029988165479153395,
+              0.0041483258828520775,
+              0.0052425917237997055,
+              0.004169301129877567,
+              0.0034658845979720354,
+              0.0026709712110459805,
+              0.00432617636397481,
+              0.0026164136361330748,
+              0.003223203355446458,
+              0.004746431019157171,
+              0.002801842289045453,
+              0.004271618090569973,
+              0.0033816162031143904,
+              0.004784597549587488,
+              0.00228701950982213,
+              0.0034856300335377455,
+              0.0025316427927464247,
+              0.0034041667822748423,
+              0.003783246036618948,
+              0.005185343790799379,
+              0.00283528002910316,
+              0.0026562034618109465,
+              0.0035797208547592163,
+              0.002369269262999296,
+              0.0037111060228198767,
+              0.0036146652419120073,
+              0.004222919698804617,
+              0.0030110031366348267,
+              0.00286285113543272,
+              0.0027583956252783537,
+              0.00557726202532649,
+              0.0035278426948934793,
+              0.005045748315751553,
+              0.0028225418645888567
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.11208286881446838
+            ]
+          }
+        },
+        "conv3": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.004016756545752287,
+              0.0038330203387886286,
+              0.0029589792247861624,
+              0.0046333493664860725,
+              0.0036005768924951553,
+              0.003458924125880003,
+              0.003567212726920843,
+              0.00416157953441143,
+              0.005899783223867416,
+              0.0012240418000146747,
+              0.0023652988020330667,
+              0.00388482678681612,
+              0.004149193409830332,
+              0.002933529671281576,
+              0.004106989596039057,
+              0.00441573653370142,
+              0.007329407148063183,
+              0.003916644025593996,
+              0.0055259461514651775,
+              0.0027651989366859198,
+              0.0028805918991565704,
+              0.0030256605241447687,
+              0.005127282347530127,
+              0.0025191938038915396,
+              0.004501620307564735,
+              0.0032046090345829725,
+              0.004751152358949184,
+              0.0022805645130574703,
+              0.004394878633320332,
+              0.0034214267507195473,
+              0.002184465527534485,
+              0.0011680555762723088,
+              0.003787572029978037,
+              0.005417175125330687,
+              0.00264208996668458,
+              0.0031380553264170885,
+              0.001230881316587329,
+              0.0011331592686474323,
+              0.003051644889637828,
+              0.003039941191673279,
+              0.0028517544269561768,
+              0.002451208420097828,
+              0.003428796073421836,
+              0.003699681954458356,
+              0.00412772037088871,
+              0.004535475745797157,
+              0.004905964247882366,
+              0.0024351044557988644,
+              0.003226100467145443,
+              0.003742662025615573,
+              0.003920001443475485,
+              0.0011018310906365514,
+              0.00515588466078043,
+              0.002644085558131337,
+              0.0032470475416630507,
+              0.0029105350840836763,
+              0.0027146178763359785,
+              0.004480066709220409,
+              0.003846976673230529,
+              0.0021201241761446,
+              0.0051395343616604805,
+              0.0030224004294723272,
+              0.0013064411468803883,
+              0.004303827881813049,
+              0.0036412205081433058,
+              0.003544048871845007,
+              0.0022160583175718784,
+              0.0032671974040567875,
+              0.0013870104448869824,
+              0.0034691409673541784,
+              0.0013834943529218435,
+              0.0034064960200339556,
+              0.0024473730009049177,
+              0.0042510684579610825,
+              0.0031078436877578497,
+              0.0030207554809749126,
+              0.0027626072987914085,
+              0.002800122369080782,
+              0.001174452598206699,
+              0.003909998573362827,
+              0.0034002219326794147,
+              0.003544633509591222,
+              0.003745181718841195,
+              0.004075787961483002,
+              0.002508422825485468,
+              0.0025101664941757917,
+              0.0038555851206183434,
+              0.004105356987565756,
+              0.0012672519078478217,
+              0.004701864439994097,
+              0.0029831286519765854,
+              0.005641391966491938,
+              0.0014298016903921962,
+              0.0030028061009943485,
+              0.0027322478126734495,
+              0.0016209357418119907,
+              0.002663207007572055,
+              0.0029727574437856674,
+              0.0026740531902760267,
+              0.003539744531735778,
+              0.003320447402074933,
+              0.004532855469733477,
+              0.002768453909084201,
+              0.00367248198017478,
+              0.006092851050198078,
+              0.003773126285523176,
+              0.004158712457865477,
+              0.001127538038417697,
+              0.0046321130357682705,
+              0.0036489819176495075,
+              0.00405994663015008,
+              0.0013619267847388983,
+              0.003243713639676571,
+              0.0010380567982792854,
+              0.0036311871372163296,
+              0.002511868719011545,
+              0.0028790279757231474,
+              0.004406815394759178,
+              0.00313657452352345,
+              0.00432823458686471,
+              0.0040858350694179535,
+              0.0026080626994371414,
+              0.003651566570624709,
+              0.004113230854272842,
+              0.003850922454148531,
+              0.0024835187941789627,
+              0.0029256490524858236,
+              0.005268196575343609
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.22499938309192657
+            ]
+          }
+        },
+        "conv4": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 4,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -8,
+              7
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.06438902020454407,
+              0.06924059242010117,
+              0.08011604845523834,
+              0.0748879536986351,
+              0.06593722850084305,
+              0.07724082469940186,
+              0.07242046296596527,
+              0.07144013047218323,
+              0.06928512454032898,
+              0.06668758392333984,
+              0.06588095426559448,
+              0.07638204097747803,
+              0.05724650248885155,
+              0.08326918631792068,
+              0.08600854873657227,
+              0.06857502460479736,
+              0.06734614074230194,
+              0.10180480778217316,
+              0.06653245538473129,
+              0.06568177044391632,
+              0.06080225855112076,
+              0.0535399429500103,
+              0.07820908725261688,
+              0.09209933131933212,
+              0.11012419313192368,
+              0.0807512179017067,
+              0.09961579740047455,
+              0.08172861486673355,
+              0.0530397966504097,
+              0.0825895145535469,
+              0.06810574233531952,
+              0.07661056518554688,
+              0.06655114889144897,
+              0.07051075249910355,
+              0.0544026754796505,
+              0.06861381232738495,
+              0.08706329762935638,
+              0.058305107057094574,
+              0.07622706890106201,
+              0.07017049938440323,
+              0.07128186523914337,
+              0.08418943732976913,
+              0.06207774579524994,
+              0.07043331116437912,
+              0.07439137995243073,
+              0.06776286661624908,
+              0.07803602516651154,
+              0.07609052211046219,
+              0.06543672829866409,
+              0.05571726709604263,
+              0.07244132459163666,
+              0.08356575667858124,
+              0.06722349673509598,
+              0.08026532828807831,
+              0.06952261924743652,
+              0.060576025396585464,
+              0.06462548673152924,
+              0.10626683384180069,
+              0.0845872312784195,
+              0.0953841432929039,
+              0.06215408444404602,
+              0.07483207434415817,
+              0.07876510173082352,
+              0.09427829086780548,
+              0.0704493522644043,
+              0.06232123076915741,
+              0.07696419209241867,
+              0.07976368814706802,
+              0.08146248757839203,
+              0.061978261917829514,
+              0.054951731115579605,
+              0.06087883561849594,
+              0.0827852264046669,
+              0.0788746178150177,
+              0.10698211193084717,
+              0.06312908977270126,
+              0.07634052634239197,
+              0.0834946557879448,
+              0.05830623582005501,
+              0.05562642961740494,
+              0.07322584092617035,
+              0.06455065310001373,
+              0.06906066089868546,
+              0.08751893043518066,
+              0.08582434058189392,
+              0.06734073162078857,
+              0.08120528608560562,
+              0.051396023482084274,
+              0.08402736485004425,
+              0.08049200475215912,
+              0.07810445874929428,
+              0.07294352352619171,
+              0.07516906410455704,
+              0.044064730405807495,
+              0.06623242050409317,
+              0.0861724391579628,
+              0.09037065505981445,
+              0.06598684191703796,
+              0.08127718418836594,
+              0.07577148079872131,
+              0.0738561823964119,
+              0.06752733886241913,
+              0.07785872370004654,
+              0.08107340335845947,
+              0.060934729874134064,
+              0.07984252274036407,
+              0.08104793727397919,
+              0.11032339185476303,
+              0.06081589683890343,
+              0.07191666215658188,
+              0.06914573907852173,
+              0.07009371370077133,
+              0.05792069807648659,
+              0.08293191343545914,
+              0.0499664805829525,
+              0.06051154434680939,
+              0.08329492062330246,
+              0.0666167214512825,
+              0.07793580740690231,
+              0.08954594284296036,
+              0.0838167667388916,
+              0.07457632571458817,
+              0.06209421902894974,
+              0.06518489122390747,
+              0.06683962792158127,
+              0.0711556226015091,
+              0.09243692457675934,
+              0.07020914554595947
+            ],
+            "bias_representation": "no bias",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 4,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -8,
+              7
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              4.822188854217529
+            ]
+          }
+        },
+        "fc": {
+          "weight": {
+            "quantizer_class": "WeightQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-output-channel",
+            "scale": [
+              0.004269526805728674,
+              0.0038558796513825655,
+              0.003965321462601423,
+              0.004732843954116106,
+              0.0036229360848665237,
+              0.003926526289433241,
+              0.003777826204895973,
+              0.0035152724012732506,
+              0.004625061992555857,
+              0.0031648436561226845
+            ],
+            "bias_representation": "FP32 master bias; no separate bias quantizer",
+            "accumulator_behavior": "PyTorch operator accumulation; not represented as INT4/INT8 accumulator"
+          },
+          "activation": {
+            "quantizer_class": "ActQuantProxyFromInjector",
+            "bit_width": 8,
+            "signed": true,
+            "zero_point": [
+              0.0
+            ],
+            "integer_range": [
+              -128,
+              127
+            ],
+            "narrow_range": false,
+            "granularity": "per-tensor",
+            "scale": [
+              0.08466541022062302
+            ]
+          }
+        }
+      },
+      "validation_metrics": {
+        "examples": 5000,
+        "validation_loss": 0.7012111716270447,
+        "validation_accuracy": 0.7616,
+        "macro_precision": 0.765278592133554,
+        "macro_recall": 0.7615999999999999,
+        "macro_f1": 0.760457939977085,
+        "per_class_accuracy": [
+          0.772,
+          0.876,
+          0.618,
+          0.594,
+          0.638,
+          0.686,
+          0.816,
+          0.87,
+          0.866,
+          0.88
+        ],
+        "confusion_matrix": [
+          [
+            386,
+            24,
+            29,
+            12,
+            5,
+            4,
+            3,
+            7,
+            16,
+            14
+          ],
+          [
+            11,
+            438,
+            0,
+            2,
+            0,
+            1,
+            3,
+            2,
+            5,
+            38
+          ],
+          [
+            35,
+            1,
+            309,
+            26,
+            18,
+            31,
+            43,
+            24,
+            8,
+            5
+          ],
+          [
+            7,
+            3,
+            13,
+            297,
+            7,
+            110,
+            28,
+            24,
+            3,
+            8
+          ],
+          [
+            6,
+            1,
+            21,
+            37,
+            319,
+            21,
+            33,
+            56,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            20,
+            71,
+            6,
+            343,
+            9,
+            44,
+            2,
+            3
+          ],
+          [
+            4,
+            2,
+            19,
+            40,
+            7,
+            12,
+            408,
+            2,
+            3,
+            3
+          ],
+          [
+            7,
+            3,
+            8,
+            13,
+            12,
+            16,
+            4,
+            435,
+            0,
+            2
+          ],
+          [
+            31,
+            19,
+            2,
+            1,
+            0,
+            2,
+            2,
+            0,
+            433,
+            10
+          ],
+          [
+            9,
+            31,
+            2,
+            8,
+            1,
+            0,
+            2,
+            4,
+            3,
+            440
+          ]
+        ],
+        "model": "mixed_conv4_int4"
+      },
+      "qonnx_validation_metrics": {
+        "examples": 5000,
+        "validation_loss": 0.701192319393158,
+        "validation_accuracy": 0.7616,
+        "macro_precision": 0.765278592133554,
+        "macro_recall": 0.7615999999999999,
+        "macro_f1": 0.760457939977085,
+        "per_class_accuracy": [
+          0.772,
+          0.876,
+          0.618,
+          0.594,
+          0.638,
+          0.686,
+          0.816,
+          0.87,
+          0.866,
+          0.88
+        ],
+        "confusion_matrix": [
+          [
+            386,
+            24,
+            29,
+            12,
+            5,
+            4,
+            3,
+            7,
+            16,
+            14
+          ],
+          [
+            11,
+            438,
+            0,
+            2,
+            0,
+            1,
+            3,
+            2,
+            5,
+            38
+          ],
+          [
+            35,
+            1,
+            309,
+            26,
+            18,
+            31,
+            43,
+            24,
+            8,
+            5
+          ],
+          [
+            7,
+            3,
+            13,
+            297,
+            7,
+            110,
+            28,
+            24,
+            3,
+            8
+          ],
+          [
+            6,
+            1,
+            21,
+            37,
+            319,
+            21,
+            33,
+            56,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            20,
+            71,
+            6,
+            343,
+            9,
+            44,
+            2,
+            3
+          ],
+          [
+            4,
+            2,
+            19,
+            40,
+            7,
+            12,
+            408,
+            2,
+            3,
+            3
+          ],
+          [
+            7,
+            3,
+            8,
+            13,
+            12,
+            16,
+            4,
+            435,
+            0,
+            2
+          ],
+          [
+            31,
+            19,
+            2,
+            1,
+            0,
+            2,
+            2,
+            0,
+            433,
+            10
+          ],
+          [
+            9,
+            31,
+            2,
+            8,
+            1,
+            0,
+            2,
+            4,
+            3,
+            440
+          ]
+        ],
+        "model": "mixed_conv4_int4",
+        "runtime": "QONNX"
+      },
+      "batch_numerical_comparisons": [
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 0,
+          "examples": 128,
+          "logit_mae": 0.00017668624641373754,
+          "logit_mse": 7.93932400314952e-06,
+          "logit_max_absolute_error": 0.08274054527282715,
+          "mean_per_example_cosine_similarity": 0.9999998716726968,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 128,
+          "examples": 128,
+          "logit_mae": 0.0002953284594696015,
+          "logit_mse": 9.748992320769657e-06,
+          "logit_max_absolute_error": 0.05012321472167969,
+          "mean_per_example_cosine_similarity": 0.9999998693236245,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 256,
+          "examples": 128,
+          "logit_mae": 0.0007223633583635092,
+          "logit_mse": 4.1109802372422954e-05,
+          "logit_max_absolute_error": 0.10519170761108398,
+          "mean_per_example_cosine_similarity": 0.9999993759807113,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 384,
+          "examples": 128,
+          "logit_mae": 0.0003307858482003212,
+          "logit_mse": 1.2408956371655344e-05,
+          "logit_max_absolute_error": 0.07813835144042969,
+          "mean_per_example_cosine_similarity": 0.9999998923279363,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 512,
+          "examples": 128,
+          "logit_mae": 0.0003009112842846662,
+          "logit_mse": 6.792704322576949e-06,
+          "logit_max_absolute_error": 0.03834176063537598,
+          "mean_per_example_cosine_similarity": 0.9999998972942246,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 640,
+          "examples": 128,
+          "logit_mae": 0.00035906786215491595,
+          "logit_mse": 1.399596981388313e-05,
+          "logit_max_absolute_error": 0.09243488311767578,
+          "mean_per_example_cosine_similarity": 0.9999999023191902,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 768,
+          "examples": 128,
+          "logit_mae": 8.07829201221466e-07,
+          "logit_mse": 1.538247740989762e-12,
+          "logit_max_absolute_error": 9.5367431640625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999823,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 896,
+          "examples": 128,
+          "logit_mae": 9.781661210581661e-05,
+          "logit_mse": 1.9814672379252912e-06,
+          "logit_max_absolute_error": 0.03719902038574219,
+          "mean_per_example_cosine_similarity": 0.9999999599506234,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1024,
+          "examples": 128,
+          "logit_mae": 0.00011858412763103843,
+          "logit_mse": 2.8762019320187697e-06,
+          "logit_max_absolute_error": 0.0389554500579834,
+          "mean_per_example_cosine_similarity": 0.9999999526720094,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1152,
+          "examples": 128,
+          "logit_mae": 0.00022785997716709972,
+          "logit_mse": 4.991786601750426e-06,
+          "logit_max_absolute_error": 0.03856182098388672,
+          "mean_per_example_cosine_similarity": 0.9999999303303821,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1280,
+          "examples": 128,
+          "logit_mae": 0.00016363617032766342,
+          "logit_mse": 2.839503485880558e-06,
+          "logit_max_absolute_error": 0.02916717529296875,
+          "mean_per_example_cosine_similarity": 0.9999999848774681,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1408,
+          "examples": 128,
+          "logit_mae": 0.0003118082589935511,
+          "logit_mse": 1.9706250453691922e-05,
+          "logit_max_absolute_error": 0.11134600639343262,
+          "mean_per_example_cosine_similarity": 0.9999996083902718,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1536,
+          "examples": 128,
+          "logit_mae": 7.995229680091143e-07,
+          "logit_mse": 1.4439078838829333e-12,
+          "logit_max_absolute_error": 7.62939453125e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999827,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1664,
+          "examples": 128,
+          "logit_mae": 0.0008688654575962574,
+          "logit_mse": 6.536847275639374e-05,
+          "logit_max_absolute_error": 0.2079310417175293,
+          "mean_per_example_cosine_similarity": 0.9999991633147105,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1792,
+          "examples": 128,
+          "logit_mae": 8.525268640369176e-07,
+          "logit_mse": 1.5768799894316788e-12,
+          "logit_max_absolute_error": 8.58306884765625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999829,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 1920,
+          "examples": 128,
+          "logit_mae": 0.0011794194637332112,
+          "logit_mse": 4.162905902155571e-05,
+          "logit_max_absolute_error": 0.11146783828735352,
+          "mean_per_example_cosine_similarity": 0.9999989996579135,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2048,
+          "examples": 128,
+          "logit_mae": 0.0003266610554419458,
+          "logit_mse": 6.895854321145503e-06,
+          "logit_max_absolute_error": 0.04620838165283203,
+          "mean_per_example_cosine_similarity": 0.9999999155484334,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2176,
+          "examples": 128,
+          "logit_mae": 0.0007307209918508307,
+          "logit_mse": 3.015321173777129e-05,
+          "logit_max_absolute_error": 0.07413482666015625,
+          "mean_per_example_cosine_similarity": 0.9999996677032179,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2304,
+          "examples": 128,
+          "logit_mae": 8.614384569227695e-07,
+          "logit_mse": 1.7583321951231135e-12,
+          "logit_max_absolute_error": 9.5367431640625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999818,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2432,
+          "examples": 128,
+          "logit_mae": 0.0006888086849357933,
+          "logit_mse": 2.6010660808841467e-05,
+          "logit_max_absolute_error": 0.07410717010498047,
+          "mean_per_example_cosine_similarity": 0.9999995483113446,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2560,
+          "examples": 128,
+          "logit_mae": 7.806404028087854e-07,
+          "logit_mse": 1.425685481129535e-12,
+          "logit_max_absolute_error": 8.58306884765625e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999818,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2688,
+          "examples": 128,
+          "logit_mae": 8.742665231693536e-05,
+          "logit_mse": 1.3327403075920883e-06,
+          "logit_max_absolute_error": 0.02786540985107422,
+          "mean_per_example_cosine_similarity": 0.9999999890803083,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2816,
+          "examples": 128,
+          "logit_mae": 7.497292244806886e-07,
+          "logit_mse": 1.2139584151284188e-12,
+          "logit_max_absolute_error": 6.67572021484375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999823,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 2944,
+          "examples": 128,
+          "logit_mae": 7.748778443783521e-07,
+          "logit_mse": 1.3562806693706574e-12,
+          "logit_max_absolute_error": 6.67572021484375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999833,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3072,
+          "examples": 128,
+          "logit_mae": 0.00016844778438098728,
+          "logit_mse": 5.3922380124249006e-06,
+          "logit_max_absolute_error": 0.046204566955566406,
+          "mean_per_example_cosine_similarity": 0.9999998304656519,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3200,
+          "examples": 128,
+          "logit_mae": 0.00011990273487754166,
+          "logit_mse": 3.1028218514234702e-06,
+          "logit_max_absolute_error": 0.04626941680908203,
+          "mean_per_example_cosine_similarity": 0.9999999728666382,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3328,
+          "examples": 128,
+          "logit_mae": 0.0004578206600854173,
+          "logit_mse": 1.0989747491266125e-05,
+          "logit_max_absolute_error": 0.049016475677490234,
+          "mean_per_example_cosine_similarity": 0.9999997965256766,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3456,
+          "examples": 128,
+          "logit_mae": 0.0005500592262251303,
+          "logit_mse": 1.5116945963106946e-05,
+          "logit_max_absolute_error": 0.055518388748168945,
+          "mean_per_example_cosine_similarity": 0.9999997173734921,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3584,
+          "examples": 128,
+          "logit_mae": 0.000440638285363093,
+          "logit_mse": 2.1994684552189724e-05,
+          "logit_max_absolute_error": 0.09828758239746094,
+          "mean_per_example_cosine_similarity": 0.99999961665953,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3712,
+          "examples": 128,
+          "logit_mae": 0.00012354953796602785,
+          "logit_mse": 3.0855190022621106e-06,
+          "logit_max_absolute_error": 0.03619670867919922,
+          "mean_per_example_cosine_similarity": 0.9999999332391432,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3840,
+          "examples": 128,
+          "logit_mae": 0.0008045398688409477,
+          "logit_mse": 3.6759930954200676e-05,
+          "logit_max_absolute_error": 0.09595489501953125,
+          "mean_per_example_cosine_similarity": 0.9999997891166572,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 3968,
+          "examples": 128,
+          "logit_mae": 0.0004196150752250105,
+          "logit_mse": 3.144097810335047e-05,
+          "logit_max_absolute_error": 0.10493946075439453,
+          "mean_per_example_cosine_similarity": 0.9999996726343415,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4096,
+          "examples": 128,
+          "logit_mae": 0.00011846177221741527,
+          "logit_mse": 3.103398499983503e-06,
+          "logit_max_absolute_error": 0.038678646087646484,
+          "mean_per_example_cosine_similarity": 0.9999998320788879,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4224,
+          "examples": 128,
+          "logit_mae": 0.0008275758591480553,
+          "logit_mse": 3.549940502628043e-05,
+          "logit_max_absolute_error": 0.09232711791992188,
+          "mean_per_example_cosine_similarity": 0.999999036405287,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4352,
+          "examples": 128,
+          "logit_mae": 0.00013334981049410998,
+          "logit_mse": 3.1515675298190384e-06,
+          "logit_max_absolute_error": 0.035887718200683594,
+          "mean_per_example_cosine_similarity": 0.9999999343834842,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4480,
+          "examples": 128,
+          "logit_mae": 0.00016837993753142654,
+          "logit_mse": 4.787340441322072e-06,
+          "logit_max_absolute_error": 0.044640541076660156,
+          "mean_per_example_cosine_similarity": 0.9999999820343473,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4608,
+          "examples": 128,
+          "logit_mae": 8.096452802419663e-07,
+          "logit_mse": 1.439284021825804e-12,
+          "logit_max_absolute_error": 6.67572021484375e-06,
+          "mean_per_example_cosine_similarity": 0.9999999999999809,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4736,
+          "examples": 128,
+          "logit_mae": 0.00041818498866632583,
+          "logit_mse": 9.022918021941908e-06,
+          "logit_max_absolute_error": 0.043071746826171875,
+          "mean_per_example_cosine_similarity": 0.999999853683579,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4864,
+          "examples": 128,
+          "logit_mae": 0.00020608192426152527,
+          "logit_mse": 4.5253505686191575e-06,
+          "logit_max_absolute_error": 0.04626893997192383,
+          "mean_per_example_cosine_similarity": 0.9999999631675771,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        },
+        {
+          "model": "mixed_conv4_int4",
+          "batch_start": 4992,
+          "examples": 8,
+          "logit_mae": 8.091330528259277e-07,
+          "logit_mse": 1.7527979068177046e-12,
+          "logit_max_absolute_error": 5.7220458984375e-06,
+          "mean_per_example_cosine_similarity": 0.999999999999974,
+          "prediction_agreement_percent": 100.0,
+          "prediction_disagreement_rate": 0.0,
+          "prediction_disagreement_count": 0
+        }
+      ],
+      "numerical_comparison": {
+        "examples": 5000,
+        "logit_mae": 0.00030591602578759194,
+        "logit_mse": 1.2384097683183134e-05,
+        "logit_max_absolute_error": 0.2079310417175293,
+        "mean_per_example_cosine_similarity": 0.9999998069603641,
+        "prediction_agreement_percent": 100.0,
+        "prediction_disagreement_rate": 0.0,
+        "prediction_disagreement_count": 0,
+        "model": "mixed_conv4_int4",
+        "runtime": "qonnx.core.onnx_exec.execute_onnx",
+        "comparison_space": "float logits / dequantized real-valued representation",
+        "export_batch_size": 1,
+        "validation_runtime_batch_size": 128,
+        "validation_runtime_batching": "in-memory fixed batch dimension inferred on a copy; final batch padded and padding outputs discarded",
+        "absolute_tolerance": 1e-05,
+        "relative_tolerance": 1e-05,
+        "tolerance_basis": "float32 execution path; 32-example smoke comparison observed max absolute error 5.73e-6, MAE 8.54e-7",
+        "numerical_equivalence_pass": false,
+        "tolerance_status": "fail"
+      },
+      "graph_report": {
+        "file": "simplecnn_mixed_conv4_int4.onnx",
+        "bytes": 452061,
+        "checker": {
+          "status": "passed",
+          "message": null
+        },
+        "node_count": 23,
+        "operator_counts": {
+          "Quant": 10,
+          "Conv": 4,
+          "Relu": 4,
+          "MaxPool": 2,
+          "GlobalAveragePool": 1,
+          "Flatten": 1,
+          "Gemm": 1
+        },
+        "operator_domains": {
+          "qonnx.custom_op.general": 10,
+          "ai.onnx": 13
+        },
+        "initializer_count": 36,
+        "initializers": [
+          {
+            "name": "conv1.weight",
+            "shape": [
+              32,
+              3,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv2.weight",
+            "shape": [
+              64,
+              32,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv3.weight",
+            "shape": [
+              128,
+              64,
+              3,
+              3
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "conv4.weight",
+            "shape": [
+              128,
+              128,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "fc.weight",
+            "shape": [
+              10,
+              128
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "fc.bias",
+            "shape": [
+              10
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              32,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_1_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv1/weight_quant/export_handler/Constant_2_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_pool1/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv2/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              64,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_pool2/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv3/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_conv3/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/conv4/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "/conv4/weight_quant/export_handler/Constant_1_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_conv4/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/quant_gap/act_quant/export_handler/Constant_output_0",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "/fc/weight_quant/export_handler/Constant_output_0",
+            "shape": [
+              10,
+              1
+            ],
+            "data_type": 1
+          },
+          {
+            "name": "TqduVA",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "mJSXFA",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "3SPdu2",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "QrNFCb",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "ZQvhFv",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "mqZoNO",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "t822Fi",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "o4QQeK",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "2wYKgj",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "B5EjIt",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "pr8K8W",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "MD1WEC",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "PDpfp8",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "avuqh1",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "bP8DRE",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "lJ79H2",
+            "shape": [],
+            "data_type": 1
+          },
+          {
+            "name": "MlDNIm",
+            "shape": [],
+            "data_type": 1
+          }
+        ],
+        "inputs": [
+          {
+            "name": "input",
+            "shape": [
+              1,
+              3,
+              32,
+              32
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              10
+            ]
+          }
+        ],
+        "tensor_shapes": {
+          "input": [
+            1,
+            3,
+            32,
+            32
+          ],
+          "logits": [
+            1,
+            10
+          ],
+          "/conv1/weight_quant/export_handler/Quant_output_0": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "/quant_pool1/act_quant/export_handler/Quant_output_0": [
+            1,
+            32,
+            16,
+            16
+          ],
+          "/conv2/weight_quant/export_handler/Quant_output_0": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "/quant_pool2/act_quant/export_handler/Quant_output_0": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "/conv3/weight_quant/export_handler/Quant_output_0": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "/quant_conv3/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/conv4/weight_quant/export_handler/Quant_output_0": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "/quant_conv4/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/quant_gap/act_quant/export_handler/Quant_output_0": [
+            1,
+            128,
+            1,
+            1
+          ],
+          "/fc/weight_quant/export_handler/Quant_output_0": [
+            10,
+            128
+          ],
+          "/conv1/weight_quant/export_handler/Constant_output_0": [
+            32,
+            1,
+            1,
+            1
+          ],
+          "/conv1/weight_quant/export_handler/Constant_1_output_0": [],
+          "/conv1/weight_quant/export_handler/Constant_2_output_0": [],
+          "/quant_pool1/act_quant/export_handler/Constant_output_0": [],
+          "/conv2/weight_quant/export_handler/Constant_output_0": [
+            64,
+            1,
+            1,
+            1
+          ],
+          "/quant_pool2/act_quant/export_handler/Constant_output_0": [],
+          "/conv3/weight_quant/export_handler/Constant_output_0": [
+            128,
+            1,
+            1,
+            1
+          ],
+          "/quant_conv3/act_quant/export_handler/Constant_output_0": [],
+          "/conv4/weight_quant/export_handler/Constant_output_0": [
+            128,
+            1,
+            1,
+            1
+          ],
+          "/conv4/weight_quant/export_handler/Constant_1_output_0": [],
+          "/quant_conv4/act_quant/export_handler/Constant_output_0": [],
+          "/quant_gap/act_quant/export_handler/Constant_output_0": [],
+          "/fc/weight_quant/export_handler/Constant_output_0": [
+            10,
+            1
+          ],
+          "/conv1/Conv_output_0": [
+            1,
+            32,
+            32,
+            32
+          ],
+          "/relu1/Relu_output_0": [
+            1,
+            32,
+            32,
+            32
+          ],
+          "/pool1/MaxPool_output_0": [
+            1,
+            32,
+            16,
+            16
+          ],
+          "/conv2/Conv_output_0": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "/relu2/Relu_output_0": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "/pool2/MaxPool_output_0": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "/conv3/Conv_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/relu3/Relu_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/conv4/Conv_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/relu4/Relu_output_0": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "/gap/GlobalAveragePool_output_0": [
+            1,
+            128,
+            1,
+            1
+          ],
+          "/Flatten_output_0": [
+            1,
+            128
+          ],
+          "conv1.weight": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "conv3.weight": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "fc.weight": [
+            10,
+            128
+          ],
+          "conv2.weight": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "fc.bias": [
+            10
+          ],
+          "conv4.weight": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "TqduVA": [],
+          "mJSXFA": [],
+          "3SPdu2": [],
+          "QrNFCb": [],
+          "ZQvhFv": [],
+          "mqZoNO": [],
+          "t822Fi": [],
+          "o4QQeK": [],
+          "2wYKgj": [],
+          "B5EjIt": [],
+          "pr8K8W": [],
+          "MD1WEC": [],
+          "PDpfp8": [],
+          "avuqh1": [],
+          "bP8DRE": [],
+          "lJ79H2": [],
+          "MlDNIm": []
+        },
+        "quantization_node_count": 10,
+        "quantization_nodes": [
+          {
+            "name": "/conv1/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv2/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv3/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/conv4/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 4,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/fc/weight_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_pool1/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_pool2/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_conv3/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_conv4/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 4,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          },
+          {
+            "name": "/quant_gap/act_quant/export_handler/Quant",
+            "op_type": "Quant",
+            "domain": "qonnx.custom_op.general",
+            "bit_width": 8,
+            "attributes": {
+              "narrow": 0,
+              "rounding_mode": "ROUND",
+              "signed": 1
+            }
+          }
+        ],
+        "precision_evidence": {
+          "weight_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 4,
+            "fc": 8
+          },
+          "expected_weight_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 4,
+            "fc": 8
+          },
+          "activation_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 4,
+            "fc": 8
+          },
+          "expected_activation_bits_by_layer": {
+            "conv1": 8,
+            "conv2": 8,
+            "conv3": 8,
+            "conv4": 4,
+            "fc": 8
+          },
+          "activation_boundary_nodes": {
+            "conv1": {
+              "node_name": "/quant_pool1/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/pool1/MaxPool_output_0",
+              "output_tensor": "/quant_pool1/act_quant/export_handler/Quant_output_0"
+            },
+            "conv2": {
+              "node_name": "/quant_pool2/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/pool2/MaxPool_output_0",
+              "output_tensor": "/quant_pool2/act_quant/export_handler/Quant_output_0"
+            },
+            "conv3": {
+              "node_name": "/quant_conv3/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/relu3/Relu_output_0",
+              "output_tensor": "/quant_conv3/act_quant/export_handler/Quant_output_0"
+            },
+            "conv4": {
+              "node_name": "/quant_conv4/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/relu4/Relu_output_0",
+              "output_tensor": "/quant_conv4/act_quant/export_handler/Quant_output_0"
+            },
+            "fc": {
+              "node_name": "/quant_gap/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "input_tensor": "/gap/GlobalAveragePool_output_0",
+              "output_tensor": "/quant_gap/act_quant/export_handler/Quant_output_0"
+            }
+          },
+          "activation_quantizer_bit_width_histogram": {
+            "8": 4,
+            "4": 1
+          },
+          "expected_activation_quantizer_bit_width_histogram": {
+            "8": 4,
+            "4": 1
+          },
+          "weight_layer_precision_verified": true,
+          "activation_layer_precision_verified": true,
+          "activation_precision_multiset_verified": true,
+          "scope_note": "Activation nodes are traced from each semantic boundary to its following Conv, GlobalAveragePool, or Gemm consumer through layout-only nodes."
+        },
+        "float_operation_count": 6,
+        "custom_operator_count": 10,
+        "layer_mapping": {
+          "mapping_method": "Conv nodes in graph order and final Gemm/MatMul; verify shapes/weights in graph report",
+          "layers": {
+            "conv1": {
+              "node_name": "/conv1/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "input",
+                "/conv1/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv1/Conv_output_0"
+              ]
+            },
+            "conv2": {
+              "node_name": "/conv2/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_pool1/act_quant/export_handler/Quant_output_0",
+                "/conv2/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv2/Conv_output_0"
+              ]
+            },
+            "conv3": {
+              "node_name": "/conv3/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_pool2/act_quant/export_handler/Quant_output_0",
+                "/conv3/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv3/Conv_output_0"
+              ]
+            },
+            "conv4": {
+              "node_name": "/conv4/Conv",
+              "op_type": "Conv",
+              "inputs": [
+                "/quant_conv3/act_quant/export_handler/Quant_output_0",
+                "/conv4/weight_quant/export_handler/Quant_output_0"
+              ],
+              "outputs": [
+                "/conv4/Conv_output_0"
+              ]
+            },
+            "fc": {
+              "node_name": "/fc/Gemm",
+              "op_type": "Gemm",
+              "inputs": [
+                "/Flatten_output_0",
+                "/fc/weight_quant/export_handler/Quant_output_0",
+                "fc.bias"
+              ],
+              "outputs": [
+                "logits"
+              ]
+            }
+          },
+          "activation_node_names": [
+            {
+              "name": "/conv1/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv1/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv2/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv2/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv3/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv3/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/conv4/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/conv4/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/fc/weight_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/fc/weight_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu1/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu1/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/pool1/MaxPool",
+              "op_type": "MaxPool",
+              "outputs": [
+                "/pool1/MaxPool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_pool1/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_pool1/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu2/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu2/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/pool2/MaxPool",
+              "op_type": "MaxPool",
+              "outputs": [
+                "/pool2/MaxPool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_pool2/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_pool2/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu3/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu3/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/quant_conv3/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_conv3/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/relu4/Relu",
+              "op_type": "Relu",
+              "outputs": [
+                "/relu4/Relu_output_0"
+              ]
+            },
+            {
+              "name": "/quant_conv4/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_conv4/act_quant/export_handler/Quant_output_0"
+              ]
+            },
+            {
+              "name": "/gap/GlobalAveragePool",
+              "op_type": "GlobalAveragePool",
+              "outputs": [
+                "/gap/GlobalAveragePool_output_0"
+              ]
+            },
+            {
+              "name": "/quant_gap/act_quant/export_handler/Quant",
+              "op_type": "Quant",
+              "outputs": [
+                "/quant_gap/act_quant/export_handler/Quant_output_0"
+              ]
+            }
+          ]
+        }
+      },
+      "qonnx_sha256": "483414a32be7af669d6b59f2286b4f19dc11bc6b28127045becf5a47408b0dc2"
+    }
+  },
+  "missing_dependencies": [],
+  "checkpoint_sha256_after": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "checkpoint_unchanged": true,
+  "previous_stage_artifacts_modified_by_runner": false,
+  "validation_split_size": 5000,
+  "training_split_size": 45000,
+  "validation_example_id_convention": "original CIFAR-10 training-dataset indices in the frozen validation manifest order",
+  "test_split_loaded": false,
+  "quantization_config_sha256": "19bd3cd7519811f13e5ae63aabd89984ecffdfaa3cf54d0423233137206204cb",
+  "stage2c_config_sha256": "4c99fe827a80178848f046c361155d1545dcf7a13c620770e120abca445f21a1"
+}

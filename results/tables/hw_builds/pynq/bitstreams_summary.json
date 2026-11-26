@@ -1,0 +1,50 @@
+[
+  {
+    "name": "p_base_1300",
+    "bitfile": "p_base_1300/bitfile/finn-accel.bit",
+    "status": "OK",
+    "est": {
+      "fps": 1333.7601365770379,
+      "LUT": 38616.0,
+      "BRAM_18K": 87.0,
+      "DSP": 0.0
+    },
+    "ooc": null,
+    "fits": null,
+    "reports": [
+      "estimate_layer_config_alternatives.json",
+      "estimate_layer_cycles.json",
+      "estimate_layer_resources.json",
+      "estimate_layer_resources_hls.json",
+      "estimate_network_performance.json",
+      "op_and_param_counts.json",
+      "post_route_timing.rpt",
+      "post_synth_resources.json",
+      "post_synth_resources.xml"
+    ]
+  },
+  {
+    "name": "p_ours_2700",
+    "bitfile": "p_ours_2700/bitfile/finn-accel.bit",
+    "status": "OK",
+    "est": {
+      "fps": 2712.6736111111113,
+      "LUT": 42339.0,
+      "BRAM_18K": 75.0,
+      "DSP": 0.0
+    },
+    "ooc": null,
+    "fits": null,
+    "reports": [
+      "estimate_layer_config_alternatives.json",
+      "estimate_layer_cycles.json",
+      "estimate_layer_resources.json",
+      "estimate_layer_resources_hls.json",
+      "estimate_network_performance.json",
+      "op_and_param_counts.json",
+      "post_route_timing.rpt",
+      "post_synth_resources.json",
+      "post_synth_resources.xml"
+    ]
+  }
+]

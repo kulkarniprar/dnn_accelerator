@@ -1,0 +1,639 @@
+[
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 21.192762586805557,
+    "cycles": 4718592,
+    "latency_ms": 116.55573,
+    "LUT": 7522.0,
+    "BRAM_18K": 57.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_21fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_21fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 113.02806712962963,
+    "cycles": 884736,
+    "latency_ms": 28.02717,
+    "LUT": 9287.0,
+    "BRAM_18K": 60.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 4,
+        "SIMD": 2
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 2
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_100fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_100fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 678.1684027777778,
+    "cycles": 147456,
+    "latency_ms": 7.50167,
+    "LUT": 16210.0,
+    "BRAM_18K": 73.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 2,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 4
+      },
+      {
+        "block": "conv3",
+        "PE": 4,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_500fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_500fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 1356.3368055555557,
+    "cycles": 73728,
+    "latency_ms": 4.54075,
+    "LUT": 25335.0,
+    "BRAM_18K": 87.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 4,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 8
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 16
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_1000fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_1000fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 2712.6736111111113,
+    "cycles": 36864,
+    "latency_ms": 2.70399,
+    "LUT": 43575.0,
+    "BRAM_18K": 103.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 8,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 16,
+        "SIMD": 8
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 16
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 32
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_2000fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_2000fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 2712.6736111111113,
+    "cycles": 36864,
+    "latency_ms": 2.70399,
+    "LUT": 43575.0,
+    "BRAM_18K": 103.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 8,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 16,
+        "SIMD": 8
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 16
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 32
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_2700fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_2700fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 5425.347222222223,
+    "cycles": 18432,
+    "latency_ms": 1.55553,
+    "LUT": 79969.0,
+    "BRAM_18K": 143.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 16,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 16,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 16,
+        "SIMD": 16
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 64
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_5000fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_5000fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "best_acc_ge_10000fps",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/best_acc_ge_10000fps.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "max_fps_drop_le_0pp",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/max_fps_drop_le_0pp.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "max_fps_drop_le_0p5pp",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/max_fps_drop_le_0p5pp.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "max_fps_drop_le_1pp",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/max_fps_drop_le_1pp.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "max_fps_drop_le_2pp",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/max_fps_drop_le_2pp.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  },
+  {
+    "tag": "p88888",
+    "bits": {
+      "conv1": 8,
+      "conv2": 8,
+      "conv3": 8,
+      "conv4": 8,
+      "fc": 8
+    },
+    "accuracy": 0.7696,
+    "fps": 10767.73985140519,
+    "cycles": 9287,
+    "latency_ms": 0.89332,
+    "LUT": 152611.0,
+    "BRAM_18K": 282.0,
+    "URAM": 0.0,
+    "DSP": 1.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 32,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 32,
+        "SIMD": 16
+      },
+      {
+        "block": "conv3",
+        "PE": 8,
+        "SIMD": 64
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 128
+      },
+      {
+        "block": "fc",
+        "PE": 2,
+        "SIMD": 1
+      }
+    ],
+    "label": "max_fps_drop_le_5pp",
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_ZCU104/folding/max_fps_drop_le_5pp.json",
+    "onnx": "artifacts/stage8/models/p88888.onnx",
+    "finn_ready_model": "artifacts/stage8/patched/p88888_finn_ready.onnx"
+  }
+]

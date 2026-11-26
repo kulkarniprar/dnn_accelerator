@@ -1,0 +1,174 @@
+{
+  "experiment_name": "fp32_baseline_cifar10",
+  "stage": "Stage 1 \u2014 FP32 Baseline",
+  "timestamp": "2026-10-28T19:41:42",
+  "seed": 42,
+  "dataset": {
+    "name": "CIFAR-10",
+    "train_size": 45000,
+    "val_size": 5000,
+    "test_size": 10000,
+    "split_seed": 42
+  },
+  "model": {
+    "name": "SimpleCNN",
+    "total_params": 110698,
+    "trainable_params": 110698
+  },
+  "training": {
+    "best_val_loss": 0.6779540938377381,
+    "total_duration_s": 9565.285821700003,
+    "peak_cuda_memory_mb": null
+  },
+  "evaluation": {
+    "val_metrics": {
+      "accuracy": 0.7716,
+      "loss": 0.6779540938377381,
+      "per_class_accuracy": {
+        "airplane": 0.77,
+        "automobile": 0.882,
+        "bird": 0.636,
+        "cat": 0.576,
+        "deer": 0.698,
+        "dog": 0.718,
+        "frog": 0.83,
+        "horse": 0.838,
+        "ship": 0.882,
+        "truck": 0.886
+      },
+      "macro_precision": 0.7724376386819817,
+      "macro_recall": 0.7716,
+      "macro_f1": 0.7707598454227687
+    },
+    "test_metrics": {
+      "accuracy": 0.7646,
+      "loss": 0.6986820877075195,
+      "per_class_accuracy": {
+        "airplane": 0.796,
+        "automobile": 0.886,
+        "bird": 0.632,
+        "cat": 0.54,
+        "deer": 0.698,
+        "dog": 0.708,
+        "frog": 0.837,
+        "horse": 0.806,
+        "ship": 0.874,
+        "truck": 0.869
+      },
+      "macro_precision": 0.7627980865388398,
+      "macro_recall": 0.7646,
+      "macro_f1": 0.762447152727684
+    }
+  },
+  "checkpoint": {
+    "best_model_path": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\checkpoints\\best_model.pt",
+    "sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c"
+  },
+  "software": {
+    "python": "3.13.6",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.4.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cuda_available": false
+  },
+  "config": {
+    "dataset": {
+      "name": "cifar10",
+      "root": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\data\\cifar10",
+      "download": false,
+      "split_seed": 42,
+      "train_size": 45000,
+      "val_size": 5000,
+      "test_size": 10000,
+      "stratified": true,
+      "split_manifest": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\split_manifest.json"
+    },
+    "normalization": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.247,
+        0.2435,
+        0.2616
+      ]
+    },
+    "augmentation": {
+      "random_horizontal_flip": true,
+      "random_crop": {
+        "enabled": true,
+        "size": 32,
+        "padding": 4
+      }
+    },
+    "model": {
+      "name": "SimpleCNN",
+      "in_channels": 3,
+      "img_size": 32,
+      "num_classes": 10,
+      "conv1_out": 32,
+      "conv2_out": 64,
+      "conv3_out": 128,
+      "conv4_out": 128
+    },
+    "training": {
+      "epochs": 50,
+      "batch_size": 128,
+      "seed": 42,
+      "device": "auto",
+      "num_workers": 4,
+      "pin_memory": true,
+      "mixed_precision": false,
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "scheduler": "cosine_annealing",
+      "eta_min": 0.0,
+      "grad_clip": {
+        "enabled": false,
+        "max_norm": 1.0
+      },
+      "early_stopping": {
+        "enabled": true,
+        "patience": 10,
+        "min_delta": 0.0001
+      }
+    },
+    "paths": {
+      "artifacts_dir": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts",
+      "results_dir": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\results",
+      "checkpoint_dir": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\checkpoints",
+      "best_model": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\checkpoints\\best_model.pt",
+      "last_model": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\checkpoints\\last_model.pt",
+      "training_history": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\training_history.csv",
+      "baseline_metrics": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\baseline_metrics.json",
+      "per_class_metrics": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\per_class_metrics.csv",
+      "confusion_matrix_csv": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\confusion_matrix.csv",
+      "confusion_matrix_png": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\confusion_matrix.png",
+      "training_curves_png": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\training_curves.png",
+      "weight_statistics_csv": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\weight_statistics.csv",
+      "activation_statistics_csv": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\activation_statistics.csv",
+      "layer_macs_csv": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\layer_macs.csv",
+      "reference_outputs_dir": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\reference_outputs",
+      "experiment_metadata": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\experiment_metadata.json",
+      "inference_benchmark": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\inference_benchmark.json",
+      "baseline_report": "C:\\Users\\prart\\cpp_projects\\Accelerator\\mixed_precision_fpga\\artifacts\\baseline_report.md"
+    },
+    "profiling": {
+      "calibration_samples": 1000,
+      "calibration_batch_size": 128,
+      "reference_samples": 256,
+      "reference_batch_size": 64,
+      "histogram_bins": 64
+    },
+    "benchmark": {
+      "warmup_iterations": 20,
+      "benchmark_iterations": 100,
+      "batch_size": 64,
+      "device": "auto"
+    }
+  }
+}

@@ -14,10 +14,9 @@ block of one MVAU (= one original layer):
   output side : nodes after the MVAU up to the next block's input side
                 (max-pool SWG + Pool, GlobalAccPool, Thresholding, Elementwise ops)
 
-Auxiliary nodes get their folding from the MVAU so stream widths match
-(no data-width converters needed):
-  input side  : SIMD_aux = min(SIMD_mvau, C)   (SIMD_mvau > C only with RTL parallel_window)
-  output side : PE_aux   = gcd(PE_mvau, C)
+Auxiliary nodes are folded as FINN's SetFolding does: the window generator
+feeding the MVAU takes the MVAU's SIMD; all others get the smallest PE/SIMD
+whose cycles stay within the block's MVAU cycles (see block_attrs).
 
 Because each node's FINN estimate depends only on its own attributes, a design's
 estimate is separable:
@@ -165,25 +164,77 @@ def legal_configs(block: dict, allow_parallel_window: bool = False) -> list:
     return [(p, s) for p in pes for s in simds]
 
 
+def _minimal_fold(inst, attr: str, c: int, target: int) -> int:
+    """Smallest divisor of c for `attr` whose node cycles <= target (largest if none)."""
+    for d in divisors(c):
+        inst.set_nodeattr(attr, int(d))
+        if node_cycles(inst) <= target:
+            return int(d)
+    inst.set_nodeattr(attr, int(c))
+    return int(c)
+
+
 def block_attrs(model, block: dict, pe: int, simd: int) -> dict:
-    """Node attribute settings for one block configuration (FINN folding-config format)."""
+    """Node attribute settings for one block configuration (FINN folding-config format).
+
+    Auxiliary nodes are folded the way FINN's SetFolding does it: the window generator
+    feeding the MVAU takes the MVAU's SIMD (min with its channels); every other node
+    (FMPadding, max-pool window + Pool, GlobalAccPool, Thresholding, Elementwise) gets
+    the SMALLEST legal PE/SIMD whose cycles do not exceed this block's MVAU cycles.
+    FINN then inserts width converters where widths differ, as it does for SetFolding.
+    (v1 tied all auxiliary nodes to the MVAU width; FINN's FIFO-sizing simulation did
+    not complete for such designs.) The result depends only on this block, so the
+    separability used by the optimiser still holds."""
     by_name = {n.name: n for n in model.graph.node}
+    mi = inst_of(by_name[block["mvau"]])
+    mi.set_nodeattr("PE", int(pe))
+    mi.set_nodeattr("SIMD", int(simd))
+    target = node_cycles(mi)
     out = {block["mvau"]: {"PE": int(pe), "SIMD": int(simd)}}
     for name in block["in"]:
         inst = inst_of(by_name[name])
         if not has_attr(inst, "SIMD"):
             continue
         c = channels(inst)
-        a = {"SIMD": int(min(simd, c))}
-        if has_attr(inst, "parallel_window"):
-            a["parallel_window"] = int(simd > c)
+        if name == block["swg"]:
+            a = {"SIMD": int(min(simd, c))}
+            if has_attr(inst, "parallel_window"):
+                a["parallel_window"] = int(simd > c)
+            for k, v in a.items():
+                inst.set_nodeattr(k, v)
+        else:
+            a = {"SIMD": _minimal_fold(inst, "SIMD", c, target)}
         out[name] = a
-    for name in block["out"]:
+    outs = block["out"]
+    i = 0
+    while i < len(outs):
+        name = outs[i]
         inst = inst_of(by_name[name])
-        c = channels(inst)
         key = "PE" if has_attr(inst, "PE") else ("SIMD" if has_attr(inst, "SIMD") else None)
+        nxt = outs[i + 1] if i + 1 < len(outs) else None
+        if (by_name[name].op_type.startswith("ConvolutionInputGenerator") and nxt
+                and by_name[nxt].op_type.startswith("Pool")):
+            # max-pool pair: window generator SIMD == Pool PE, smallest value meeting the target
+            pinst = inst_of(by_name[nxt])
+            c = channels(inst)
+            chosen = c
+            for d in divisors(c):
+                inst.set_nodeattr("SIMD", int(d))
+                pinst.set_nodeattr("PE", int(d))
+                if max(node_cycles(inst), node_cycles(pinst)) <= target:
+                    chosen = d
+                    break
+            inst.set_nodeattr("SIMD", int(chosen))
+            pinst.set_nodeattr("PE", int(chosen))
+            out[name] = {"SIMD": int(chosen)}
+            if has_attr(inst, "parallel_window"):
+                out[name]["parallel_window"] = 0
+            out[nxt] = {"PE": int(chosen)}
+            i += 2
+            continue
         if key:
-            out[name] = {key: int(math.gcd(int(pe), c))}
+            out[name] = {key: _minimal_fold(inst, key, channels(inst), target)}
+        i += 1
     return out
 
 

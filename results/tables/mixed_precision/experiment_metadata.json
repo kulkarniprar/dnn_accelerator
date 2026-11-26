@@ -1,0 +1,74 @@
+{
+  "experiment_timestamp_utc": "2026-10-30T14:27:42.866489+00:00",
+  "git_commit": null,
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "brevitas": "0.13.4",
+  "numpy": "2.4.4",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "device": "cpu",
+  "random_seed": 42,
+  "checkpoint_path": "artifacts/checkpoints/best_model.pt",
+  "checkpoint_sha256": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "checkpoint_sha256_after": "f81888eb3e08a657f57fc5c1c4e3a0f72d96f796163eeb330ddd3725b921783c",
+  "checkpoint_unchanged": true,
+  "split_identifier": "515f812f8e259e071f1f94a3ee7e86f59420d9c94c567b0f6aa1e9a1d7a7e204",
+  "split_seed": 42,
+  "train_size": 45000,
+  "split_manifest_sha256_after": "515f812f8e259e071f1f94a3ee7e86f59420d9c94c567b0f6aa1e9a1d7a7e204",
+  "split_manifest_unchanged": true,
+  "validation_size": 5000,
+  "test_split_loaded": false,
+  "calibration_subset_sha256": "9a2b1eda8ff89fa5d44e2ea6f9c76c6cebdc7f6a5daf7bcc0ea4398734ad0d67",
+  "calibration_samples": 1000,
+  "calibration_batch_size": 128,
+  "validation_batch_size": 128,
+  "preprocessing": {
+    "calibration": "ToTensor + Normalize; augmentation disabled",
+    "validation": "ToTensor + Normalize; augmentation disabled",
+    "normalization": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.247,
+        0.2435,
+        0.2616
+      ]
+    }
+  },
+  "configuration_hashes": {
+    "int8_reference": "4c39f95b5b5eb3a9129214926319be409de422d44f147252e6c5a1256db63496",
+    "int4_conv3": "7efa91b266460ee32096d9d43a43a3574ec3429ad2b615fc0851351c4f9c9732",
+    "int4_conv4": "9982b51ba2725be5a2b4e1b8c73851a7fe69e6630c354b4fa5ffb5e1620c7a57",
+    "int4_conv3_conv4": "e04e73cfe3772a66598d69ef88361d5ea9535a2552833ca4ec299d592b3eaa7d"
+  },
+  "quantizer_settings": {
+    "library": "brevitas",
+    "weight_quantizer": "Int8WeightPerChannelFloat-derived, signed, zero_point_zero, per_output_channel",
+    "activation_quantizer": "Int8ActPerTensorFloat-derived, signed, zero_point_zero, per_tensor_runtime_percentile",
+    "rounding": "Brevitas injector rounding implementation (round-to-nearest)",
+    "clipping": "symmetric integer bounds [-2^(b-1), 2^(b-1)-1]"
+  },
+  "evaluation_status": {
+    "int8_reference": "complete",
+    "int4_conv3": "complete",
+    "int4_conv4": "complete",
+    "int4_conv3_conv4": "complete"
+  },
+  "protected_artifact_tree_hashes_before": {
+    "stage2a": "453f102662de4e8f915832684159b9126d05b8225ee1a5050ba77c658ffed185",
+    "stage2b": "7b4c9589bf36e388ca2ccad5a7d116c610387b3c7c4e5d19c3503cacf6efe36c"
+  },
+  "protected_artifact_tree_hashes_after": {
+    "stage2a": "453f102662de4e8f915832684159b9126d05b8225ee1a5050ba77c658ffed185",
+    "stage2b": "7b4c9589bf36e388ca2ccad5a7d116c610387b3c7c4e5d19c3503cacf6efe36c"
+  },
+  "protected_artifacts_unchanged": true,
+  "experiment_spec_file_sha256": "4c99fe827a80178848f046c361155d1545dcf7a13c620770e120abca445f21a1"
+}
