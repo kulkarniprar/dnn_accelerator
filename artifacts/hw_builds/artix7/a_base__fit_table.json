@@ -1,0 +1,19 @@
+[
+  {
+    "candidate": "fps:650",
+    "estimate": {
+      "LUT": 20634.0,
+      "BRAM_18K": 117.0,
+      "DSP": 0.0,
+      "URAM": 0.0,
+      "fps": 678.1684027777778
+    },
+    "limits": {
+      "LUT_limit": 24580.0,
+      "BRAM18_limit": 133.0,
+      "LUT_pct": 63.29447852760736,
+      "BRAM_pct": 78.0
+    },
+    "fits": true
+  }
+]

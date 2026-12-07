@@ -9,9 +9,9 @@ should agree exactly; any difference means an evaluator assumption is wrong.
 
 Usage:
   python hw/dse/stage7_validate.py \
-      --stage7 $PROJ/artifacts/dse/stage7/simplecnn_int8_ZCU104 \
+      --stage7 $PROJ/artifacts/dse/stage7/simplecnn_int8_Artix7-50T \
       --model  $PROJ/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_ready.onnx \
-      --board ZCU104 [--only min_lut_ge_1000fps max_fps_within_budget]
+      --board Artix7-50T [--only min_lut_ge_1000fps max_fps_within_budget]
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage7", required=True, type=Path)
     ap.add_argument("--model", required=True, type=Path)
-    ap.add_argument("--board", default="ZCU104")
+    ap.add_argument("--board", default="Artix7-50T")
     ap.add_argument("--clk-ns", type=float, default=10.0)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--tol", type=float, default=0.5)

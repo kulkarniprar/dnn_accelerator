@@ -1,0 +1,50 @@
+[
+  {
+    "name": "a_base",
+    "model": "simplecnn_int8",
+    "clk_mhz": 100.0,
+    "est_fps": 678.1684027777778,
+    "est_LUT": 20634.0,
+    "est_BRAM_18K": 117.0,
+    "bitfile": "a_base/vivado/a_base.bit",
+    "LUT": 23359,
+    "FF": 23306,
+    "BRAM_tiles": 75,
+    "DSP": 5,
+    "finn_LUT": 21653,
+    "wns_ns": 0.419,
+    "power_w": 0.454
+  },
+  {
+    "name": "a_ours",
+    "model": "p88488",
+    "clk_mhz": 100.0,
+    "est_fps": 1356.3368055555557,
+    "est_LUT": 19733.0,
+    "est_BRAM_18K": 110.0,
+    "bitfile": "a_ours/vivado/a_ours.bit",
+    "LUT": 20809,
+    "FF": 24435,
+    "BRAM_tiles": 61.5,
+    "DSP": 5,
+    "finn_LUT": 19101,
+    "wns_ns": 0.441,
+    "power_w": 0.419
+  },
+  {
+    "name": "a_ours_680",
+    "model": "p88488",
+    "clk_mhz": 100.0,
+    "est_fps": 678.1684027777778,
+    "est_LUT": 15858.0,
+    "est_BRAM_18K": 85.0,
+    "bitfile": "a_ours_680/vivado/a_ours_680.bit",
+    "LUT": 15212,
+    "FF": 19707,
+    "BRAM_tiles": 61,
+    "DSP": 5,
+    "finn_LUT": 13502,
+    "wns_ns": 0.378,
+    "power_w": 0.385
+  }
+]

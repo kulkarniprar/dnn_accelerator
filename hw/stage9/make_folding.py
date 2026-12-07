@@ -4,7 +4,7 @@ Write a FINN folding config for a given per-layer folding, using a Stage 6/8 tab
 (which holds the node attributes for every legal (PE, SIMD) of every block, with the
 auxiliary nodes folded FINN-style).
 
-  python hw/stage9/make_folding.py --space artifacts/stage8/config_space/p88488_Pynq-Z2.json \
+  python hw/stage9/make_folding.py --space artifacts/stage8/config_space/p88488_Artix7-50T.json \
       --fold 8x3,8x16,8x16,1x32,1x1 --out /tmp/fold.json
 """
 from __future__ import annotations

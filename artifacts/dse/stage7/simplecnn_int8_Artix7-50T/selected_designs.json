@@ -1,0 +1,227 @@
+[
+  {
+    "fps": 113.02806712962963,
+    "cycles": 884736,
+    "latency_ms": 28.03357,
+    "LUT": 9708.0,
+    "BRAM_18K": 60.0,
+    "URAM": 0.0,
+    "DSP": 0.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 4,
+        "SIMD": 2
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 2
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.29779141104294476,
+      "BRAM_18K": 0.4,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "label": "min_lut_ge_100fps",
+    "front_id": 10,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/min_lut_ge_100fps.json"
+  },
+  {
+    "fps": 339.0842013888889,
+    "cycles": 294912,
+    "latency_ms": 13.24247,
+    "LUT": 12056.0,
+    "BRAM_18K": 68.0,
+    "URAM": 0.0,
+    "DSP": 0.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 4,
+        "SIMD": 4
+      },
+      {
+        "block": "conv3",
+        "PE": 2,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 4
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.3698159509202454,
+      "BRAM_18K": 0.4533333333333333,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "label": "min_lut_ge_250fps",
+    "front_id": 3,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/min_lut_ge_250fps.json"
+  },
+  {
+    "fps": 678.1684027777778,
+    "cycles": 147456,
+    "latency_ms": 7.50807,
+    "LUT": 16631.0,
+    "BRAM_18K": 73.0,
+    "URAM": 0.0,
+    "DSP": 0.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 2,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 4
+      },
+      {
+        "block": "conv3",
+        "PE": 4,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.5101533742331288,
+      "BRAM_18K": 0.4866666666666667,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "label": "min_lut_ge_500fps",
+    "front_id": 0,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/min_lut_ge_500fps.json"
+  },
+  {
+    "fps": 678.1684027777778,
+    "cycles": 147456,
+    "latency_ms": 7.50807,
+    "LUT": 16631.0,
+    "BRAM_18K": 73.0,
+    "URAM": 0.0,
+    "DSP": 0.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 2,
+        "SIMD": 3
+      },
+      {
+        "block": "conv2",
+        "PE": 8,
+        "SIMD": 4
+      },
+      {
+        "block": "conv3",
+        "PE": 4,
+        "SIMD": 8
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 8
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.5101533742331288,
+      "BRAM_18K": 0.4866666666666667,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "label": "max_fps_within_budget",
+    "front_id": 0,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/max_fps_within_budget.json"
+  },
+  {
+    "fps": 21.192762586805557,
+    "cycles": 4718592,
+    "latency_ms": 116.56213,
+    "LUT": 7943.0,
+    "BRAM_18K": 57.0,
+    "URAM": 0.0,
+    "DSP": 0.0,
+    "folding": [
+      {
+        "block": "conv1",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv2",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv3",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "conv4",
+        "PE": 1,
+        "SIMD": 1
+      },
+      {
+        "block": "fc",
+        "PE": 1,
+        "SIMD": 1
+      }
+    ],
+    "util": {
+      "LUT": 0.24365030674846624,
+      "BRAM_18K": 0.38,
+      "URAM": 0.0,
+      "DSP": 0.0
+    },
+    "label": "min_resources",
+    "front_id": 14,
+    "folding_config": "/home/manohara/Projects/dnn_accelerator/artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/min_resources.json"
+  }
+]

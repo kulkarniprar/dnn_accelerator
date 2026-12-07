@@ -35,13 +35,13 @@ from pathlib import Path
 RES_KEYS = ("LUT", "BRAM_18K", "URAM", "DSP")
 LAYER_NAMES = ["conv1", "conv2", "conv3", "conv4", "fc"]
 
-# datasheet capacities (BRAM in 18K units)
+# Target device: EDGE Artix-7 board, XC7A50T-1FTG256C. Datasheet capacities, BRAM in 18K units;
+# 7-series parts have no UltraRAM. The bitstream flow for this board is hw/artix7/.
 BOARDS = {
-    "ZCU104": {"fpgapart": "xczu7ev-ffvc1156-2-e",
-               "capacity": {"LUT": 230400, "BRAM_18K": 624, "URAM": 96, "DSP": 1728}},
-    "Pynq-Z2": {"fpgapart": "xc7z020clg400-1",
-                "capacity": {"LUT": 53200, "BRAM_18K": 280, "URAM": 0, "DSP": 220}},
+    "Artix7-50T": {"fpgapart": "xc7a50tftg256-1",
+                   "capacity": {"LUT": 32600, "BRAM_18K": 150, "URAM": 0, "DSP": 120}},
 }
+DEFAULT_BOARD = "Artix7-50T"
 
 
 def divisors(n: int) -> list:

@@ -1,0 +1,11 @@
+[ok] p44448_finn_exact.onnx
+[ok] p44448_finn_ready.onnx
+[ok] p44448_patch_report.json  (input INT8, scale 0.016744)
+     T1_reorder_quant_before_maxpool /quant_pool1/act_quant/export_handler/Quant   
+     T1_reorder_quant_before_maxpool /quant_pool2/act_quant/export_handler/Quant   
+     T2_signed_to_unsigned_nonneg_input /quant_pool1/act_quant/export_handler/Quant {'signed': 1, 'bitwidth': 4, 'bitwidth_initializer': '/conv1/weight_quant/export_handler/Constant_2_output_0'} -> {'signed': 0, 'bitwidth': 3, 'bitwidth_initializer': '/quant_pool1/act_quant/export_handler/Quant/bitwidth_unsigned'}
+     T2_signed_to_unsigned_nonneg_input /quant_pool2/act_quant/export_handler/Quant {'signed': 1, 'bitwidth': 4, 'bitwidth_initializer': '/conv1/weight_quant/export_handler/Constant_2_output_0'} -> {'signed': 0, 'bitwidth': 3, 'bitwidth_initializer': '/quant_pool2/act_quant/export_handler/Quant/bitwidth_unsigned'}
+     T2_signed_to_unsigned_nonneg_input /quant_conv3/act_quant/export_handler/Quant {'signed': 1, 'bitwidth': 4, 'bitwidth_initializer': '/conv1/weight_quant/export_handler/Constant_2_output_0'} -> {'signed': 0, 'bitwidth': 3, 'bitwidth_initializer': '/quant_conv3/act_quant/export_handler/Quant/bitwidth_unsigned'}
+     T2_signed_to_unsigned_nonneg_input /quant_conv4/act_quant/export_handler/Quant {'signed': 1, 'bitwidth': 4, 'bitwidth_initializer': '/conv1/weight_quant/export_handler/Constant_2_output_0'} -> {'signed': 0, 'bitwidth': 3, 'bitwidth_initializer': '/quant_conv4/act_quant/export_handler/Quant/bitwidth_unsigned'}
+     T2_signed_to_unsigned_nonneg_input /quant_gap/act_quant/export_handler/Quant {'signed': 1, 'bitwidth': 8, 'bitwidth_initializer': '/quant_gap/act_quant/export_handler/Constant_1_output_0'} -> {'signed': 0, 'bitwidth': 7, 'bitwidth_initializer': '/quant_gap/act_quant/export_handler/Quant/bitwidth_unsigned'}
+     T3_integer_input input   

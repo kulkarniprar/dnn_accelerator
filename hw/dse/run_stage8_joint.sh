@@ -2,14 +2,13 @@
 # Stage 8C/8D: joint optimisation for each board, then verification of the selected designs.
 # 8C needs only numpy/matplotlib; 8D (VERIFY=1) needs the FINN container.
 #
-#   bash hw/dse/run_stage8_joint.sh                         # joint optimisation, PYNQ-Z2
-#   BOARDS="ZCU104 Pynq-Z2" bash hw/dse/run_stage8_joint.sh  # also ZCU104
+#   bash hw/dse/run_stage8_joint.sh                         # joint optimisation, XC7A50T
 #   VERIFY=1 LIMIT=1000 bash hw/dse/run_stage8_joint.sh     # + FINN builds and 1000-image accuracy check
 set -uo pipefail
 DSE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ="${PROJ:-$(cd "$DSE/../.." && pwd)}"
 S8=$PROJ/artifacts/stage8
-BOARDS=${BOARDS:-Pynq-Z2}
+BOARDS=${BOARDS:-Artix7-50T}
 VERIFY=${VERIFY:-0}
 mkdir -p "$S8/logs"
 LOG=$S8/logs/run_stage8_joint_$(date +%Y%m%dT%H%M%S).log

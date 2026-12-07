@@ -14,14 +14,15 @@ Methods
             makes the problem non-separable); scored against the exact front
 
 Objectives (all minimised): cycles (= 1/throughput), LUT, BRAM_18K, DSP (+URAM if used).
-Constraint: resources <= cap x board capacity (default caps LUT 0.70, BRAM 0.80, DSP 0.80,
-URAM 0.80; headroom for FIFOs, width converters and the Zynq shell, which the
-estimates do not include).
+Constraint: resources <= cap x board capacity (default caps LUT 0.70, BRAM 0.80, DSP 0.80;
+the XC7A50T has no URAM). The headroom covers what the estimates leave out: inter-layer
+FIFOs (23-38 BRAM18 in the Artix builds), width converters and the ~1.7k-LUT host
+interface in hw/artix7/rtl.
 
 Usage:
   python hw/dse/stage7_optimize.py \
-      --space $PROJ/artifacts/dse/config_space/simplecnn_int8_ZCU104.json \
-      --out   $PROJ/artifacts/dse/stage7/simplecnn_int8_ZCU104
+      --space $PROJ/artifacts/dse/config_space/simplecnn_int8_Artix7-50T.json \
+      --out   $PROJ/artifacts/dse/stage7/simplecnn_int8_Artix7-50T
 """
 from __future__ import annotations
 
@@ -149,7 +150,7 @@ def main(argv=None) -> int:
     ap.add_argument("--space", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--cap", nargs="*", default=[], help="e.g. LUT=0.7 BRAM_18K=0.8")
-    ap.add_argument("--targets", type=float, nargs="*", default=[100, 500, 1000, 2000, 5000, 10000],
+    ap.add_argument("--targets", type=float, nargs="*", default=[100, 250, 500, 680, 1000, 1350, 2000],
                     help="FPS targets for selected designs")
     ap.add_argument("--nsga-seeds", type=int, default=3)
     ap.add_argument("--pop", type=int, default=100)
@@ -171,7 +172,7 @@ def main(argv=None) -> int:
     budget = {k: cap[k] * capacity[k] for k in used if capacity.get(k)}
     for k in used:
         if not capacity.get(k):
-            budget[k] = 0.0            # resource type absent on this device (e.g. URAM on Zynq-7000)
+            budget[k] = 0.0            # resource type absent on this device (URAM on 7-series)
 
     # ---------------- exact front
     t0 = time.time()
@@ -323,7 +324,7 @@ def main(argv=None) -> int:
         L.append(f"| {r['seed']} | {r['front_size']} | {r['exact_points_found']} | "
                  f"{r['igd']:.4f} | {r['hv2d_cycles_LUT_ratio']:.3f} | {r['seconds']} |")
     L += ["", "Plots: `fps_vs_lut.png`, `fps_vs_bram.png`. Folding configs for FINN: `folding/*.json`.",
-          "All numbers are FINN analytical estimates (no FIFOs, width converters or shell); "
+          "All numbers are FINN analytical estimates (no FIFOs, width converters or host interface); "
           "validate selected designs with `stage7_validate.sh` and later with Vivado."]
     (a.out / "stage7_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

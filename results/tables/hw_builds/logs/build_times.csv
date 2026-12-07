@@ -1,7 +1,0 @@
-p_base,Pynq-Z2,1,23
-p_ours,Pynq-Z2,1,4
-z_base,ZCU104,1,56
-z_ours,ZCU104,1,9
-z_ours,ZCU104,0,46,fixed-fifo
-p_ours,Pynq-Z2,1,18,fixed-fifo
-z_base,ZCU104,1,65,

@@ -47,7 +47,7 @@ mounted into the FINN container **at its own path**:
 │       └── stage4b/
 │           ├── attempt1_phase_e/        the failed first attempt (evidence)
 │           ├── patched/                 4B.1-4B.2 outputs
-│           ├── build/<model>_baseline/  4B.3-4B.4 outputs
+│           ├── build/<model>_Artix7-50T_baseline/  4B.3-4B.4 outputs
 │           └── logs/
 └── data/cifar10/cifar-10-batches-py/    already there from Stage 1
 ```
@@ -59,7 +59,7 @@ bash ~/Projects/dnn_accelerator/hw/finn_shell.sh        # host: opens the FINN c
 cd ~/Projects/dnn_accelerator
 LIMIT=500 bash hw/stage4b/run_stage4b.sh                # quick pass, about 2 min
 bash hw/stage4b/run_stage4b.sh                          # full 5000-image validation
-TARGET_FPS=5000 bash hw/stage4b/run_stage4b.sh          # optional: SetFolding build too
+TARGET_FPS=1000 bash hw/stage4b/run_stage4b.sh          # optional: SetFolding build too
 ```
 For each model it runs the four sub-stages in order. You can also run them individually:
 
@@ -67,10 +67,11 @@ For each model it runs the four sub-stages in order. You can also run them indiv
 |---|---|---|
 | 4B.1 patch | `patch_for_finn.py` | `patched/<m>_finn_exact.onnx`, `<m>_finn_ready.onnx`, `<m>_patch_report.json` |
 | 4B.2 validate | `validate_patch.py` | `patched/<m>_validation.json`, golden `.npy` files |
-| 4B.3 FINN build | `build_dataflow.py` | `build/<m>_baseline/` (intermediate models, `report/`, `stage4b_step_log.json`, `hw_coverage.json`) |
-| 4B.4 analysis | `analyze_build.py` | `build/<m>_baseline/stage4b_analysis/` (summary, HW nodes, layer mapping, folding space, numerical trace) |
+| 4B.3 FINN build | `build_dataflow.py` | `build/<m>_Artix7-50T_baseline/` (intermediate models, `report/`, `stage4b_step_log.json`, `hw_coverage.json`) |
+| 4B.4 analysis | `analyze_build.py` | `build/<m>_Artix7-50T_baseline/stage4b_analysis/` (summary, HW nodes, layer mapping, folding space, numerical trace) |
 
 No step needs Vivado or Vitis. This is an *estimate-only* FINN build, which stops after `step_generate_estimate_reports`.
+The target part is the XC7A50T of the EDGE Artix-7 board (`BOARD=Artix7-50T`, the default). The bitstream flow for the board starts from these builds' `step_specialize_layers` model (`hw/stage9/build_artix.sh`).
 Git keeps every JSON/CSV/MD report. Regenerable `.onnx` and `.npy` files under `stage4b/` are ignored.
 
 ## 4. Acceptance criteria for Stage 4B
@@ -88,16 +89,16 @@ Expected HW graph, roughly: FMPadding + ConvInpGen + MVAU(+thresholds) for conv1
 
 ## 5. If something fails
 
-The step log records the operator histogram before and after each step, plus the full traceback. Send me the files listed at the end of the run. Quick guide:
+The step log records the operator histogram before and after each step, plus the full traceback. Quick guide:
 
 | Fails at | Likely cause | Next move |
 |---|---|---|
-| `patch_for_finn.py` assertion | Graph differs from the Stage 4A inspection | Send `*_patch_report.json` |
+| `patch_for_finn.py` assertion | Graph differs from the Stage 4A inspection | Compare `*_patch_report.json` with the Stage 4A report |
 | G2 fails | Input quantization causes rounding flips in later coarse quantizers (mainly the 3-bit `quant_conv4` in the mixed model) | Check `mcnemar` in the validation JSON. More input bits (`INPUT_BITS=9`) barely helps: tested, 8→10 bits cut the error by only about 13% |
-| `step_qonnx_to_finn` | Quant handler compatibility | Send the traceback |
-| `step_streamline` leaves `Mul`/`Add`/`Relu` mid-graph | Absorption order | Send the `hist_after` of streamline |
-| `step_cnn_gap_to_hw` | Name or behaviour of `InferGlobalAccPoolLayer` in this FINN commit | Send the traceback. Fallback: `grep -n "class Infer" src/finn/transformation/fpgadataflow/convert_to_hw_layers.py` |
-| `step_check_hw_coverage` | A node FINN cannot map. The JSON names it | Send `hw_coverage.json` |
+| `step_qonnx_to_finn` | Quant handler compatibility | Read the traceback in `stage4b_step_log.json` |
+| `step_streamline` leaves `Mul`/`Add`/`Relu` mid-graph | Absorption order | Check the `hist_after` of streamline in the step log |
+| `step_cnn_gap_to_hw` | Name or behaviour of `InferGlobalAccPoolLayer` in this FINN commit | Read the traceback. Check the name with: `grep -n "class Infer" src/finn/transformation/fpgadataflow/convert_to_hw_layers.py` |
+| `step_check_hw_coverage` | A node FINN cannot map | `hw_coverage.json` names it |
 | `step_minimize_bit_width`: `assert (orig_thres_matrix >= 0).all()` | A signed quantizer on an unsigned input (was `quant_gap`) | Fixed in T2 (non-negative input rule) |
 | `numerical_trace` after `step_specialize_layers` | HLS/RTL variants only run in cppsim/rtlsim | The analysis maps them back to generic FINN ops and runs those in Python (`executed_as`). Bit-true HLS/RTL simulation comes with Vivado |
 

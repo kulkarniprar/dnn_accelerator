@@ -1,0 +1,179 @@
+
+################ Stage 8C: joint optimisation on ZCU104 ################
+# Stage 8: joint precision + parallelism (ZCU104)
+
+32 precision assignments × folding = 1.85e+09 designs; budget LUT <= 161280, BRAM_18K <= 499, DSP <= 1382. Exact joint front: 396 designs in 0.3s.
+Uniform INT8 accuracy (Brevitas, Stage 8A): 76.96%.
+
+## Best accuracy at each throughput tier
+
+| min FPS | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 21 | 76.96% (p88888, 7522 LUT) | 76.96% (p88888, 7522 LUT) | 76.16% (p88848, 6451 LUT) |
+| 100 | 76.96% (p88888, 9294 LUT) | 76.96% (p88888, 9294 LUT) | 76.16% (p88848, 8168 LUT) |
+| 500 | 76.96% (p88888, 16226 LUT) | 76.96% (p88888, 16226 LUT) | 76.16% (p88848, 14770 LUT) |
+| 1000 | 76.96% (p88888, 25391 LUT) | 76.96% (p88888, 25391 LUT) | 76.16% (p88848, 23495 LUT) |
+| 2000 | 76.96% (p88888, 43627 LUT) | 76.96% (p88888, 43627 LUT) | 76.16% (p88848, 40851 LUT) |
+| 2700 | 76.96% (p88888, 43627 LUT) | 76.96% (p88888, 43627 LUT) | 76.16% (p88848, 40851 LUT) |
+| 5000 | 76.96% (p88888, 80109 LUT) | 76.96% (p88888, 80109 LUT) | 76.16% (p88848, 75573 LUT) |
+| 10000 | 76.96% (p88888, 152751 LUT) | 76.96% (p88888, 152751 LUT) | 76.16% (p88848, 144695 LUT) |
+
+## Maximum throughput at each accuracy floor
+
+| max drop vs INT8 | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 0 pp | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88888, 152751 LUT) | not feasible |
+| 0.5 pp | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88888, 152751 LUT) | not feasible |
+| 1 pp | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88848, 144695 LUT) |
+| 2 pp | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88848, 144695 LUT) |
+| 5 pp | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88888, 152751 LUT) | 10768 FPS (p88848, 144695 LUT) |
+
+## NSGA-II vs exact joint front
+
+| seed | evaluations | front size | exact points found | IGD | HV ratio (error–cycles) | time (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 24,120 | 120 | 15 | 0.1347 | 0.998 | 2.1 |
+| 1 | 24,120 | 120 | 11 | 0.1095 | 0.998 | 2.1 |
+| 2 | 24,120 | 120 | 6 | 0.1050 | 1.000 | 2.5 |
+
+NSGA-II evaluates 24,120 designs per run, i.e. 1.30e-05 of the joint space.
+
+Accuracies are Brevitas PTQ on the 5000-image validation split (batch 128); verify selected designs on the FINN-ready QONNX model (`stage8_verify.sh`). Hardware numbers are FINN estimates.
+Plots: `accuracy_vs_fps.png`, `lut_vs_fps_by_accuracy_floor.png`, `nsga2_vs_exact.png`. Folding configs: `folding/*.json`.
+
+--- Stage 8D: verification on ZCU104
+--- best_acc_ge_21fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_100fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_500fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_1000fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_2000fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_2700fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_5000fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_10000fps (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_0pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_0p5pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_1pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_2pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_5pp (p88888): FINN build
+    estimate MATCH
+--- p88888: accuracy of the FINN-ready model (1000 images, batch 1)
+    original QONNX 77.20%  FINN-ready 77.10%
+| design | assignment | Brevitas acc | FINN-ready acc | predicted FPS | FINN cycles = predicted | LUT | BRAM |
+|---|---|---:|---:|---:|---|---:|---:|
+| best_acc_ge_21fps | p88888 | 76.96% | 77.10% | 21 | yes | 7522 | 57 |
+| best_acc_ge_100fps | p88888 | 76.96% | 77.10% | 113 | yes | 9294 | 60 |
+| best_acc_ge_500fps | p88888 | 76.96% | 77.10% | 678 | yes | 16226 | 73 |
+| best_acc_ge_1000fps | p88888 | 76.96% | 77.10% | 1356 | yes | 25391 | 87 |
+| best_acc_ge_2000fps | p88888 | 76.96% | 77.10% | 2713 | yes | 43627 | 103 |
+| best_acc_ge_2700fps | p88888 | 76.96% | 77.10% | 2713 | yes | 43627 | 103 |
+| best_acc_ge_5000fps | p88888 | 76.96% | 77.10% | 5425 | yes | 80109 | 143 |
+| best_acc_ge_10000fps | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+| max_fps_drop_le_0pp | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+| max_fps_drop_le_0p5pp | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+| max_fps_drop_le_1pp | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+| max_fps_drop_le_2pp | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+| max_fps_drop_le_5pp | p88888 | 76.96% | 77.10% | 10768 | yes | 152751 | 282 |
+
+################ Stage 8C: joint optimisation on Pynq-Z2 ################
+# Stage 8: joint precision + parallelism (Pynq-Z2)
+
+32 precision assignments × folding = 1.85e+09 designs; budget LUT <= 37240, BRAM_18K <= 224. Exact joint front: 277 designs in 0.2s.
+Uniform INT8 accuracy (Brevitas, Stage 8A): 76.96%.
+
+## Best accuracy at each throughput tier
+
+| min FPS | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 21 | 76.96% (p88888, 7943 LUT) | 76.96% (p88888, 7943 LUT) | 76.16% (p88848, 6872 LUT) |
+| 100 | 76.96% (p88888, 9715 LUT) | 76.96% (p88888, 9715 LUT) | 76.16% (p88848, 8589 LUT) |
+| 500 | 76.96% (p88888, 16647 LUT) | 76.96% (p88888, 16647 LUT) | 76.16% (p88848, 15191 LUT) |
+| 1000 | 76.96% (p88888, 25812 LUT) | 76.96% (p88888, 25812 LUT) | 76.16% (p88848, 23916 LUT) |
+| 2000 | 76.04% (p88488, 35247 LUT) | not feasible | not feasible |
+| 2700 | 76.04% (p88488, 35247 LUT) | not feasible | not feasible |
+| 5000 | 67.90% (p44488, 33852 LUT) | not feasible | not feasible |
+| 10000 | not feasible | not feasible | not feasible |
+
+## Maximum throughput at each accuracy floor
+
+| max drop vs INT8 | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 0 pp | 1356 FPS (p88888, 25812 LUT) | 1356 FPS (p88888, 25812 LUT) | not feasible |
+| 0.5 pp | 1356 FPS (p88888, 25812 LUT) | 1356 FPS (p88888, 25812 LUT) | not feasible |
+| 1 pp | 2713 FPS (p88488, 35247 LUT) | 1356 FPS (p88888, 25812 LUT) | 1356 FPS (p88848, 23916 LUT) |
+| 2 pp | 2713 FPS (p88488, 35247 LUT) | 1356 FPS (p88888, 25812 LUT) | 1356 FPS (p88848, 23916 LUT) |
+| 5 pp | 2713 FPS (p88488, 35247 LUT) | 1356 FPS (p88888, 25812 LUT) | 1356 FPS (p88848, 23916 LUT) |
+
+## NSGA-II vs exact joint front
+
+| seed | evaluations | front size | exact points found | IGD | HV ratio (error–cycles) | time (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 24,120 | 120 | 16 | 0.0676 | 0.998 | 2.1 |
+| 1 | 24,120 | 120 | 13 | 0.0684 | 0.998 | 2.1 |
+| 2 | 24,120 | 120 | 41 | 0.0677 | 0.998 | 2.1 |
+
+NSGA-II evaluates 24,120 designs per run, i.e. 1.30e-05 of the joint space.
+
+Accuracies are Brevitas PTQ on the 5000-image validation split (batch 128); verify selected designs on the FINN-ready QONNX model (`stage8_verify.sh`). Hardware numbers are FINN estimates.
+Plots: `accuracy_vs_fps.png`, `lut_vs_fps_by_accuracy_floor.png`, `nsga2_vs_exact.png`. Folding configs: `folding/*.json`.
+
+--- Stage 8D: verification on Pynq-Z2
+--- best_acc_ge_21fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_100fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_500fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_1000fps (p88888): FINN build
+    estimate MATCH
+--- best_acc_ge_2000fps (p88488): FINN build
+    estimate MATCH
+--- best_acc_ge_2700fps (p88488): FINN build
+    estimate MATCH
+--- best_acc_ge_5000fps (p44488): FINN build
+    estimate MATCH
+--- max_fps_drop_le_0pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_0p5pp (p88888): FINN build
+    estimate MATCH
+--- max_fps_drop_le_1pp (p88488): FINN build
+    estimate MATCH
+--- max_fps_drop_le_2pp (p88488): FINN build
+    estimate MATCH
+--- max_fps_drop_le_5pp (p88488): FINN build
+    estimate MATCH
+--- p44488: accuracy of the FINN-ready model (1000 images, batch 1)
+    original QONNX 68.20%  FINN-ready 68.00%
+--- p88488: accuracy of the FINN-ready model (1000 images, batch 1)
+    original QONNX 75.10%  FINN-ready 75.00%
+--- p88888: accuracy of the FINN-ready model (1000 images, batch 1)
+    original QONNX 77.20%  FINN-ready 77.10%
+| design | assignment | Brevitas acc | FINN-ready acc | predicted FPS | FINN cycles = predicted | LUT | BRAM |
+|---|---|---:|---:|---:|---|---:|---:|
+| best_acc_ge_21fps | p88888 | 76.96% | 77.10% | 21 | yes | 7943 | 57 |
+| best_acc_ge_100fps | p88888 | 76.96% | 77.10% | 113 | yes | 9715 | 60 |
+| best_acc_ge_500fps | p88888 | 76.96% | 77.10% | 678 | yes | 16647 | 73 |
+| best_acc_ge_1000fps | p88888 | 76.96% | 77.10% | 1356 | yes | 25812 | 87 |
+| best_acc_ge_2000fps | p88488 | 76.04% | 75.00% | 2713 | yes | 35247 | 75 |
+| best_acc_ge_2700fps | p88488 | 76.04% | 75.00% | 2713 | yes | 35247 | 75 |
+| best_acc_ge_5000fps | p44488 | 67.90% | 68.00% | 5425 | yes | 33852 | 82 |
+| max_fps_drop_le_0pp | p88888 | 76.96% | 77.10% | 1356 | yes | 25812 | 87 |
+| max_fps_drop_le_0p5pp | p88888 | 76.96% | 77.10% | 1356 | yes | 25812 | 87 |
+| max_fps_drop_le_1pp | p88488 | 76.04% | 75.00% | 2713 | yes | 35247 | 75 |
+| max_fps_drop_le_2pp | p88488 | 76.04% | 75.00% | 2713 | yes | 35247 | 75 |
+| max_fps_drop_le_5pp | p88488 | 76.04% | 75.00% | 2713 | yes | 35247 | 75 |
+
+== done (exit 0). Log: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/logs/run_stage8_joint_20261123T063923.log
+Send back: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/accuracy.csv, /home/manohara/Projects/dnn_accelerator/artifacts/stage8/reproducibility.json, /home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_*/stage8_summary.md, /home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_*/*.png,
+           /home/manohara/Projects/dnn_accelerator/artifacts/stage8/joint_*/verification/verification.md (if VERIFY=1), and /home/manohara/Projects/dnn_accelerator/artifacts/stage8/logs/run_stage8_joint_20261123T063923.log

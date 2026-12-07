@@ -498,7 +498,7 @@ def stage_report(cfg: dict, training_result: dict, eval_result: dict, profile_re
 
 1. Brevitas PTQ / QAT for each precision candidate.
 2. Layer sensitivity analysis (using `reference_outputs/` for comparison).
-3. QONNX export and FINN hardware generation targeting ZCU104.
+3. QONNX export and FINN hardware generation targeting the EDGE Artix-7 (XC7A50T).
 4. Resource usage and performance evaluation on FPGA.
 """
 

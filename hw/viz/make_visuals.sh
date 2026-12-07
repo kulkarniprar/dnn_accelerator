@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# Thesis figures: (1) collect every plot made so far, (2) for each finished bitstream build,
-# export Vivado reports + block diagram and plot real-vs-estimated resources per layer,
-# and write the Tcl that colors each layer on the floorplan.
-# Run INSIDE the FINN container (Vivado is available there):
-#   bash hw/viz/make_visuals.sh                 # all builds with a bitstream
-#   BUILDS="z_ours" bash hw/viz/make_visuals.sh
+# Thesis figures: (1) collect every DSE plot into artifacts/figures/, (2) for each finished
+# EDGE Artix-7 bitstream (artifacts/hw_builds/artix7/<name>/vivado/<name>.bit), plot real
+# post-route resources per layer against FINN's estimates and write the Tcl that colours
+# each layer on the floorplan.
+# Run on the HOST (needs Vivado 2024.2 in PATH and python3 with matplotlib; no FINN):
+#   bash hw/viz/make_visuals.sh                 # all Artix builds with a bitstream
+#   BUILDS="a_ours" bash hw/viz/make_visuals.sh
 # Output: artifacts/figures/
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ="${PROJ:-$(cd "$HERE/../.." && pwd)}"
 A=$PROJ/artifacts
 FIG=$A/figures
-HB=$A/hw_builds
-FB=${FINN_BUILD_DIR:-${FINN_HOST_BUILD_DIR:-${PROJ%%/Projects/*}/finn_builds}}
+HB=$A/hw_builds/artix7
+BOARD=Artix7-50T
 mkdir -p "$FIG"
 
 echo "==> 1. Collecting plots into $FIG"
@@ -25,50 +26,34 @@ for f in "$A"/dse/stage7/*/*.png "$A"/stage8/joint_*/*.png; do
 done
 echo "    $n plots"
 
-echo; echo "==> 2. Bitstream builds"
-LIST=${BUILDS:-$(cd "$HB" && for d in */ */*/; do ls "$d"bitfile/*.bit >/dev/null 2>&1 && echo "${d%/}"; done)}
-[ -n "$LIST" ] || echo "    no finished bitstream builds yet"
+echo; echo "==> 2. Artix-7 bitstream builds"
+LIST=${BUILDS:-$(cd "$HB" 2>/dev/null && for d in */; do [ -f "$d/vivado/${d%/}.bit" ] && echo "${d%/}"; done)}
+[ -n "$LIST" ] || echo "    no finished bitstream builds yet (hw/stage9/build_artix.sh)"
 for NAME in $LIST; do
   BD=$HB/$NAME
   OUT=$FIG/$NAME
   mkdir -p "$OUT"
-  BOARD=$(python3 -c "import json;print(json.load(open('$BD/stage4b_step_log.json'))['board'])")
-  MODEL=$(python3 -c "import json;print(json.load(open('$BD/stage4b_step_log.json'))['model'])")
-  case "$BOARD" in ZCU104) PART=xczu7ev ;; Pynq-Z2) PART=xc7z020 ;; *) PART="" ;; esac
-  FINAL=$BD/intermediate_models/step_synthesize_bitfile.onnx
-  # the Vivado project whose implemented bitstream is byte-identical to this build's .bit
-  # (FINN copies it out of the project), restricted to the right FPGA part
-  BIT=$(ls "$BD"/bitfile/*.bit 2>/dev/null | head -1)
-  SUM=$(md5sum "$BIT" | cut -d' ' -f1)
-  XPR=""
-  for p in $(ls -td "$FB"/vivado_zynq_proj_* 2>/dev/null); do
-    x=$(ls "$p"/*.xpr 2>/dev/null | head -1); [ -f "$x" ] || continue
-    [ -z "$PART" ] || grep -q "$PART" "$x" || continue
-    for b in "$p"/*.runs/impl_1/*.bit; do
-      [ -f "$b" ] && [ "$(md5sum "$b" | cut -d' ' -f1)" = "$SUM" ] && { XPR=$x; break 2; }
-    done
-  done
-  [ -n "${XPR_OVERRIDE:-}" ] && XPR=$XPR_OVERRIDE
-  [ -f "$XPR" ] || { echo "  [$NAME] no implemented $BOARD Vivado project found under $FB (set XPR_OVERRIDE=<path.xpr>)"; continue; }
-  echo; echo "  [$NAME]"; echo "    project $XPR"
-  echo "$XPR" > "$OUT/vivado_project.txt"
-  vivado -mode batch -nojournal -nolog -source "$HERE/export_vivado.tcl" -tclargs "$XPR" "$OUT" > "$OUT/export.log" 2>&1 \
-    || { echo "    Vivado export FAILED (see $OUT/export.log)"; continue; }
-  grep -v '^project:' "$OUT/summary.txt" | sed 's/^/    /'
-  # model/board -> Stage 5 report for the node -> layer mapping
-  case "$MODEL" in
-    *simplecnn_mixed*) S5=$A/dse/stage5/simplecnn_mixed_conv4_int4_$BOARD/stage5_report.json ;;
-    *)                 S5=$A/dse/stage5/simplecnn_int8_$BOARD/stage5_report.json ;;
-  esac
+  RD=$BD/vivado/report_data
+  if [ ! -f "$RD/util_hier.rpt" ]; then
+    echo "  [$NAME] extracting Vivado report data"
+    vivado -mode batch -nojournal -nolog -source "$PROJ/hw/artix7/vivado/collect_report_data.tcl" \
+        -tclargs "$BD" > "$OUT/report_data.log" 2>&1 || { echo "    FAILED (see $OUT/report_data.log)"; continue; }
+  fi
+  MODEL=$(python3 -c "import json;print(json.load(open('$BD/artix_io.json')).get('model',''))")
+  FINAL=$BD/intermediate_models/step_create_stitched_ip.onnx
   MARG=(); [ -f "$FINAL" ] && MARG=(--model "$FINAL")
-  python3 "$HERE/plot_utilization.py" --util "$OUT/utilization_hier.rpt" --build "$BD" --stage5 "$S5" "${MARG[@]}" \
-      --out "$OUT" --title "$NAME ($BOARD)" | sed 's/^/    /'
-  python3 "$HERE/make_layer_colors.py" --stage5 "$S5" "${MARG[@]}" --out "$OUT/color_layers.tcl" | sed 's/^/    /'
+  S5=$A/dse/stage5/${MODEL}_$BOARD/stage5_report.json
+  SARG=(); [ -f "$S5" ] && SARG=(--stage5 "$S5")
+  echo; echo "  [$NAME] model $MODEL"
+  cp "$BD"/vivado/summary.json "$OUT/" 2>/dev/null
+  python3 "$HERE/plot_utilization.py" --util "$RD/util_hier.rpt" --build "$BD" "${SARG[@]}" "${MARG[@]}" \
+      --out "$OUT" --title "$NAME (XC7A50T)" | sed 's/^/    /'
+  python3 "$HERE/make_layer_colors.py" "${SARG[@]}" "${MARG[@]}" --out "$OUT/color_layers.tcl" | sed 's/^/    /'
 done
 
 echo
 echo "==> Done: $FIG"
 echo "    Floorplan (host, Vivado GUI):"
-echo "      vivado \$(cat $FIG/<build>/vivado_project.txt)"
+echo "      vivado artifacts/hw_builds/artix7/<build>/vivado/proj/*.xpr"
 echo "      Open Implemented Design, then in the Tcl console: source $FIG/<build>/color_layers.tcl"
 echo "      Window > Device, Zoom Fit, screenshot to $FIG/<build>/floorplan.png"

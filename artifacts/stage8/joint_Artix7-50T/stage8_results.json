@@ -1,0 +1,1457 @@
+{
+  "board": "Artix7-50T",
+  "tags": [
+    "p44444",
+    "p44448",
+    "p44484",
+    "p44488",
+    "p44844",
+    "p44848",
+    "p44884",
+    "p44888",
+    "p48444",
+    "p48448",
+    "p48484",
+    "p48488",
+    "p48844",
+    "p48848",
+    "p48884",
+    "p48888",
+    "p84444",
+    "p84448",
+    "p84484",
+    "p84488",
+    "p84844",
+    "p84848",
+    "p84884",
+    "p84888",
+    "p88444",
+    "p88448",
+    "p88484",
+    "p88488",
+    "p88844",
+    "p88848",
+    "p88884",
+    "p88888"
+  ],
+  "objectives": [
+    "error",
+    "cycles",
+    "LUT",
+    "BRAM_18K"
+  ],
+  "budget": {
+    "LUT": 22820.0,
+    "BRAM_18K": 120.0
+  },
+  "designs_covered": 1849688064,
+  "exact_seconds": 0.17,
+  "joint_front_size": 236,
+  "tiers": [
+    {
+      "fps_target": 21,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 21.192762586805557,
+        "cycles": 4718592,
+        "latency_ms": 116.56213,
+        "LUT": 7943.0,
+        "BRAM_18K": 57.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 21.192762586805557,
+        "cycles": 4718592,
+        "latency_ms": 116.56213,
+        "LUT": 7943.0,
+        "BRAM_18K": 57.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 21.192762586805557,
+        "cycles": 4718592,
+        "latency_ms": 116.56213,
+        "LUT": 6872.0,
+        "BRAM_18K": 53.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "fps_target": 100,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 113.02806712962963,
+        "cycles": 884736,
+        "latency_ms": 28.03357,
+        "LUT": 9708.0,
+        "BRAM_18K": 60.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 2
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 2
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 113.02806712962963,
+        "cycles": 884736,
+        "latency_ms": 28.03357,
+        "LUT": 9708.0,
+        "BRAM_18K": 60.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 2
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 2
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 113.02806712962963,
+        "cycles": 884736,
+        "latency_ms": 28.03357,
+        "LUT": 8582.0,
+        "BRAM_18K": 56.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 2
+          },
+          {
+            "block": "conv3",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 2
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "fps_target": 250,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 339.0842013888889,
+        "cycles": 294912,
+        "latency_ms": 13.24247,
+        "LUT": 12056.0,
+        "BRAM_18K": 68.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 2,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 4
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 339.0842013888889,
+        "cycles": 294912,
+        "latency_ms": 13.24247,
+        "LUT": 12056.0,
+        "BRAM_18K": 68.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 2,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 4
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 339.0842013888889,
+        "cycles": 294912,
+        "latency_ms": 13.24247,
+        "LUT": 10820.0,
+        "BRAM_18K": 64.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 1,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 4,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 2,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 4
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "fps_target": 500,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 15175.0,
+        "BRAM_18K": 69.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "fps_target": 680,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 762.939453125,
+        "cycles": 131072,
+        "latency_ms": 5.75689,
+        "LUT": 20392.0,
+        "BRAM_18K": 58.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 8,
+            "SIMD": 1
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": null,
+      "stage2c": null
+    },
+    {
+      "fps_target": 1000,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 1356.3368055555557,
+        "cycles": 73728,
+        "latency_ms": 4.54715,
+        "LUT": 21355.0,
+        "BRAM_18K": 59.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 4,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 16
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": null,
+      "stage2c": null
+    },
+    {
+      "fps_target": 1350,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 1356.3368055555557,
+        "cycles": 73728,
+        "latency_ms": 4.54715,
+        "LUT": 21355.0,
+        "BRAM_18K": 59.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 4,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 16
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": null,
+      "stage2c": null
+    },
+    {
+      "fps_target": 2000,
+      "joint": {
+        "tag": "p44488",
+        "bits": {
+          "conv1": 4,
+          "conv2": 4,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.679,
+        "fps": 2712.6736111111113,
+        "cycles": 36864,
+        "latency_ms": 2.66353,
+        "LUT": 20340.0,
+        "BRAM_18K": 58.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 8,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 16
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 16
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 32
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": null,
+      "stage2c": null
+    }
+  ],
+  "floors": [
+    {
+      "drop_pp": 0.0,
+      "acc_floor": 0.7696,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": null
+    },
+    {
+      "drop_pp": 0.5,
+      "acc_floor": 0.7646,
+      "joint": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": null
+    },
+    {
+      "drop_pp": 1.0,
+      "acc_floor": 0.7595999999999999,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 1356.3368055555557,
+        "cycles": 73728,
+        "latency_ms": 4.54715,
+        "LUT": 21355.0,
+        "BRAM_18K": 59.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 4,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 16
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 15175.0,
+        "BRAM_18K": 69.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "drop_pp": 2.0,
+      "acc_floor": 0.7495999999999999,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 1356.3368055555557,
+        "cycles": 73728,
+        "latency_ms": 4.54715,
+        "LUT": 21355.0,
+        "BRAM_18K": 59.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 4,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 16
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 15175.0,
+        "BRAM_18K": 69.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    },
+    {
+      "drop_pp": 5.0,
+      "acc_floor": 0.7195999999999999,
+      "joint": {
+        "tag": "p88488",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 4,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7604,
+        "fps": 1356.3368055555557,
+        "cycles": 73728,
+        "latency_ms": 4.54715,
+        "LUT": 21355.0,
+        "BRAM_18K": 59.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 4,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv3",
+            "PE": 8,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 16
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "int8": {
+        "tag": "p88888",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 8,
+          "fc": 8
+        },
+        "accuracy": 0.7696,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 16631.0,
+        "BRAM_18K": 73.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      },
+      "stage2c": {
+        "tag": "p88848",
+        "bits": {
+          "conv1": 8,
+          "conv2": 8,
+          "conv3": 8,
+          "conv4": 4,
+          "fc": 8
+        },
+        "accuracy": 0.7616,
+        "fps": 678.1684027777778,
+        "cycles": 147456,
+        "latency_ms": 7.50807,
+        "LUT": 15175.0,
+        "BRAM_18K": 69.0,
+        "URAM": 0.0,
+        "DSP": 0.0,
+        "folding": [
+          {
+            "block": "conv1",
+            "PE": 2,
+            "SIMD": 3
+          },
+          {
+            "block": "conv2",
+            "PE": 8,
+            "SIMD": 4
+          },
+          {
+            "block": "conv3",
+            "PE": 4,
+            "SIMD": 8
+          },
+          {
+            "block": "conv4",
+            "PE": 1,
+            "SIMD": 8
+          },
+          {
+            "block": "fc",
+            "PE": 1,
+            "SIMD": 1
+          }
+        ]
+      }
+    }
+  ],
+  "nsga2": [
+    {
+      "seed": 0,
+      "evaluations": 24120,
+      "front_size": 120,
+      "exact_points_found": 33,
+      "igd": 0.05577296084646779,
+      "hv2d_err_cycles_ratio": 0.9974836211397579,
+      "seconds": 2.0
+    },
+    {
+      "seed": 1,
+      "evaluations": 24120,
+      "front_size": 120,
+      "exact_points_found": 30,
+      "igd": 0.06291625411499181,
+      "hv2d_err_cycles_ratio": 0.996644245208034,
+      "seconds": 2.0
+    },
+    {
+      "seed": 2,
+      "evaluations": 24120,
+      "front_size": 120,
+      "exact_points_found": 36,
+      "igd": 0.06879757678241778,
+      "hv2d_err_cycles_ratio": 0.996644245208034,
+      "seconds": 2.0
+    }
+  ],
+  "selected": [
+    "best_acc_ge_21fps",
+    "best_acc_ge_100fps",
+    "best_acc_ge_250fps",
+    "best_acc_ge_500fps",
+    "best_acc_ge_680fps",
+    "best_acc_ge_1000fps",
+    "best_acc_ge_1350fps",
+    "best_acc_ge_2000fps",
+    "max_fps_drop_le_0pp",
+    "max_fps_drop_le_0p5pp",
+    "max_fps_drop_le_1pp",
+    "max_fps_drop_le_2pp",
+    "max_fps_drop_le_5pp"
+  ]
+}

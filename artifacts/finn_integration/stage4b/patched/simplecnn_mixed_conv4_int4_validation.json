@@ -24,7 +24,7 @@
     "orig_right_ready_wrong": 30,
     "orig_wrong_ready_right": 49,
     "p_value": 0.042165443994951105,
-    "note": "p >= 0.05: the accuracy difference is not statistically significant"
+    "note": "p < 0.05: significant IMPROVEMENT after input quantisation"
   },
   "gates": {
     "G1_exact_transforms_bit_exact": true,

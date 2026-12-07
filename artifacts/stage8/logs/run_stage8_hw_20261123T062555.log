@@ -1,0 +1,99 @@
+== Stage 8B 2026-11-23T06:25:55+00:00: 32 assignments x boards [ZCU104 Pynq-Z2]
+[1/32] p44444
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[2/32] p44448
+   ZCU104: [ok] 206 block configs evaluated in 0.7s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[3/32] p44484
+   ZCU104: [ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[4/32] p44488
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/ma
+[5/32] p44844
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[6/32] p44848
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[7/32] p44884
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[8/32] p44888
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[9/32] p48444
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[10/32] p48448
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[11/32] p48484
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[12/32] p48488
+   ZCU104: [ok] 206 block configs evaluated in 0.7s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[13/32] p48844
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[14/32] p48848
+   ZCU104: [ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/ma
+[15/32] p48884
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[16/32] p48888
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[17/32] p84444
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[18/32] p84448
+   ZCU104: [ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[19/32] p84484
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[20/32] p84488
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.7s; separability OK on 20 random designs -> /home/ma
+[21/32] p84844
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.7s; separability OK on 20 random designs -> /home/ma
+[22/32] p84848
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[23/32] p84884
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[24/32] p84888
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[25/32] p88444
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[26/32] p88448
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[27/32] p88484
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[28/32] p88488
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[29/32] p88844
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[30/32] p88848
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[31/32] p88884
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+[32/32] p88888
+   ZCU104: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+   Pynq-Z2: [ok] 206 block configs evaluated in 0.5s; separability OK on 20 random designs -> /home/ma
+
+== done: 0 failure(s). Tables: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/config_space/  Log: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/logs/run_stage8_hw_20261123T062555.log

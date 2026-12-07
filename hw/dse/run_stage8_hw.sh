@@ -3,9 +3,8 @@
 # Run INSIDE the FINN container after experiments/run_stage8_precision_sweep.py.
 # Resumable: assignments whose table already exists are skipped.
 #
-#   bash hw/dse/run_stage8_hw.sh                     # all exported assignments, PYNQ-Z2
+#   bash hw/dse/run_stage8_hw.sh                     # all exported assignments, XC7A50T
 #   TAGS="p88888 p88848" bash hw/dse/run_stage8_hw.sh
-#   BOARDS="ZCU104 Pynq-Z2" bash hw/dse/run_stage8_hw.sh   # also ZCU104
 #   CLEAN=0 bash hw/dse/run_stage8_hw.sh             # keep all intermediate FINN models
 set -uo pipefail
 
@@ -13,7 +12,7 @@ DSE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ="${PROJ:-$(cd "$DSE/../.." && pwd)}"
 S8=$PROJ/artifacts/stage8
 K4=$PROJ/hw/stage4b
-BOARDS=${BOARDS:-Pynq-Z2}
+BOARDS=${BOARDS:-Artix7-50T}
 CLEAN=${CLEAN:-1}
 mkdir -p "$S8/patched" "$S8/builds" "$S8/config_space" "$S8/logs"
 LOG=$S8/logs/run_stage8_hw_$(date +%Y%m%dT%H%M%S).log

@@ -1,5 +1,0 @@
-project: /home/manohara/finn_builds/vivado_zynq_proj_gh80_lg9/finn_zynq_link.xpr
-part: xc7z020clg400-1
-clock: clk_fpga_0 period 10.000 ns
-WNS (setup): 0.201 ns
-achievable clock ~ 102.1 MHz

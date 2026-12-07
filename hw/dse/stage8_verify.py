@@ -10,7 +10,7 @@ For each design in stage8/joint_<board>/selected_joint.json:
      hardware-equivalent accuracy; the joint optimiser used Brevitas accuracy (batch 128).
 
 Usage:
-  python hw/dse/stage8_verify.py --joint $PROJ/artifacts/stage8/joint_ZCU104 --board ZCU104 [--limit 1000]
+  python hw/dse/stage8_verify.py --joint $PROJ/artifacts/stage8/joint_Artix7-50T --board Artix7-50T [--limit 1000]
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ K4 = HERE.parent / "stage4b"
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--joint", required=True, type=Path)
-    ap.add_argument("--board", required=True)
+    ap.add_argument("--board", default="Artix7-50T")
     ap.add_argument("--clk-ns", type=float, default=10.0)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--limit", type=int, default=None, help="validation images for the accuracy check (default all 5000)")

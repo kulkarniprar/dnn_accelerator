@@ -1,0 +1,100 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Wed Dec  2 00:20:28 2026
+| Host         : Victus running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/artix7/a_ours/vivado/reports/utilization_hier.rpt
+| Design       : top_artix7
+| Device       : xc7a50tftg256-1
+| Speed File   : -1
+| Design State : Physopt postRoute
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                 Instance                |                             Module                            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| top_artix7                              |                                                         (top) |      20809 |      18089 |    1742 |  978 | 24435 |     48 |     27 |          5 |
+|   (top_artix7)                          |                                                         (top) |          7 |          7 |       0 |    0 |    40 |      0 |      0 |          0 |
+|   u_cls                                 |                                             class_from_output |        148 |        148 |       0 |    0 |    50 |      0 |      0 |          0 |
+|   u_finn                                |                                                 finn_design_0 |      19101 |      16957 |    1166 |  978 | 23303 |     48 |     27 |          5 |
+|     inst                                |                                     finn_design_0_finn_design |      19101 |      16957 |    1166 |  978 | 23303 |     48 |     27 |          5 |
+|       (inst)                            |                                     finn_design_0_finn_design |          0 |          0 |       0 |    0 |     0 |      0 |      3 |          0 |
+|       ConvolutionInputGenerator_rtl_0   |   finn_design_0_finn_design_ConvolutionInputGenerator_rtl_0_0 |        232 |        168 |      64 |    0 |   106 |      0 |      0 |          0 |
+|       ConvolutionInputGenerator_rtl_1   |   finn_design_0_finn_design_ConvolutionInputGenerator_rtl_1_0 |        594 |        284 |     310 |    0 |   114 |      0 |      0 |          0 |
+|       ConvolutionInputGenerator_rtl_2   |   finn_design_0_finn_design_ConvolutionInputGenerator_rtl_2_0 |        438 |        210 |     228 |    0 |   143 |      0 |      0 |          0 |
+|       ConvolutionInputGenerator_rtl_3   |   finn_design_0_finn_design_ConvolutionInputGenerator_rtl_3_0 |        583 |        283 |     300 |    0 |   111 |      0 |      0 |          0 |
+|       ConvolutionInputGenerator_rtl_4   |   finn_design_0_finn_design_ConvolutionInputGenerator_rtl_4_0 |        429 |        201 |     228 |    0 |   140 |      0 |      0 |          0 |
+|       ElementwiseAdd_hls_0              |              finn_design_0_finn_design_ElementwiseAdd_hls_0_0 |        279 |        279 |       0 |    0 |   610 |      0 |      0 |          2 |
+|       ElementwiseMul_hls_0              |              finn_design_0_finn_design_ElementwiseMul_hls_0_0 |        318 |        317 |       0 |    1 |   556 |      0 |      0 |          3 |
+|       FMPadding_rtl_0                   |                   finn_design_0_finn_design_FMPadding_rtl_0_0 |         29 |         29 |       0 |    0 |    32 |      0 |      0 |          0 |
+|       FMPadding_rtl_1                   |                   finn_design_0_finn_design_FMPadding_rtl_1_0 |         25 |         25 |       0 |    0 |    32 |      0 |      0 |          0 |
+|       FMPadding_rtl_2                   |                   finn_design_0_finn_design_FMPadding_rtl_2_0 |         26 |         26 |       0 |    0 |    31 |      0 |      0 |          0 |
+|       GlobalAccPool_hls_0               |               finn_design_0_finn_design_GlobalAccPool_hls_0_0 |        177 |        141 |      36 |    0 |   156 |      0 |      0 |          0 |
+|       MVAU_hls_0                        |                           finn_design_0_MVAU_hls_0_imp_7OH4JA |       1374 |       1326 |       0 |   48 |  1314 |      1 |      1 |          0 |
+|       MVAU_hls_1                        |                           finn_design_0_MVAU_hls_1_imp_ZIW0NT |       6594 |       6338 |       0 |  256 |  6546 |      7 |      1 |          0 |
+|       MVAU_hls_2                        |                          finn_design_0_MVAU_hls_2_imp_1WP2WTL |       4520 |       4392 |       0 |  128 |  7085 |     14 |      1 |          0 |
+|       MVAU_hls_3                        |                           finn_design_0_MVAU_hls_3_imp_U0RWZQ |       1028 |        964 |       0 |   64 |  1526 |      4 |      0 |          0 |
+|       MVAU_hls_4                        |                           finn_design_0_MVAU_hls_4_imp_6UFUIX |        671 |        667 |       0 |    4 |  1185 |      0 |      1 |          0 |
+|       Pool_hls_0                        |                        finn_design_0_finn_design_Pool_hls_0_0 |         65 |         65 |       0 |    0 |    75 |      0 |      0 |          0 |
+|       Pool_hls_1                        |                        finn_design_0_finn_design_Pool_hls_1_0 |         64 |         64 |       0 |    0 |    74 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_0 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_0_0 |         10 |         10 |       0 |    0 |    36 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_1 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_1_0 |         43 |         43 |       0 |    0 |   119 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_2 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_2_0 |          9 |          9 |       0 |    0 |    68 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_3 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_3_0 |        163 |        163 |       0 |    0 |   216 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_4 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_4_0 |          9 |          9 |       0 |    0 |    68 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_5 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_5_0 |        148 |        148 |       0 |    0 |   196 |      0 |      0 |          0 |
+|       StreamingDataWidthConverter_rtl_6 | finn_design_0_finn_design_StreamingDataWidthConverter_rtl_6_0 |          9 |          9 |       0 |    0 |    57 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_0               |               finn_design_0_finn_design_StreamingFIFO_rtl_0_0 |         38 |         38 |       0 |    0 |    40 |      0 |      1 |          0 |
+|       StreamingFIFO_rtl_1               |               finn_design_0_finn_design_StreamingFIFO_rtl_1_0 |         11 |          7 |       0 |    4 |    13 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_10              |              finn_design_0_finn_design_StreamingFIFO_rtl_10_0 |         35 |          7 |       0 |   28 |    62 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_11              |              finn_design_0_finn_design_StreamingFIFO_rtl_11_0 |         39 |         39 |       0 |    0 |    44 |      2 |      0 |          0 |
+|       StreamingFIFO_rtl_12              |              finn_design_0_finn_design_StreamingFIFO_rtl_12_0 |         89 |          5 |       0 |   84 |   173 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_13              |              finn_design_0_finn_design_StreamingFIFO_rtl_13_0 |         29 |         17 |       0 |   12 |    26 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_14              |              finn_design_0_finn_design_StreamingFIFO_rtl_14_0 |         10 |          6 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_15              |              finn_design_0_finn_design_StreamingFIFO_rtl_15_0 |         11 |          7 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_16              |              finn_design_0_finn_design_StreamingFIFO_rtl_16_0 |         11 |          7 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_17              |              finn_design_0_finn_design_StreamingFIFO_rtl_17_0 |         10 |          6 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_18              |              finn_design_0_finn_design_StreamingFIFO_rtl_18_0 |         35 |          7 |       0 |   28 |    62 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_19              |              finn_design_0_finn_design_StreamingFIFO_rtl_19_0 |         39 |         39 |       0 |    0 |    44 |      2 |      0 |          0 |
+|       StreamingFIFO_rtl_2               |               finn_design_0_finn_design_StreamingFIFO_rtl_2_0 |         54 |         54 |       0 |    0 |    46 |      0 |      2 |          0 |
+|       StreamingFIFO_rtl_20              |              finn_design_0_finn_design_StreamingFIFO_rtl_20_0 |         81 |          5 |       0 |   76 |   157 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_21              |              finn_design_0_finn_design_StreamingFIFO_rtl_21_0 |         33 |         22 |       0 |   11 |    24 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_22              |              finn_design_0_finn_design_StreamingFIFO_rtl_22_0 |          9 |          6 |       0 |    3 |     8 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_23              |              finn_design_0_finn_design_StreamingFIFO_rtl_23_0 |         30 |          6 |       0 |   24 |    53 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_24              |              finn_design_0_finn_design_StreamingFIFO_rtl_24_0 |         27 |         19 |       0 |    8 |    21 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_25              |              finn_design_0_finn_design_StreamingFIFO_rtl_25_0 |         11 |          7 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_26              |              finn_design_0_finn_design_StreamingFIFO_rtl_26_0 |         15 |          7 |       0 |    8 |    18 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_27              |              finn_design_0_finn_design_StreamingFIFO_rtl_27_0 |         10 |          6 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_28              |              finn_design_0_finn_design_StreamingFIFO_rtl_28_0 |         19 |          7 |       0 |   12 |    25 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_29              |              finn_design_0_finn_design_StreamingFIFO_rtl_29_0 |         23 |          7 |       0 |   16 |    37 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_3               |               finn_design_0_finn_design_StreamingFIFO_rtl_3_0 |         60 |         48 |       0 |   12 |   118 |      6 |      0 |          0 |
+|       StreamingFIFO_rtl_30              |              finn_design_0_finn_design_StreamingFIFO_rtl_30_0 |         22 |          6 |       0 |   16 |    37 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_4               |               finn_design_0_finn_design_StreamingFIFO_rtl_4_0 |         45 |          5 |       0 |   40 |    81 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_5               |               finn_design_0_finn_design_StreamingFIFO_rtl_5_0 |         18 |          7 |       0 |   11 |    24 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_6               |               finn_design_0_finn_design_StreamingFIFO_rtl_6_0 |         17 |         10 |       0 |    7 |    15 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_7               |               finn_design_0_finn_design_StreamingFIFO_rtl_7_0 |         11 |          7 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_8               |               finn_design_0_finn_design_StreamingFIFO_rtl_8_0 |         11 |          7 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       StreamingFIFO_rtl_9               |               finn_design_0_finn_design_StreamingFIFO_rtl_9_0 |         10 |          6 |       0 |    4 |    12 |      0 |      0 |          0 |
+|       Thresholding_rtl_0                |                finn_design_0_finn_design_Thresholding_rtl_0_0 |        105 |         96 |       0 |    9 |   384 |      2 |      5 |          0 |
+|       Thresholding_rtl_1                |                finn_design_0_finn_design_Thresholding_rtl_1_0 |        101 |         92 |       0 |    9 |   392 |      4 |      5 |          0 |
+|       Thresholding_rtl_2                |                finn_design_0_finn_design_Thresholding_rtl_2_0 |         53 |         48 |       0 |    5 |   125 |      0 |      3 |          0 |
+|       Thresholding_rtl_3                |                finn_design_0_finn_design_Thresholding_rtl_3_0 |         82 |         73 |       0 |    9 |   313 |      6 |      4 |          0 |
+|       Thresholding_rtl_4                |                finn_design_0_finn_design_Thresholding_rtl_4_0 |        100 |         91 |       0 |    9 |   257 |      0 |      0 |          0 |
+|   u_host                                |                                                  finn_host_if |       1395 |        819 |     576 |    0 |   892 |      0 |      0 |          0 |
+|   u_lcd                                 |                                                     lcd_class |        107 |        107 |       0 |    0 |    52 |      0 |      0 |          0 |
+|   u_rx                                  |                                                       uart_rx |         44 |         44 |       0 |    0 |    41 |      0 |      0 |          0 |
+|   u_seg                                 |                                                    seg7_class |          7 |          7 |       0 |    0 |    26 |      0 |      0 |          0 |
+|   u_tx                                  |                                                       uart_tx |         20 |         20 |       0 |    0 |    31 |      0 |      0 |          0 |
++-----------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

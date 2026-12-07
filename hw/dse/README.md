@@ -1,8 +1,8 @@
 # Stages 5–7: hardware design-space exploration (hw/dse)
 
 Takes the Stage 4B FINN graphs and finds the best folding (PE/SIMD per layer)
-for each board: the exact Pareto front of throughput vs LUT/BRAM/DSP, compared
-with FINN's own heuristic and with NSGA-II.
+for the target board, the EDGE Artix-7 (XC7A50T, board name `Artix7-50T`): the exact
+Pareto front of throughput vs LUT/BRAM/DSP, compared with FINN's own heuristic and with NSGA-II.
 
 ## Method in one paragraph
 
@@ -29,7 +29,7 @@ programming, in under a second.
 | `stage7_optimize.py` | anywhere | 7 | exact front, FINN-SetFolding emulation, NSGA-II, selected designs, plots |
 | `stage7_validate.py` | FINN container | 7c | rebuilds selected designs with the FINN builder and compares |
 | `stage7_compare.py` | anywhere | 7d | INT8 vs mixed: minimum resources at equal throughput |
-| `run_stage5_7.sh` | FINN container | 5–7 | runs everything for both models × both boards |
+| `run_stage5_7.sh` | FINN container | 5–7 | runs everything for both models on the XC7A50T |
 
 ## Run
 
@@ -37,8 +37,10 @@ programming, in under a second.
 bash hw/finn_shell.sh                      # host: open the FINN container
 cd $PROJ && bash hw/dse/run_stage5_7.sh    # container
 ```
-For the Pynq-Z2 it first runs an estimate-only 4B build with `--board Pynq-Z2`, because FINN
-picks different HLS/RTL variants for 7-series devices. Outputs go to `artifacts/dse/`.
+If the Stage 4B build for the board is missing, it first runs an estimate-only build with
+`--board Artix7-50T` (FINN picks HLS/RTL variants per device family). Outputs go to `artifacts/dse/`.
+The board list lives in `finn_eval.BOARDS`; adding another part there (and in
+`hw/stage4b/build_dataflow.py BOARD_PARTS`) is all it takes to run the study for it.
 
 ## Checks to look at
 
@@ -48,9 +50,9 @@ picks different HLS/RTL variants for 7-series devices. Outputs go to `artifacts/
 | Separability | stage 6 console: `separability OK` | OK on 20 random designs |
 | Validation builds | `stage7/*/validation/validation_summary.md` | all `match = yes` |
 
-If the first check says MISMATCH, send me `stage5_report.json`: it lists each mismatching
+If the first check says MISMATCH, look at `stage5_report.json`: it lists each mismatching
 node and metric. Most likely an estimator needs another argument in this FINN version
-(easy to fix in `finn_eval.node_res`).
+(fix it in `finn_eval.node_res`).
 
 ## Outputs (artifacts/dse/)
 
@@ -67,8 +69,9 @@ node and metric. Most likely an estimator needs another argument in this FINN ve
 ## Assumptions and limits (state these in the thesis)
 
 1. **Estimates, not synthesis.** All numbers are FINN's analytical estimates. They don't include
-   FIFOs, data-width converters or the Zynq shell, which is why the budget uses 70 % of LUTs
-   and 80 % of BRAM/DSP (`--cap` to change). Stages 9–10 measure the real numbers.
+   FIFOs, data-width converters or the board's host interface (~1.7k LUT), which is why the
+   budget uses 70 % of LUTs and 80 % of BRAM/DSP (`--cap` to change). On the XC7A50T builds the
+   FIFOs alone added 23–38 BRAM18. Stages 9–10 measure the real numbers.
 2. **Tied auxiliary folding.** Pool, threshold and window-generator nodes follow their MVAU's
    PE/SIMD. FINN's SetFolding folds them independently and inserts width converters, so its
    real resource numbers can differ slightly from our emulation of it. Use real SetFolding
@@ -78,19 +81,14 @@ node and metric. Most likely an estimator needs another argument in this FINN ve
    untested; validate before using it.
 4. **Fixed clock** of 100 MHz (`--clk-ns`). Higher clocks scale FPS linearly if timing closes.
 
-## Bitstream for a selected design (after Vivado is installed)
+## Bitstream for a selected design
 
-```bash
-python hw/stage4b/build_dataflow.py --bitfile \
-    --model $PROJ/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_ready.onnx \
-    --folding-config $PROJ/artifacts/dse/stage7/simplecnn_int8_ZCU104/folding/min_lut_ge_1000fps.json \
-    --golden-dir $PROJ/artifacts/finn_integration/stage4b/patched \
-    --board ZCU104 --out $PROJ/artifacts/hw_builds/simplecnn_int8_ZCU104_1000fps --force
-```
-Use a design of about 1000 FPS for the first bitstream, not the PE=SIMD=1 baseline.
-FINN sizes FIFOs by RTL simulation, and the baseline's 11 M cycles per image would make
-that take hours. `--fifo fixed` skips the simulation (default depths; throughput may then
-fall short of the estimate).
+Bitstreams for the board are built by `hw/stage9/build_artix.sh` (FINN IP in the container,
+then Vivado on the host). It takes a folding spec per design: `joint:<label>` for a Stage 8
+selection, `int8:fps:<N>` for the FINN SetFolding baseline, or `<tag>:<folding.json>` for any
+Stage 7 design, e.g.
+`p88888:artifacts/dse/stage7/simplecnn_int8_Artix7-50T/folding/min_lut_ge_1000fps.json`.
+See `hw/artix7/README.md`.
 
 ---
 
@@ -107,14 +105,14 @@ sets (e.g. `--bits 8 6 4`, 243 assignments), where building every FINN table get
 | Step | Script | Runs in | Time |
 |---|---|---|---|
 | 8A accuracy + export | `experiments/run_stage8_precision_sweep.py` | FINN container or project venv | ~4 s per assignment on CPU |
-| 8B FINN tables | `hw/dse/run_stage8_hw.sh` | FINN container | ~30–60 s per assignment per board |
+| 8B FINN tables | `hw/dse/run_stage8_hw.sh` | FINN container | ~30–60 s per assignment |
 | 8C joint optimisation | `hw/dse/stage8_joint.py` (via `run_stage8_joint.sh`) | anywhere | seconds |
 | 8D verification | `hw/dse/stage8_verify.py` (`VERIFY=1`) | FINN container | ~1 min per design + accuracy check |
 
 ```bash
 # inside the FINN container, from $PROJ
 python experiments/run_stage8_precision_sweep.py      # 8A: 32 assignments -> artifacts/stage8/
-bash hw/dse/run_stage8_hw.sh                          # 8B: tables for ZCU104 + Pynq-Z2 (resumable)
+bash hw/dse/run_stage8_hw.sh                          # 8B: tables for the XC7A50T (resumable)
 VERIFY=1 LIMIT=1000 bash hw/dse/run_stage8_joint.sh   # 8C + 8D
 ```
 

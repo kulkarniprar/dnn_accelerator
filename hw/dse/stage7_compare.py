@@ -5,10 +5,10 @@ Stage 7d - Compare the exact fronts of two models on the same board
 throughput? A preview of Stage 8 (joint precision + parallelism).
 
 Usage:
-  python hw/dse/stage7_compare.py --board ZCU104 \
-      --a $PROJ/artifacts/dse/stage7/simplecnn_int8_ZCU104 --a-label "Uniform INT8" \
-      --b $PROJ/artifacts/dse/stage7/simplecnn_mixed_conv4_int4_ZCU104 --b-label "Mixed (conv4 INT4)" \
-      --out $PROJ/artifacts/dse/stage7/compare_ZCU104
+  python hw/dse/stage7_compare.py --board Artix7-50T \
+      --a $PROJ/artifacts/dse/stage7/simplecnn_int8_Artix7-50T --a-label "Uniform INT8" \
+      --b $PROJ/artifacts/dse/stage7/simplecnn_mixed_conv4_int4_Artix7-50T --b-label "Mixed (conv4 INT4)" \
+      --out $PROJ/artifacts/dse/stage7/compare_Artix7-50T
 """
 from __future__ import annotations
 

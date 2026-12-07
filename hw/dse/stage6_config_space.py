@@ -12,8 +12,8 @@ entries (max of cycles, sum of resources).
 
 Usage:
   python hw/dse/stage6_config_space.py \
-      --build $PROJ/artifacts/finn_integration/stage4b/build/simplecnn_int8_baseline \
-      --board ZCU104 --out $PROJ/artifacts/dse/config_space/simplecnn_int8_ZCU104.json
+      --build $PROJ/artifacts/finn_integration/stage4b/build/simplecnn_int8_Artix7-50T_baseline \
+      --board Artix7-50T --out $PROJ/artifacts/dse/config_space/simplecnn_int8_Artix7-50T.json
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from stage5_analyze import find_model  # noqa: E402
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, type=Path)
-    ap.add_argument("--board", default="ZCU104", choices=list(fe.BOARDS))
+    ap.add_argument("--board", default=fe.DEFAULT_BOARD, choices=list(fe.BOARDS))
     ap.add_argument("--clk-ns", type=float, default=10.0)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--allow-parallel-window", action="store_true",

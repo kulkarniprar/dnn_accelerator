@@ -11,8 +11,8 @@ From a Stage 4B build directory:
 
 Usage:
   python hw/dse/stage5_analyze.py \
-      --build $PROJ/artifacts/finn_integration/stage4b/build/simplecnn_int8_baseline \
-      --board ZCU104 --out $PROJ/artifacts/dse/stage5/simplecnn_int8_ZCU104
+      --build $PROJ/artifacts/finn_integration/stage4b/build/simplecnn_int8_Artix7-50T_baseline \
+      --board Artix7-50T --out $PROJ/artifacts/dse/stage5/simplecnn_int8_Artix7-50T
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def find_model(build: Path) -> Path:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, type=Path)
-    ap.add_argument("--board", default="ZCU104", choices=list(fe.BOARDS))
+    ap.add_argument("--board", default=fe.DEFAULT_BOARD, choices=list(fe.BOARDS))
     ap.add_argument("--clk-ns", type=float, default=10.0)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--tol", type=float, default=0.5, help="allowed abs diff vs builder report per node")

@@ -1,0 +1,7 @@
+{
+  "name": "a_ours", "part": "xc7a50tftg256-1", "clk_mhz": 100,
+  "wns_ns": 0.441,
+  "total": {"LUT": 20809, "FF": 24435, "BRAM_tiles": 61.5, "DSP": 5},
+  "finn": {"LUT": 19101, "FF": 23303, "BRAM_tiles": 61.5, "DSP": 5},
+  "power_w_vivado_estimate": {"total": 0.419, "dynamic": 0.343}
+}

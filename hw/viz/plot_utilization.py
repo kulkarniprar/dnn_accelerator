@@ -5,10 +5,10 @@ hierarchical utilization report (export_vivado.tcl) and the build's FINN report.
 
 Usage:
   python hw/viz/plot_utilization.py \
-      --util  artifacts/figures/z_ours/utilization_hier.rpt \
-      --build artifacts/hw_builds/z_ours \
-      --stage5 artifacts/dse/stage5/simplecnn_int8_ZCU104/stage5_report.json \
-      --out artifacts/figures/z_ours
+      --util  artifacts/hw_builds/artix7/a_base/vivado/report_data/util_hier.rpt \
+      --build artifacts/hw_builds/artix7/a_base \
+      --model artifacts/hw_builds/artix7/a_base/intermediate_models/step_create_stitched_ip.onnx \
+      --out artifacts/figures/a_base
 Writes per_layer_resources.csv, real_vs_estimate_lut.png, real_vs_estimate_bram.png.
 """
 from __future__ import annotations
@@ -146,7 +146,7 @@ def main(argv=None) -> int:
             table.append({"group": name, **{f"real_{k}": sum(real[n][k] for n in nodes) for k in keys},
                           **{f"est_{k}": 0.0 for k in keys if k != "FF"}, "nodes_not_found": ""})
     accel = {k: sum(real[n][k] for n in real) for k in keys}
-    table.append({"group": "rest of design (PS, DMA, interconnect)",
+    table.append({"group": "rest of design (host interface: UART, buffer, displays)",
                   **{f"real_{k}": top[k] - accel[k] for k in keys}, **{f"est_{k}": 0.0 for k in keys if k != "FF"},
                   "nodes_not_found": ""})
     table.append({"group": "TOTAL", **{f"real_{k}": top[k] for k in keys},
@@ -171,7 +171,7 @@ def main(argv=None) -> int:
         return 0
     surface, ink, ink2, grid = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
     rows = [r for r in table if r["group"] != "TOTAL"]
-    labels = [r["group"].replace(" (PS, DMA, interconnect)", "\n(PS, DMA, interconnect)") for r in rows]
+    labels = [r["group"].replace(" (host interface: UART, buffer, displays)", "\n(host interface)") for r in rows]
     for key, fname, ylab in (("LUT", "real_vs_estimate_lut.png", "LUTs"),
                              ("BRAM_18K", "real_vs_estimate_bram.png", "BRAM (18K blocks)")):
         x = np.arange(len(rows))

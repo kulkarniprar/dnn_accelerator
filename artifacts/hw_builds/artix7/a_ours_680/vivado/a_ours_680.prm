@@ -1,0 +1,11 @@
+===================================
+Configuration Memory information
+===================================
+File Format        BIN
+Interface          SPIX4
+Size               8M
+Start Address      0x00000000
+End Address        0x007FFFFF
+
+Addr1         Addr2         Date                    File(s)
+0x00000000    0x001CE783    Dec  2 00:30:03 2026    /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/artix7/a_ours_680/vivado/a_ours_680.bit

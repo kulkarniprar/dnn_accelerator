@@ -36,3 +36,20 @@ artifacts/finn_integration/stage4b/build/**/*.onnx
 artifacts/finn_integration/stage4b/patched/*.onnx
 artifacts/finn_integration/stage4b/patched/*.npy
 artifacts/finn_integration/**/attempt*/partial_*.onnx
+artifacts/stage8/models/
+artifacts/stage8/patched/
+artifacts/stage8/builds/
+artifacts/stage8/config_space/
+artifacts/stage8/joint_*/verification/builds/
+artifacts/hw_builds/**/*.bit
+artifacts/hw_builds/**/deploy/
+# EDGE Artix-7 build products (regenerate with hw/stage9/build_artix.sh)
+artifacts/hw_builds/artix7/*/vivado/proj/
+artifacts/hw_builds/artix7/*/stitched_ip/
+artifacts/hw_builds/artix7/*/intermediate_models/
+artifacts/hw_builds/artix7/src/
+artifacts/hw_builds/artix7/logs/
+*.dcp
+*.jou
+vivado*.log
+__pycache__/

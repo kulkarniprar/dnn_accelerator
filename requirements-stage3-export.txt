@@ -1,6 +1,0 @@
-# Optional additions for Stage 3 phases C-D in the existing Brevitas environment.
-# Do not install into the FINN container or change the project's core torch stack.
-onnx==1.19.0
-onnxoptimizer>=0.3.13,<1
-onnxruntime>=1.24,<2
-qonnx==1.0.0

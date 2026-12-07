@@ -1,0 +1,61 @@
+{
+  "name": "a_base",
+  "part": "xc7a50tftg256-1",
+  "clk_mhz": 100.0,
+  "in_width": 8,
+  "in_words_per_image": 3072,
+  "in_elems_per_word": 1,
+  "idt": "INT8",
+  "idt_bits": 8,
+  "ishape_normal": [
+    1,
+    32,
+    32,
+    3
+  ],
+  "ishape_folded": [
+    1,
+    32,
+    32,
+    3,
+    1
+  ],
+  "out_width": 32,
+  "out_words_per_image": 10,
+  "out_elems_per_word": 1,
+  "odt": "FLOAT32",
+  "odt_bits": 32,
+  "odt_signed": true,
+  "oshape_normal": [
+    1,
+    10
+  ],
+  "oshape_folded": [
+    1,
+    10,
+    1
+  ],
+  "ifnames": "{\"clk\": [\"ap_clk\"], \"rst\": [\"ap_rst_n\"], \"s_axis\": [[\"s_axis_0\", 8]], \"m_axis\": [[\"m_axis_0\", 32]], \"aximm\": [], \"axilite\": [], \"ap_none\": []}",
+  "vlnv": "xilinx_finn:finn:finn_design:1.0",
+  "source_build": "artifacts/hw_builds/artix7/src_legacy/p_base_1300",
+  "mode": {
+    "mode": "refold",
+    "candidate": "fps:650"
+  },
+  "ip_repo": "stitched_ip/ip",
+  "finn_estimate": {
+    "critical_path_cycles": 875541,
+    "max_cycles": 147456,
+    "max_cycles_node_name": "MVAU_hls_1",
+    "estimated_throughput_fps": 678.1684027777778,
+    "estimated_latency_ns": 8755410.0
+  },
+  "finn_estimate_resources": {
+    "LUT": 20634.0,
+    "BRAM_18K": 117.0,
+    "DSP": 0.0,
+    "URAM": 0.0,
+    "fps": 678.1684027777778
+  },
+  "model": "simplecnn_int8"
+}

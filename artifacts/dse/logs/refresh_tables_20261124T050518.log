@@ -1,0 +1,42 @@
+== Stage 6/7 tables (2 models x 2 boards)
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_int8_ZCU104.json
+**Exact Pareto front:** 29 designs in 0.01s; throughput 21.2 to 10768 FPS within budget.
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_int8_Pynq-Z2.json
+**Exact Pareto front:** 21 designs in 0.01s; throughput 21.2 to 1356 FPS within budget.
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_mixed_conv4_int4_ZCU104.json
+**Exact Pareto front:** 29 designs in 0.01s; throughput 21.2 to 10768 FPS within budget.
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/dse/config_space/simplecnn_mixed_conv4_int4_Pynq-Z2.json
+**Exact Pareto front:** 21 designs in 0.01s; throughput 21.2 to 1356 FPS within budget.
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+    MATCH {'cycles': 0, 'LUT': 0.0, 'BRAM_18K': 0.0, 'URAM': 0.0, 'DSP': 0.0}
+== Stage 8 tables (32 assignments x 2 boards)
+  64 tables refreshed
+-- Stage 8 ZCU104:
+## Maximum throughput at each accuracy floor
+
+| max drop vs INT8 | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 0 pp | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88888, 152611 LUT) | not feasible |
+| 0.5 pp | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88888, 152611 LUT) | not feasible |
+| 1 pp | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88848, 144555 LUT) |
+| 2 pp | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88848, 144555 LUT) |
+| 5 pp | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88888, 152611 LUT) | 10768 FPS (p88848, 144555 LUT) |
+-- Stage 8 Pynq-Z2:
+## Maximum throughput at each accuracy floor
+
+| max drop vs INT8 | joint optimum | uniform INT8 | Stage 2C (conv4 INT4) |
+|---:|---|---|---|
+| 0 pp | 1356 FPS (p88888, 25756 LUT) | 1356 FPS (p88888, 25756 LUT) | not feasible |
+| 0.5 pp | 1356 FPS (p88888, 25756 LUT) | 1356 FPS (p88888, 25756 LUT) | not feasible |
+| 1 pp | 2713 FPS (p88488, 35195 LUT) | 1356 FPS (p88888, 25756 LUT) | 1356 FPS (p88848, 23860 LUT) |
+| 2 pp | 2713 FPS (p88488, 35195 LUT) | 1356 FPS (p88888, 25756 LUT) | 1356 FPS (p88848, 23860 LUT) |
+| 5 pp | 2713 FPS (p88488, 35195 LUT) | 1356 FPS (p88888, 25756 LUT) | 1356 FPS (p88848, 23860 LUT) |
+== done (exit 0). Log: /home/manohara/Projects/dnn_accelerator/artifacts/dse/logs/refresh_tables_20261124T050518.log

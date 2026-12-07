@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-23",
+  "date": "2026-12-03",
   "source": "/home/manohara/Projects/dnn_accelerator/artifacts/finn_export/exported_models/simplecnn_int8.onnx",
   "source_sha256": "663cbc0373c292f015748f1bdb2899e8b3573c6e3a893bc45d4691c6f7ed7a1e",
   "precision_before": [
@@ -296,11 +296,11 @@
   "outputs": {
     "exact": {
       "path": "/home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_exact.onnx",
-      "sha256": "a2dee09576fec5ee9cc8e8bc8aa181f3a4bc5b84d3504426c282e3e3fedd2402"
+      "sha256": "1a8e019cbb67f1e3067eef5fbbfdc700019d4a3e5074c3e101a4abf4706ae677"
     },
     "ready": {
       "path": "/home/manohara/Projects/dnn_accelerator/artifacts/finn_integration/stage4b/patched/simplecnn_int8_finn_ready.onnx",
-      "sha256": "0f6df0cec3cc9741379b9347ca9a690af4363b6fe710cdf39f3673d68add0dcf"
+      "sha256": "72bd764ff11d4924117c9c14d2c0da38b8a01e2ebd634d2ac4ef01ec79d0fdf1"
     }
   },
   "checks": {

@@ -1,0 +1,23 @@
+{
+  "model": "p84884",
+  "examples": 20,
+  "input_scale": 0.016744005561933097,
+  "input_bits": 8,
+  "data": "synthetic",
+  "exact_vs_original": {
+    "max_abs_logit_diff": 0.0,
+    "mean_abs_logit_diff": 0.0,
+    "prediction_changes": 0
+  },
+  "ready_vs_original": {
+    "max_abs_logit_diff": 1.5474820137023926,
+    "mean_abs_logit_diff": 0.34738194942474365,
+    "prediction_changes": 2
+  },
+  "gates": {
+    "G1_exact_transforms_bit_exact": true,
+    "G2_input_quant_drop_within_limit": "n/a (synthetic)",
+    "max_drop_pp": 0.3,
+    "G2_rule": "drop <= max_drop_pp, or (McNemar p >= 0.05 and drop <= 2*max_drop_pp)"
+  }
+}

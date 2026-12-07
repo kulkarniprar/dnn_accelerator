@@ -1,0 +1,69 @@
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/gemm_to_matmul.py:57: UserWarning: The GemmToMatMul transformation only offers explicit support for version 9 of the Gemm node, but the ONNX version of the supplied model is 18. Thus the transformation may fail or return incomplete results.
+  warnings.warn(
+/home/manohara/Projects/dnn_accelerator/third_party/finn/deps/qonnx/src/qonnx/transformation/infer_data_layouts.py:151: UserWarning: Assuming 4D input is NCHW
+  warnings.warn("Assuming 4D input is NCHW")
+/home/manohara/Projects/dnn_accelerator/third_party/finn/src/finn/custom_op/fpgadataflow/elementwise_binary.py:198: UserWarning: ElementwiseMul_hls_0: lhs_dtype changing from INT32 to INT20
+  warnings.warn(f"{node.name}: lhs_dtype changing from {self.lhs_dtype} to {new_dtype}")
+Building dataflow accelerator from /home/manohara/Projects/dnn_accelerator/artifacts/stage8/patched/p44888_finn_ready.onnx
+Intermediate outputs will be generated in /home/manohara/finn_builds
+Final outputs will be generated in /home/manohara/Projects/dnn_accelerator/artifacts/stage8/builds/p44888_Artix7-50T
+Build log is at /home/manohara/Projects/dnn_accelerator/artifacts/stage8/builds/p44888_Artix7-50T/build_dataflow.log
+======================================================================
+FINN Build Configuration Check Report
+======================================================================
+Timestamp: 2026-12-03T06:30:22.762766
+Vivado: 2024.2
+----------------------------------------------------------------------
+
+WARNINGS:
+  [!] standalone_thresholds: standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead
+      -> Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation
+
+SUMMARY: 0 errors, 1 warnings, 0 info
+======================================================================
+Configuration check report saved to: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/builds/p44888_Artix7-50T/config_check_report.txt
+Running step: step_qonnx_to_finn [1/10]
+Running verification for finn_onnx_python
+Verification for finn_onnx_python : SUCCESS
+Running step: step_tidy_up [2/10]
+Running verification for initial_python
+Verification for initial_python : SUCCESS
+Running step: step_streamline [3/10]
+Running verification for streamlined_python
+Verification for streamlined_python : SUCCESS
+Running step: step_cnn_gap_to_hw [4/10]
+Running step: step_convert_to_hw [5/10]
+standalone_thresholds are set to False.
+            Please be aware that this means the MVAUs might be implemented in HLS
+            because the RTL variant doesn't support the merge of
+            MatMul + MultiThreshold into one layer. If you would like to have the RTL variant,
+            please set standalone_thresholds to True.
+Converting quantized matmul layers...
+Converting high-bitwidth input quantization as requant...
+Converting threshold layers...
+Converting pooling layers...
+Converting conv input generator...
+Converting Flatten...
+Converting elementwise binary operations...
+Checking for graph forks (duplicate streams)...
+Converting shuffle/transpose layers...
+Dataflow conversion validation: Fpgadataflow layers form contiguous block (positions 1-19)
+Running step: step_check_hw_coverage [6/10]
+Running step: step_create_dataflow_partition [7/10]
+Running step: step_specialize_layers [8/10]
+Running step: step_minimize_bit_width [9/10]
+Running step: step_generate_estimate_reports [10/10]
+Completed successfully
+
+=== Stage 4B build: ok ===
+  OK  step_qonnx_to_finn                   {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_tidy_up                         {'Mul': 11, 'Conv': 4, 'MultiThreshold': 5, 'MaxPool': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'MatMul': 1, 'Add': 1}
+  OK  step_streamline                      {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAveragePool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_cnn_gap_to_hw                   {'Transpose': 2, 'Im2Col': 3, 'MatMul': 5, 'MultiThreshold': 5, 'MaxPoolNHWC': 2, 'GlobalAccPool': 1, 'Flatten': 1, 'Mul': 1, 'Add': 1}
+  OK  step_convert_to_hw                   {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_check_hw_coverage               {'Transpose': 1, 'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_create_dataflow_partition       {'FMPadding': 3, 'ConvolutionInputGenerator': 5, 'MVAU': 5, 'Pool': 2, 'GlobalAccPool': 1, 'Thresholding': 1, 'ElementwiseMul': 1, 'ElementwiseAdd': 1}
+  OK  step_specialize_layers               {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_minimize_bit_width              {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  OK  step_generate_estimate_reports       {'FMPadding_rtl': 3, 'ConvolutionInputGenerator_rtl': 5, 'MVAU_hls': 5, 'Pool_hls': 2, 'GlobalAccPool_hls': 1, 'Thresholding_rtl': 1, 'ElementwiseMul_hls': 1, 'ElementwiseAdd_hls': 1}
+  log: /home/manohara/Projects/dnn_accelerator/artifacts/stage8/builds/p44888_Artix7-50T/stage4b_step_log.json

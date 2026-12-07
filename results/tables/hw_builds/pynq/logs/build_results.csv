@@ -1,9 +1,0 @@
-p_ours_2700,ours,0,FAILED (no step log); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_ours_2700.log
-p_ours_1350,ours,0,FAILED (no step log); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_ours_1350.log
-p_ours_680,ours,0,FAILED (no step log); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_ours_680.log
-p_base_1300,base,0,FAILED (no step log); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_base_1300.log
-p_base_650,base,0,FAILED (no step log); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_base_650.log
-p_ours_2700,ours,25,FAILED (failed at step_ooc_synth); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_ours_2700.log
-p_ours_2700,ours,50,FAILED (failed at step_synthesize_bitfile); see /home/manohara/Projects/dnn_accelerator/artifacts/hw_builds/pynq/logs/p_ours_2700.log
-p_ours_2700,ours,48,BITSTREAM OK
-p_base_1300,base,45,BITSTREAM OK

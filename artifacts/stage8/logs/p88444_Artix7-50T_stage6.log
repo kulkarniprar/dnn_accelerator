@@ -1,0 +1,6 @@
+  conv1   12/12 configs  cycles 9,287 .. 884,736
+  conv2   42/42 configs  cycles 2,343 .. 4,718,592
+  conv3   56/56 configs  cycles 599 .. 4,718,592
+  conv4   64/64 configs  cycles 65 .. 1,048,576
+  fc      32/32 configs  cycles 1 .. 1,280
+[ok] 206 block configs evaluated in 0.6s; separability OK on 20 random designs -> /home/manohara/Projects/dnn_accelerator/artifacts/stage8/config_space/p88444_Artix7-50T.json

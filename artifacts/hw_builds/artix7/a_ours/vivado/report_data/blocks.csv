@@ -1,0 +1,7 @@
+block,category,path,n_cells
+u_host,Host glue,u_host,2791
+u_rx,Host glue,u_rx,94
+u_tx,Host glue,u_tx,63
+u_cls,Host glue,u_cls,243
+u_seg,Host glue,u_seg,40
+u_lcd,Host glue,u_lcd,200

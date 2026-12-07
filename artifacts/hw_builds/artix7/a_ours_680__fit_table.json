@@ -1,0 +1,19 @@
+[
+  {
+    "candidate": "artifacts/hw_builds/pynq/folding/p_ours_680.json",
+    "estimate": {
+      "LUT": 15858.0,
+      "BRAM_18K": 85.0,
+      "DSP": 0.0,
+      "URAM": 0.0,
+      "fps": 678.1684027777778
+    },
+    "limits": {
+      "LUT_limit": 24580.0,
+      "BRAM18_limit": 133.0,
+      "LUT_pct": 48.644171779141104,
+      "BRAM_pct": 56.666666666666664
+    },
+    "fits": true
+  }
+]

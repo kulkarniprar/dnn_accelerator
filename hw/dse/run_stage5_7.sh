@@ -2,8 +2,7 @@
 # Stages 5-7: hardware graph analysis -> configuration space -> optimisation -> validation.
 # Run INSIDE the FINN container (hw/finn_shell.sh). No Vivado needed.
 #
-#   bash hw/dse/run_stage5_7.sh                         # both models, PYNQ-Z2
-#   BOARDS="ZCU104 Pynq-Z2" bash hw/dse/run_stage5_7.sh  # also ZCU104
+#   bash hw/dse/run_stage5_7.sh                         # both models, XC7A50T (EDGE Artix-7)
 #   VALIDATE=0 bash hw/dse/run_stage5_7.sh              # skip the validation builds
 set -uo pipefail
 
@@ -11,7 +10,7 @@ DSE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ="${PROJ:-$(cd "$DSE/../.." && pwd)}"
 S4=$PROJ/artifacts/finn_integration/stage4b
 OUT=$PROJ/artifacts/dse
-BOARDS=${BOARDS:-Pynq-Z2}
+BOARDS=${BOARDS:-Artix7-50T}
 MODELS=${MODELS:-"simplecnn_int8 simplecnn_mixed_conv4_int4"}
 VALIDATE=${VALIDATE:-1}
 VAL_DESIGNS=${VAL_DESIGNS:-"min_resources min_lut_ge_1000fps max_fps_within_budget"}
@@ -24,7 +23,7 @@ rc_all=0
 for M in $MODELS; do
   for B in $BOARDS; do
     echo; echo "==> $M on $B"
-    if [ "$B" = "ZCU104" ]; then BUILD=$S4/build/${M}_baseline; else BUILD=$S4/build/${M}_${B}_baseline; fi
+    BUILD=$S4/build/${M}_${B}_baseline
     if [ ! -f "$BUILD/intermediate_models/step_generate_estimate_reports.onnx" ]; then
       echo "  - Stage 4B build (estimates only)"
       python "$PROJ/hw/stage4b/build_dataflow.py" --board "$B" --force \

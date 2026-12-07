@@ -16,9 +16,9 @@ exact joint front is the Pareto-filtered union of the exact hardware fronts of a
 assignments: 32 assignments x 5.8e7 foldings = 1.85e9 designs, in seconds.
 
 Usage:
-  python hw/dse/stage8_joint.py --board ZCU104 \
+  python hw/dse/stage8_joint.py --board Artix7-50T \
       --accuracy $PROJ/artifacts/stage8/accuracy.json \
-      --spaces $PROJ/artifacts/stage8/config_space --out $PROJ/artifacts/stage8/joint_ZCU104
+      --spaces $PROJ/artifacts/stage8/config_space --out $PROJ/artifacts/stage8/joint_Artix7-50T
 """
 from __future__ import annotations
 
@@ -47,12 +47,12 @@ def tag_bits(tag):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--board", required=True)
+    ap.add_argument("--board", default="Artix7-50T")
     ap.add_argument("--accuracy", required=True, type=Path)
     ap.add_argument("--spaces", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--cap", nargs="*", default=[])
-    ap.add_argument("--tiers", type=float, nargs="*", default=[21, 100, 500, 1000, 2000, 2700, 5000, 10000])
+    ap.add_argument("--tiers", type=float, nargs="*", default=[21, 100, 250, 500, 680, 1000, 1350, 2000])
     ap.add_argument("--acc-floors-pp", type=float, nargs="*", default=[0.0, 0.5, 1.0, 2.0, 5.0],
                     help="accuracy floors as drop vs uniform INT8 (pp)")
     ap.add_argument("--nsga-seeds", type=int, default=3)

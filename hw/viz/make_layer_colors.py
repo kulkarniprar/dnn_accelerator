@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Write a Tcl script that colors every FINN node of one build on the Vivado floorplan,
-one color per original layer (conv1..fc), FIFOs/width converters grey, DMAs yellow.
+one color per original layer (conv1..fc), FIFOs/width converters grey.
 
 The node -> layer mapping comes from Stage 5 (artifacts/dse/stage5/<model>_<board>/stage5_report.json).
 
 Usage:
   python hw/viz/make_layer_colors.py \
-      --stage5 artifacts/dse/stage5/simplecnn_int8_ZCU104/stage5_report.json \
+      --stage5 artifacts/dse/stage5/simplecnn_int8_Artix7-50T/stage5_report.json \
       --out artifacts/figures/color_layers.tcl
 Then in the Vivado GUI (project open, implemented design open):  source <that file>
 """
